@@ -1,0 +1,21 @@
+== Suppressed Messages ==
+
+# Add warning and/or information messages here after you've confirmed that they aren't really a problem
+# (And include comments like this justifying why)
+# See https://github.com/FHIR/sample-ig/blob/master/input/ignoreWarnings.txt for examples
+
+# Suppress information about version pinning
+Pinned the version of http://digitalhealth.gov.au/fhir/crss/StructureDefinition/%
+Pinned the version of http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/%
+Pinned the version of http://hl7.org/fhir/%
+Pinned the version of http://hl7.org.au/fhir/%
+Pinned the version of http://terminology.hl7.org/%
+
+# Narrative best practice warning
+Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+
+# Publication tooling issue
+The HTML fragment 'expansion-params.xhtml' is not included anywhere in the produced implementation guide
+
+# Known IG Publisher tooling error; see https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/expansion.20parameters.20error
+No definition could be found for URL value 'http://hl7.org/fhir/tools/StructureDefinition/expansion-parameters'

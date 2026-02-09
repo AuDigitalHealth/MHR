@@ -1,0 +1,14 @@
+{
+  "package-id": "au.gov.digitalhealth.fhir.mhr",
+  "version": "0.1.0",
+  "path": "http://digitalhealth.gov.au/fhir/mhr/0.1.1",
+  "mode": "milestone",
+  "status": "draft",
+  "sequence": "draft0",
+  "desc": "An Implementation Guide that describes the new FHIR capabilities added to the My Health Record system by the MHRonFHIR project. It also provides a detailed guidance for systems wanting to connect to the My Health Record system using the newly introduced FHIR APIs.",
+  "first": true,
+  "title": "My Health Record FHIR Implementation Guide",
+  "ci-build": "http://build.fhir.org/ig/AuDigitalHealth/au.digitalhealth.r4.mof",
+  "category": "National Base",
+  "introduction": "Official implementation guide for au.digitalhealth.r4.mof"
+}

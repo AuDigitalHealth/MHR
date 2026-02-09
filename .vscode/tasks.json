@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run SUSHI build",
+      "type": "shell",
+      "command": "npx",
+      "args": ["fsh-sushi", "."],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Download latest IG Publisher",
+      "type": "shell",
+      "command": "/bin/bash",
+      "args": ["_updatePublisher.sh"],
+      "group": {
+        "kind": "build"
+      }
+    },
+    {
+      "label": "Troubleshoot jekyll build, if hangs at jekyll build stage",
+      "type": "shell",
+      "command": "cd ./temp/pages && mkdir ./output-rerun && jekyll build --destination ./output-rerun",
+      "group": {
+        "kind": "build"
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Run _genonce.sh with builtin sushi support",
+      "command": "export PATH=\"$(npm config get prefix)/bin:$(npm config get prefix):$PATH\" && bash _genonce.sh",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run auto-pub tool",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-c", "npx publish"],
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "new"
+      }
+    }
+  ]
+}
