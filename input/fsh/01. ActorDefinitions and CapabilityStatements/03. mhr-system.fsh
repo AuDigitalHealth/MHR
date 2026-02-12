@@ -12,7 +12,7 @@ A system that stores, indexes, and manages health information packages for My He
 * documentation = """
 - **SHALL** implement all requirements of the SHIP Storage Provider actor and the AU eRequesting Server actor.
 """
-* capabilities = "http://digitalhealth.gov.au/fhir/mof/CapabilityStatement/mhr-cs-system"
+* capabilities = "http://digitalhealth.gov.au/fhir/mhr/CapabilityStatement/mhr-cs-system"
 * derivedFrom[0] = "http://digitalhealth.gov.au/fhir/crss/ActorDefinition/ship-actor-source"
 * derivedFrom[1] = "http://digitalhealth.gov.au/fhir/crss/ActorDefinition/ship-actor-storage-provider"
 
@@ -46,10 +46,10 @@ This resource defines the expected capabilities of the MHR System actor, instant
 * rest.mode = #server
 
 * insert SupportResource(Bundle, #SHALL)
-* insert SupportProfile(http://digitalhealth.gov.au/fhir/mof/StructureDefinition/mhr-documents-by-patient-query-response, #SHALL)
-* insert SupportProfile(http://digitalhealth.gov.au/fhir/mof/StructureDefinition/mhr-fhir-document, #SHALL)
+* insert SupportProfile(http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-documents-by-patient-query-response, #SHALL)
+* insert SupportProfile(http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-fhir-document, #SHALL)
 
 
 * insert SupportResource(List, #SHALL)
-* insert SupportProfile(http://digitalhealth.gov.au/fhir/mof/StructureDefinition/mhr-document, #SHALL)
-* insert SupportOperation(documents-by-patient, http://digitalhealth.gov.au/fhir/mof/OperationDefinition/mhr-documents-by-patient, Search MHR documents using patient identity, #SHALL)
+* insert SupportProfile(http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-document, #SHALL)
+* insert SupportOperation(documents-by-patient, http://digitalhealth.gov.au/fhir/mhr/OperationDefinition/mhr-documents-by-patient, Search MHR documents using patient identity, #SHALL)

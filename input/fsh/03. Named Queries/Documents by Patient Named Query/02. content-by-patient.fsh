@@ -13,8 +13,8 @@ Description: "The Content by Patient Query allows for the retrieval of content a
 * system = false
 * type = true
 * instance = false
-* inputProfile = "http://digitalhealth.gov.au/fhir/mof/StructureDefinition/content-by-patient-in-params"
-//* outputProfile = "http://digitalhealth.gov.au/fhir/mof/StructureDefinition/mhr-documents-by-patient-query-response"
+* inputProfile = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/content-by-patient-in-params"
+//* outputProfile = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-documents-by-patient-query-response"
 
 * parameter[0].name = #ihi
 * parameter[=].use = #in
@@ -95,5 +95,5 @@ Description: "The Content by Patient Query allows for the retrieval of content a
 * parameter[=].use = #out
 * parameter[=].min = 1
 * parameter[=].max = "1"
-* parameter[=].documentation = "The bundle type is `searchset` containing health information packages meeting the criteria. This Bundle is an instance of the [http://digitalhealth.gov.au/fhir/mof/StructureDefinition/mhr-content-by-patient-query-response](StructureDefinition-mhr-content-by-patient-query-response.html) profile."
+* parameter[=].documentation = "The bundle type is `searchset` containing health information packages meeting the criteria. This Bundle is an instance of the [http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-content-by-patient-query-response](StructureDefinition-mhr-content-by-patient-query-response.html) profile."
 * parameter[=].type = #Bundle

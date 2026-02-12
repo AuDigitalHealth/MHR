@@ -12,7 +12,7 @@ A system that discovers and retrieves health information packages from My Health
 * documentation = """
 - **SHALL** implement all requirements of the SHIP Requester actor.
 """
-* capabilities = "http://digitalhealth.gov.au/fhir/mof/CapabilityStatement/mhr-cs-requester"
+* capabilities = "http://digitalhealth.gov.au/fhir/mhr/CapabilityStatement/mhr-cs-requester"
 * derivedFrom[0] = "http://digitalhealth.gov.au/fhir/crss/ActorDefinition/ship-actor-requester"
 
 Instance: mhr-cs-requester
@@ -40,10 +40,10 @@ This resource defines the expected capabilities of the MHR Requester actor, inst
 * rest.mode = #client
 
 * insert SupportResource(Bundle, #SHALL)
-* insert SupportProfile(http://digitalhealth.gov.au/fhir/mof/StructureDefinition/mhr-documents-by-patient-query-response, #SHOULD)
-* insert SupportProfile(http://digitalhealth.gov.au/fhir/mof/StructureDefinition/mhr-fhir-document, #SHOULD)
+* insert SupportProfile(http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-documents-by-patient-query-response, #SHOULD)
+* insert SupportProfile(http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-fhir-document, #SHOULD)
 
 
 * insert SupportResource(List, #SHALL)
-* insert SupportProfile(http://digitalhealth.gov.au/fhir/mof/StructureDefinition/mhr-document, #SHOULD)
-* insert SupportOperation(documents-by-patient, http://digitalhealth.gov.au/fhir/mof/OperationDefinition/mhr-documents-by-patient, Search MHR documents using patient identity, #SHOULD)
+* insert SupportProfile(http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-document, #SHOULD)
+* insert SupportOperation(documents-by-patient, http://digitalhealth.gov.au/fhir/mhr/OperationDefinition/mhr-documents-by-patient, Search MHR documents using patient identity, #SHOULD)

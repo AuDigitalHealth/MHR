@@ -12,7 +12,7 @@ A system that creates and submits health information packages to My Health Recor
 * documentation = """
 - **SHALL** implement all requirements of the SHIP Publication Manager actor.
 """
-* capabilities = "http://digitalhealth.gov.au/fhir/mof/CapabilityStatement/mhr-cs-publication-manager"
+* capabilities = "http://digitalhealth.gov.au/fhir/mhr/CapabilityStatement/mhr-cs-publication-manager"
 * derivedFrom[0] = "http://digitalhealth.gov.au/fhir/crss/ActorDefinition/ship-actor-publication-manager"
 
 Instance: mhr-cs-publication-manager
