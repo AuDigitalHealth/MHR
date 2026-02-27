@@ -20,5 +20,8 @@ Alias: $date-accuracy-indicator-ext = http://hl7.org.au/fhir/StructureDefinition
 Alias: $indigenous-status-ext = http://hl7.org.au/fhir/StructureDefinition/indigenous-status
 Alias: $closing-the-gap-ext = http://hl7.org.au/fhir/StructureDefinition/closing-the-gap-registration
 
+// AU Core Profiles
+Alias: $au-core-encounter = http://hl7.org.au/fhir/core/StructureDefinition/au-core-encounter
+
 // HL7 Standard Extensions
 Alias: $mothers-maiden-name-ext = http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName
