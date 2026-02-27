@@ -68,14 +68,46 @@ dependencies:
 # with supported extensions (e.g., .md/.xml) will be treated as
 # sub-pages.
 #
-# pages:
-#   index.md:
-#     title: Example Home
-#   implementation.xml:
-#   examples.xml:
-#     title: Examples Overview
-#     simpleExamples.xml:
-#     complexExamples.xml:
+
+pages:
+  index.md:
+    title: Home
+  client-services.md:
+    title: Client Services
+    healthApiGateway.md:
+      title: Health API Gateway and interfaces
+    mofFhirGateway.md:
+      title: MoF FHIR Gateway and interfaces
+      mofFhirGateway-getDocumentList.md:
+        title: MoF FHIR Gateway - Get document list
+      mofFhirGateway-getDocumentBundle.md:
+        title: MoF FHIR Gateway - Get document bundle
+      mofFhirGateway-getDocumentNonBundle.md:
+        title: MoF FHIR Gateway - Get document non-bundle
+  artifacts.html:
+    title: FHIR Artefacts
+    profiles-and-extensions.md:
+      title: Profiles and Extensions
+    terminology.md:
+      title: Terminology
+    capability-statements.md:
+      title: Capability Statements
+    search-parameters.md:
+      title: Search Parameters
+    actors.md:
+      title: Actor Definitions
+    examples.md:
+      title: Examples  
+  conformance.md:
+    title: Conformance
+  policy-and-governance.md:
+    title: Policy and Governance
+  downloads.md:
+    title: Downloads
+  disclaimers.md:
+    title: Disclaimers
+  changelog.md:
+    title: Change Log  
 #
 #
 # The parameters property represents IG.definition.parameter. Rather
@@ -120,8 +152,19 @@ parameters:
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 menu:
   Home: index.html
-  Actors: actors.html
-  Artifacts: artifacts.html
+  Client Services:
+    Health API Gateway and interfaces: healthApiGateway.html
+    MoF FHIR Gateway and interfaces: mofFhirGateway.html
+  FHIR Artefacts:
+    "Artefacts Summary": artifacts.html
+    "Profiles and Extensions": profiles-and-extensions.html
+    "Terminology": terminology.html
+    "Capability Statements": capability-statements.html
+    "Search Parameters": search-parameters.html
+    "Actor Definitions": actors.html
+    "Examples": examples.html
+  Conformance: conformance.html
+  Policy and Governance: policy-and-governance.html  
   Downloads: downloads.html
   Disclaimers: disclaimers.html
   Change Log: changelog.html

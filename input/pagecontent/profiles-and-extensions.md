@@ -22,13 +22,3 @@ The following [extensions]({{site.data.fhir.path}}extensibility.html) have been 
 
 
 <br />
-
-
-
-
-
-
-
-
-
-
