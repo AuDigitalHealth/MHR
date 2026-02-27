@@ -141,6 +141,12 @@ parameters:
   # pin-canonical discussion: https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/Canonical.20Pinning/with/534497073
   # pin-canonicals can be set to 'pin-none', 'pin-specified', or 'pin-all'
   pin-canonicals: pin-all
+
+  # Handle extensions with non-standard URLs
+  special-url:
+  - http://digitalhealth.gov.au/fhir/cc/StructureDefinition/person-age
+  - http://digitalhealth.gov.au/fhir/cc/StructureDefinition/source-of-death-notification
+  - http://digitalhealth.gov.au/fhir/cc/StructureDefinition/dob-calc-from-age
 #
 # ╭────────────────────────────────────────────menu.xml────────────────────────────────────────────╮
 # │ The menu property will be used to generate the input/menu.xml file. The menu is represented    │
