@@ -1,0 +1,7 @@
+This Implementation Guide establishes standardised computer-to-computer communication methods that allow healthcare systems across Australia to securely access and share health information stored in the My Health Record system. It enables healthcare providers to quickly find and retrieve patient medical documents during consultations, emergency visits, and ongoing care planning.
+
+The guide modernises how health information is exchanged by using internationally recognised health data standards, replacing older, less flexible approaches with more efficient methods. Healthcare systems can now use consistent processes to search for specific patient documents, retrieve clinical summaries, and access comprehensive health records when patients receive care from different providers.
+
+The system works through clearly defined roles: healthcare provider systems request patient information, while the My Health Record system manages document storage and secure access. This approach ensures that authorised healthcare professionals can access relevant patient information quickly, whilst maintaining strict privacy and security controls required by Australian health regulations.
+
+Patients benefit from improved care coordination, as their healthcare providers can access complete medical histories during appointments. Healthcare providers gain better clinical decision-making support through comprehensive patient information, leading to more informed treatment decisions and reduced duplication of tests and procedures across the Australian healthcare system.
