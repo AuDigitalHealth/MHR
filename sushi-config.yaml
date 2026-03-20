@@ -76,6 +76,8 @@ pages:
     title: Client Services
     healthApiGateway.md:
       title: Health API Gateway and interfaces
+      http-headers.md:
+        title: Health API Gateway - HTTP headers
     mofFhirGateway.md:
       title: MoF FHIR Gateway and interfaces
       mofFhirGateway-getDocumentList.md:
