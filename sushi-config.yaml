@@ -106,8 +106,10 @@ pages:
     title: Policy and Governance
   downloads.md:
     title: Downloads
-  disclaimers.md:
-    title: Disclaimers
+  known-issues.md:
+    title: Known Issues
+  legal.md:
+    title: Licence and Legal
   changelog.md:
     title: Change Log  
 #
@@ -172,10 +174,12 @@ menu:
     "Actor Definitions": actors.html
     "Examples": examples.html
   Conformance: conformance.html
-  Policy and Governance: policy-and-governance.html  
-  Downloads: downloads.html
-  Disclaimers: disclaimers.html
+  Policy and Governance: policy-and-governance.html
+  Support:
+    Known Issues: known-issues.html
+    Downloads: downloads.html
   Change Log: changelog.html
+  Licence and Legal: legal.html
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
 # │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │
