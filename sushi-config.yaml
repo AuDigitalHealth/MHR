@@ -74,10 +74,8 @@ pages:
     title: Home
   client-services.md:
     title: Client Services
-    healthApiGateway.md:
-      title: Health API Gateway and interfaces
-      http-headers.md:
-        title: Health API Gateway - HTTP headers
+    # healthApiGateway.md:
+    #   title: Health API Gateway and interfaces      
     mofFhirGateway.md:
       title: MoF FHIR Gateway and interfaces
       mofFhirGateway-getDocumentList.md:
@@ -86,6 +84,8 @@ pages:
         title: MoF FHIR Gateway - Get document bundle
       mofFhirGateway-getDocumentNonBundle.md:
         title: MoF FHIR Gateway - Get document non-bundle
+      http-headers.md:
+        title: Health API Gateway - HTTP headers  
   artifacts.html:
     title: FHIR Artefacts
     profiles-and-extensions.md:
@@ -163,7 +163,7 @@ parameters:
 menu:
   Home: index.html
   Client Services:
-    Health API Gateway and interfaces: healthApiGateway.html
+    # Health API Gateway and interfaces: healthApiGateway.html
     MoF FHIR Gateway and interfaces: mofFhirGateway.html
   FHIR Artefacts:
     "Artefacts Summary": artifacts.html
