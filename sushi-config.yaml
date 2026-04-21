@@ -16,7 +16,7 @@ language: en
 
 copyrightYear: 2026+
 copyright: >-
-  Copyright © 2025 Australian Digital Health Agency - All rights reserved. This content is licensed under a Creative Commons Attribution 4.0 International License. See https://creativecommons.org/licenses/by/4.0/.
+  Copyright © 2026 Australian Digital Health Agency - All rights reserved. This content is licensed under a Creative Commons Attribution 4.0 International License. See https://creativecommons.org/licenses/by/4.0/.
 license: CC-BY-4.0 # https://www.hl7.org/fhir/valueset-spdx-license.html
 useContext:
   - code:
@@ -160,6 +160,8 @@ parameters:
   - http://digitalhealth.gov.au/fhir/cc/StructureDefinition/person-age
   - http://digitalhealth.gov.au/fhir/cc/StructureDefinition/source-of-death-notification
   - http://digitalhealth.gov.au/fhir/cc/StructureDefinition/dob-calc-from-age
+  - https://healthterminologies.gov.au/fhir/CodeSystem/composition-section-codes
+  - https://healthterminologies.gov.au/fhir/ValueSet/composition-section-codes
 #
 # ╭────────────────────────────────────────────menu.xml────────────────────────────────────────────╮
 # │ The menu property will be used to generate the input/menu.xml file. The menu is represented    │
