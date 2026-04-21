@@ -2,3 +2,4 @@
 
 # see discussion here https://chat.fhir.org/#narrow/channel/215610-shorthand/topic/Base.20element.20type.20will.20be.20used.20instead.20of.20any.20profiles
 Multiple profiles present on element Patient.identifier. Base element type will be used instead of any profiles.
+Multiple profiles present on element Patient.address. Base element type will be used instead of any profiles.
