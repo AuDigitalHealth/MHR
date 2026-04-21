@@ -2,7 +2,7 @@
 id: au.gov.digitalhealth.fhir.mhr
 packageId: au.gov.digitalhealth.fhir.mhr
 canonical: http://digitalhealth.gov.au/fhir/mhr
-name: MHRFHIR
+name: MHR_FHIR
 title: My Health Record FHIR Implementation Guide
 description: An Implementation Guide that describes the new FHIR capabilities added to the My Health Record system by the MHRonFHIR project. It also provides a detailed guidance for systems wanting to connect to the My Health Record system using the newly introduced FHIR APIs.
 
@@ -10,11 +10,11 @@ status: draft # draft | active | retired | unknown
 releaseLabel: ci-build
 experimental: false
 
-version: 0.1.1
+version: 26.0.0
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 language: en
 
-copyrightYear: 2025+
+copyrightYear: 2026+
 copyright: >-
   Copyright © 2025 Australian Digital Health Agency - All rights reserved. This content is licensed under a Creative Commons Attribution 4.0 International License. See https://creativecommons.org/licenses/by/4.0/.
 license: CC-BY-4.0 # https://www.hl7.org/fhir/valueset-spdx-license.html
