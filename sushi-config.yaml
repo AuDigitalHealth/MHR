@@ -2,7 +2,7 @@
 id: au.gov.digitalhealth.fhir.mhr
 packageId: au.gov.digitalhealth.fhir.mhr
 canonical: http://digitalhealth.gov.au/fhir/mhr
-name: MHR_FHIR
+name: MHR_ImplementationGuide
 title: My Health Record FHIR Implementation Guide
 description: An Implementation Guide that describes the new FHIR capabilities added to the My Health Record system by the MHRonFHIR project. It also provides a detailed guidance for systems wanting to connect to the My Health Record system using the newly introduced FHIR APIs.
 
@@ -10,61 +10,45 @@ status: draft # draft | active | retired | unknown
 releaseLabel: ci-build
 experimental: false
 
-version: 26.0.0
+version: 26.0.0-alpha.1
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 language: en
 
 copyrightYear: 2026+
-copyright: >-
-  Copyright © 2026 Australian Digital Health Agency - All rights reserved. This content is licensed under a Creative Commons Attribution 4.0 International License. See https://creativecommons.org/licenses/by/4.0/.
+copyright: This content is licensed under a Creative Commons Attribution 4.0 International License. See [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/)
 license: CC-BY-4.0 # https://www.hl7.org/fhir/valueset-spdx-license.html
-useContext:
-  - code:
-      system: "http://terminology.hl7.org/CodeSystem/usage-context-type"
-      code: "jurisdiction"
-    valueCodeableConcept:
-      coding:
-        - system: "urn:iso:std:iso:3166"
-          code: "AU"
-          display: "Australia"
 
 publisher:
-    name: The Australian Digital Health Agency
-    url: https://www.digitalhealth.gov.au/
-    email: help@digitalhealth.gov.au
+    name: Australian Digital Health Agency
+
 contact:
   - name: Australian Digital Health Agency
     telecom:
       - system: email # phone | fax | email | pager | url | sms | other
         value: mailto:help@digitalhealth.gov.au
-        use: work
+      - system: url
+        value: https://www.digitalhealth.gov.au/
 
 # The dependencies property corresponds to IG.dependsOn. The key is the
 # package id and the value is the version (or dev/current). For advanced
 # use cases, the value can be an object with keys for id, uri, and version.
 dependencies:
-  au.gov.digitalhealth.fhir.crss:
-    id: crss
-    version: dev
-    uri: http://digitalhealth.gov.au/fhir/crss/ImplementationGuide/au.gov.digitalhealth.fhir.crss
   hl7.fhir.au.base: 
-    version: 6.0.0
+    version: 7.0.0-ballot1
     uri: http://hl7.org.au/fhir/ImplementationGuide/hl7.fhir.au.base
   hl7.fhir.au.core: 
-    version: 2.0.0
+    version: 3.0.0-ballot1
     uri: http://hl7.org.au/fhir/core/ImplementationGuide/hl7.fhir.au.core
   hl7.fhir.uv.fhir-clinical-document:
-    version: 1.0.1
+    version: 1.1.0
     uri: http://hl7.org/fhir/uv/fhir-clinical-document/ImplementationGuide/hl7.fhir.uv.fhir-clinical-document
   hl7.fhir.uv.ips:
-    version: 2.0.0
+    version: 2.0.1
     uri: http://hl7.org/fhir/uv/ips/ImplementationGuide/hl7.fhir.uv.ips
   hl7.fhir.au.ps: 
-    version: 1.0.0-ballot
+    version: 1.0.0
     uri: http://hl7.org.au/fhir/ps/ImplementationGuide/hl7.fhir.au.ps
-  ihe.iti.mhd: 
-    version: 4.2.3
-    uri: https://profiles.ihe.net/ITI/MHD/ImplementationGuide/ihe.iti.mhd
+
 
 # The pages property corresponds to IG.definition.page. SUSHI can
 # auto-generate the page list, but if the author includes pages in
@@ -81,20 +65,28 @@ dependencies:
 pages:
   index.md:
     title: Home
-  client-services.md:
-    title: Client Services
-    # healthApiGateway.md:
-    #   title: Health API Gateway and interfaces      
-    mofFhirGateway.md:
-      title: MoF FHIR Gateway and interfaces
-      mofFhirGateway-getDocumentList.md:
+  mof-gateway-interfaces.md:
+    title: MoF FHIR Gateway Interfaces
+    mofFhirGateway_upload.md:
+      title: MoF FHIR Gateway - Upload interfaces
+      mofFhirGateway_upload_document.md:
+        title: MoF FHIR Gateway - Upload document interface
+      mofFhirGateway_upload_firstclass.md:
+        title: MoF FHIR Gateway - Upload first-class resource interface
+    mofFhirGateway_discovery.md:
+      title: MoF FHIR Gateway - Discovery interfaces
+      mofFhirGateway_discovery_document.md:
         title: MoF FHIR Gateway - Get document list
-      mofFhirGateway-getDocumentBundle.md:
+      mofFhirGateway_discovery_firstclass.md:
+        title: MoF FHIR Gateway - Get first-class resources list
+    mofFhirGateway_retrieval.md:
+      title: MoF FHIR Gateway - Retrieval interfaces
+      mofFhirGateway_retrieval_document.md:
         title: MoF FHIR Gateway - Get document bundle
-      mofFhirGateway-getDocumentNonBundle.md:
-        title: MoF FHIR Gateway - Get document non-bundle
-      http-headers.md:
-        title: Health API Gateway - HTTP headers  
+      mofFhirGateway_retrieval_firstclass.md:
+        title: MoF FHIR Gateway - Get first-class resource
+    http-headers.md:
+      title: Health API Gateway - HTTP headers  
   artifacts.html:
     title: FHIR Artefacts
     profiles-and-extensions.md:
@@ -108,11 +100,13 @@ pages:
     actors.md:
       title: Actor Definitions
     examples.md:
-      title: Examples  
+      title: Examples
   conformance.md:
     title: Conformance
-  policy-and-governance.md:
-    title: Policy and Governance
+  guidance.md:
+    title: Guidance
+  security-and-privacy.md:
+    title: Security and Privacy
   downloads.md:
     title: Downloads
   known-issues.md:
@@ -173,19 +167,20 @@ parameters:
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 menu:
   Home: index.html
-  Client Services:
-    # Health API Gateway and interfaces: healthApiGateway.html
-    MoF FHIR Gateway and interfaces: mofFhirGateway.html
-  FHIR Artefacts:
-    "Artefacts Summary": artifacts.html
-    "Profiles and Extensions": profiles-and-extensions.html
-    "Terminology": terminology.html
-    "Capability Statements": capability-statements.html
-    "Search Parameters": search-parameters.html
-    "Actor Definitions": actors.html
-    "Examples": examples.html
+  MoF FHIR Gateway Interfaces:
+    Upload interfaces: mofFhirGateway_upload.html
+    Discovery interfaces: mofFhirGateway_discovery.html
+    Retrieval interfaces: mofFhirGateway_retrieval.html
   Conformance: conformance.html
-  Policy and Governance: policy-and-governance.html
+  Guidance: guidance.html
+  Security and Privacy: security-and-privacy.html
+  FHIR Artefacts:
+    Artefacts Summary: artifacts.html
+    Actors: actors.html
+    Capability Statements: capability-statements.html
+    Profiles and Extensions: profiles-and-extensions.html
+    Terminology: terminology.html
+  Examples: examples.html
   Support:
     Known Issues: known-issues.html
     Downloads: downloads.html
@@ -318,7 +313,7 @@ instanceOptions:
   # Determines for which types of Instances SUSHI will automatically set meta.profile
   # if InstanceOf references a profile:
   #
-  # setMetaProfile: always # always | never | inline-only | standalone-only
+  setMetaProfile: never # always | never | inline-only | standalone-only
   #
   #
   # Determines for which types of Instances SUSHI will automatically set id
