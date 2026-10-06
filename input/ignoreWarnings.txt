@@ -5,14 +5,11 @@
 # See https://github.com/FHIR/sample-ig/blob/master/input/ignoreWarnings.txt for examples
 
 # Suppress information about version pinning
-Pinned the version of http://digitalhealth.gov.au/fhir/crss/%
 Pinned the version of http://digitalhealth.gov.au/fhir/mhr/%
 Pinned the version of http://hl7.org/fhir/%
 Pinned the version of http://hl7.org.au/fhir/%
 Pinned the version of http://terminology.hl7.org/%
 Pinned the version of https://healthterminologies.gov.au/fhir/%
-Pinned the version of https://profiles.ihe.net/ITI/MHD/%
-Pinned the version of http://ihe.net/fhir/ihe.formatcode.fhir/%
 
 # Narrative best practice warning
 Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
@@ -22,9 +19,6 @@ The HTML fragment 'expansion-params.xhtml' is not included anywhere in the produ
 
 # Known IG Publisher tooling error; see https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/expansion.20parameters.20error
 No definition could be found for URL value 'http://hl7.org/fhir/tools/StructureDefinition/expansion-parameters'
-
-# As a result of deriving from the #dev CRSS package, these warnings are raised. These will be eliminated once the package is publicly available to the IG build tooling
-Hyperlink scheme 'file' in 'file://C:\work\git\ADHA\adha-crss\output/%
 
 # NCTS terminology is inaccessible to the FHIR publishing tooling
 A definition could not be found for Canonical URL 'https://healthterminologies.gov.au/fhir/StructureDefinition/%
