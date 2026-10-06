@@ -1,7 +1,5 @@
 > {% include active-development-boilerplate.md %}
 
-{% include plain-language-description.md %}
-
 ### Introduction
 
 Introduction .... TBD
@@ -12,9 +10,26 @@ This document is intended for solutions architects, software developers, and oth
 
 ### How to read this guide
 
-This guide is divided into several pages which are listed at the top of each page in the menu bar. It's recommended to follow the sequence below when reading the guide to get the most out of it.
+This guide is divided into several pages which are listed at the top of each page in the menu bar.
 
-TBD
+- [Home](index.html): This page provides the introduction and scope for the implementation guide.
+- [MHR Interfaces](mhr-interfaces.html): This page provides an overview of the My Health Record interfaces.
+- [Conformance](conformance.html): This page describes the set of rules to claim conformance to this guide including capability statements and actor definitions.
+- [Guidance](guidance.html): This page provides implementation guidance and best practices for using the My Health Record FHIR IG.
+- [Security and Privacy](security-and-privacy.html): This page provides Security requirements including TLS encryption standards, FHIR communications security, and privacy obligations for My Health Record implementations.
+- [FHIR Artefacts](artifacts.html): These pages provide detailed descriptions and formal definitions for all the FHIR artefacts defined in this guide.
+  - [Artifacts Summary](artifacts.html): This page provides a comprehensive summary of all FHIR artifacts defined in this implementation guide including profiles, extensions, terminology, and other conformance resources.
+  - [Actors](actors.html): This page defines the My Health Record actors.
+  - [Capability Statements](capability-statements.html): This page defines the expected FHIR capabilities of My Health Record actors.
+  - [Profiles and Extensions](profiles-and-extensions.html): This page lists the FHIR profiles and extensions that are defined in this guide.
+  - [Search Parameters](artifacts.html#behavior-search-parameters): This page lists the FHIR search parameters that are defined in this guide.
+  - [Terminology](terminology.html): This page lists the FHIR terminology that are defined in this guide.
+- [Examples](examples.html): This page lists the sample instances of FHIR resources conforming to the FHIR profiles.
+- [Support](downloads.html): This section provides support resources for implementers.
+  - [Known Issues](known-issues.html): This page lists known issues with this specification at the time of publishing along with their descriptions.
+  - [Downloads](downloads.html): This page provides links to downloadable artefacts including the Agency FHIR NPM package.
+- [Change Log](changelog.html): This page documents the version history and changes made to this implementation guide across different releases.
+- [License and Legal](legal.html): This page lists the licensing, copyright, and disclaimers under which this guide is issued.
 
 ### Relationships with other work
 
