@@ -65,56 +65,54 @@ dependencies:
 pages:
   index.md:
     title: Home
-  mof-gateway-interfaces.md:
-    title: MoF FHIR Gateway Interfaces
+  mhr-interfaces.md:
+    title: MHR FHIR Gateway Interfaces
     mofFhirGateway_upload.md:
-      title: MoF FHIR Gateway - Upload interfaces
+      title: MHR FHIR Gateway - Upload interfaces
       mofFhirGateway_upload_document.md:
-        title: MoF FHIR Gateway - Upload document interface
+        title: MHR FHIR Gateway - Upload document interface
       mofFhirGateway_upload_firstclass.md:
-        title: MoF FHIR Gateway - Upload first-class resource interface
+        title: MHR FHIR Gateway - Upload first-class resource interface
     mofFhirGateway_discovery.md:
-      title: MoF FHIR Gateway - Discovery interfaces
+      title: MHR FHIR Gateway - Discovery interfaces
       mofFhirGateway_discovery_document.md:
-        title: MoF FHIR Gateway - Get document list
+        title: MHR FHIR Gateway - Get document list
       mofFhirGateway_discovery_firstclass.md:
-        title: MoF FHIR Gateway - Get first-class resources list
+        title: MHR FHIR Gateway - Get first-class resources list
     mofFhirGateway_retrieval.md:
-      title: MoF FHIR Gateway - Retrieval interfaces
+      title: MHR FHIR Gateway - Retrieval interfaces
       mofFhirGateway_retrieval_document.md:
-        title: MoF FHIR Gateway - Get document bundle
+        title: MHR FHIR Gateway - Get document bundle
       mofFhirGateway_retrieval_firstclass.md:
-        title: MoF FHIR Gateway - Get first-class resource
-    http-headers.md:
-      title: Health API Gateway - HTTP headers  
-  artifacts.html:
-    title: FHIR Artefacts
-    profiles-and-extensions.md:
-      title: Profiles and Extensions
-    terminology.md:
-      title: Terminology
-    capability-statements.md:
-      title: Capability Statements
-    search-parameters.md:
-      title: Search Parameters
-    actors.md:
-      title: Actor Definitions
-    examples.md:
-      title: Examples
+        title: MHR FHIR Gateway - Get first-class resource
   conformance.md:
     title: Conformance
   guidance.md:
     title: Guidance
   security-and-privacy.md:
     title: Security and Privacy
-  downloads.md:
-    title: Downloads
+  artifacts.html:
+    title: FHIR Artefacts
+    actors.md:
+      title: Actor Definitions
+    capability-statements.md:
+      title: Capability Statements
+    profiles-and-extensions.md:
+      title: Profiles and Extensions
+    terminology.md:
+      title: Terminology
+    search-parameters.md:
+      title: Search Parameters
+  examples.md:
+    title: Examples
   known-issues.md:
     title: Known Issues
-  legal.md:
-    title: Licence and Legal
+  downloads.md:
+    title: Downloads
   changelog.md:
-    title: Change Log  
+    title: Change Log 
+  legal.md:
+    title: Licence and Legal 
 #
 #
 # The parameters property represents IG.definition.parameter. Rather
@@ -167,7 +165,7 @@ parameters:
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 menu:
   Home: index.html
-  MoF FHIR Gateway Interfaces:
+  MHR Interfaces:
     Upload interfaces: mofFhirGateway_upload.html
     Discovery interfaces: mofFhirGateway_discovery.html
     Retrieval interfaces: mofFhirGateway_retrieval.html
@@ -179,6 +177,7 @@ menu:
     Actors: actors.html
     Capability Statements: capability-statements.html
     Profiles and Extensions: profiles-and-extensions.html
+    Search Parameters: search-parameters.html
     Terminology: terminology.html
   Examples: examples.html
   Support:
