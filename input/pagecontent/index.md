@@ -6,7 +6,9 @@ Introduction .... TBD
 
 ### Intended audience
 
-This document is intended for solutions architects, software developers, and other technical personnel interested in implementing or consuming the CRS services.
+This implementation guide is aimed at software development teams, architects, designers and other technical personnel interested in implementing or consuming the My Health Record FHIR API services.
+
+This implementation guide and related artefacts are technical in nature and the audience is expected to be familiar with the language of health data specifications and to have some familiarity with health information standards and specifications, such as FHIR.
 
 ### How to read this guide
 
