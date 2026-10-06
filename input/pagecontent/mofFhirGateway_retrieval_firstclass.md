@@ -35,41 +35,57 @@ The [MHR Requester](ActorDefinition-MHRRequester.html) executes an HTTP search a
 
 The `<query>` represents a series of encoded name-value pairs representing the filter for the query, as specified in Section [Query Search Parameters](mofFhirGateway-getDocumentList.html#query-search-parameters), as well as control parameters to modify the behavior of the [MHR System](ActorDefinition-MHRSystem.html) such as response format, or pagination.
 
-#### Query Search Parameters
+#### Supported DocumentReference search parameters
 
 The [MHR Requester](ActorDefinition-MHRRequester.html) may supply, and the [MHR System](ActorDefinition-MHRSystem.html) shall be capable of processing, all query parameters listed below. All query parameter values shall be appropriately encoded per RFC3986 "percent" encoding rules. Note that percent encoding does restrict the character set to a subset of ASCII characters which is used for encoding all other characters used in the URL.
 
 | Parameter | Type | Cardinality | Definition | Document sharing nomenclature (XDS.b) | Notes |
 | :----- | :----- | :----- | :----- | :----- | :----- |
-| `patient.identifier` | token | 1..1 | The IHI identifier associated with the patient | `$XDSDocumentEntry.PatientId` | Uses FHIR Chaining Parameters methodology |
-| `status` | token | 1..1 | The status of the DocumentReference Resource | `$XDSDocumentEntry.Status` | Uses short codes: current, superseded **TODO** - add ValueSet link|
-| `author.given` | string | 0..* | The given name of the author person | `$XDSDocumentEntry.AuthorPerson` | Uses FHIR Chaining Parameters methodology |
-| `author.family` | string | 0..* | The family name of the author person | `$XDSDocumentEntry.AuthorPerson` | Uses FHIR Chaining Parameters methodology |
-| `category` | token | 0..* | The general classification of the DocumentReference, representing the classCode of the document | `$XDSDocumentEntry.ClassCode` | |
-| `contenttype` | token | 0..* | The MIME type of the document | `$XDSDocumentEntry.MimeType` | |
-| `creation` | dateTime | 0..* | [Custom parameter](https://profiles.ihe.net/ITI/MHD/SearchParameter-DocumentReference-Creation.html) for searching against the referenced document creation time | `$XDSDocumentEntry.CreationTimeFrom` / `$XDSDocumentEntry.CreationTimeTo` | `ge` modifier maps to `CreationTimeFrom`, `lt` modifier maps to `CreationTimeTo` |
-| `custodian` | reference | 0..* | The organisation which maintains the document | N/A | |
-| `date` | date | 0..* | When the DocumentReference instance itself was created | N/A | |
-| `description` | string | 0..* | A brief description of the document | `$XDSDocumentEntry.title` | |
-| `encounter` | reference | 0..* | Context of the document content | N/A | |
-| `facility` | token | 0..* | The kind of facility | `$XDSDocumentEntry.HealthcareFacilityTypeCode` | |
-| `format` | token | 0..* | The format of the DocumentReference | `$XDSDocumentEntry.FormatCode` | |
-| `identifier` | token | 0..* | An identifier for the DocumentReference and/or contained document | `XDSDocumentEntry.uniqueId` for `DocumentReference.masterIdentifier` and `XDSDocumentEntry.entryUUID` for `DocumentReference.identifier` | Searches `DocumentReference.masterIdentifier` and `DocumentReference.identifier` |
-| `period` | date | 0..* | The time of service being documented | `$XDSDocumentEntry.ServiceStartTimeFrom` / `$XDSDocumentEntry.ServiceStartTimeTo` / `$XDSDocumentEntry.ServiceStopTimeFrom` / `$XDSDocumentEntry.ServiceStopTimeTo` | Period search parameter specifies interval overlap. `ge` modifier maps to `ServiceStartTimeFrom/ServiceStopTimeFrom`, `lt` modifier maps to `ServiceStartTimeTo/ServiceStopTimeTo` |
-| `related` | reference | 0..* | Other identifiers associated with the DocumentReference | `$XDSDocumentEntry.ReferenceIdList` | |
-| `security-label` | token | 0..* | Token specifying the security labels of the document | N/A | MHR RLS requires this field to have a fixed value 'NA'. Normally `XDSDocumentEntry.confidentialityCode` would map to `DocumentReference.securityLabel`. Since RLS requires a fixed value, we may reserve `DocumentReference.securityLabel` for other potential usage such as access control. |
-| `setting` | token | 0..* | The specific practice setting | `$XDSDocumentEntry.PracticeSettingCode` | |
-| `type` | token | 0..* | The specific type of the DocumentReference | `$XDSDocumentEntry.TypeCode` | |
+| `patient.identifier` | token | mandatory | The IHI identifier associated with the patient | `$XDSDocumentEntry.PatientId` | Uses FHIR Chaining Parameters methodology |
+| `status` | token | mandatory | The status of the DocumentReference Resource | `$XDSDocumentEntry.Status` | Uses short codes: current, superseded **TODO** - add ValueSet link|
+| `category` | token | optional | The general classification of the DocumentReference, representing the classCode of the document | `$XDSDocumentEntry.ClassCode` | |
+| `contenttype` | token | optional | The MIME type of the document | `$XDSDocumentEntry.MimeType` | |
+| `creation` | dateTime | optional | [Custom parameter](https://profiles.ihe.net/ITI/MHD/SearchParameter-DocumentReference-Creation.html) for searching against the referenced document creation time | `$XDSDocumentEntry.CreationTimeFrom` / `$XDSDocumentEntry.CreationTimeTo` | `ge` modifier maps to `CreationTimeFrom`, `lt` modifier maps to `CreationTimeTo` |
+| `period` | date | optional | The time of service being documented | `$XDSDocumentEntry.ServiceStartTimeFrom` / `$XDSDocumentEntry.ServiceStartTimeTo` / `$XDSDocumentEntry.ServiceStopTimeFrom` / `$XDSDocumentEntry.ServiceStopTimeTo` | Period search parameter specifies interval overlap. `ge` modifier maps to `ServiceStartTimeFrom/ServiceStopTimeFrom`, `lt` modifier maps to `ServiceStartTimeTo/ServiceStopTimeTo` |
+| `type` | token | optional | The specific type of the DocumentReference | `$XDSDocumentEntry.TypeCode` | |
 
-#### Control Parameters
+#### Unsupported DocumentReference search parameters
+
+The [MHR System](ActorDefinition-MHRSystem.html) is not required to support search parameters other than those listed above. If the [MHR Requester](ActorDefinition-MHRRequester.html) includes unsupported search parameters in the query, the [MHR System](ActorDefinition-MHRSystem.html) shall ignore those parameters and process the query based on the supported parameters only. The following standard [FHIR DocumentReference search parameters](https://hl7.org/fhir/R4/documentreference.html#search) are examples of parameters that are not supported by the MHR System for this transaction:
+
+| Parameter | Type | Definition | Notes |
+| :----- | :----- | :----- | :----- |
+| `authenticator` | reference | Who/what authenticated the document|  |
+| `author` | string | The given name of the author person |  |
+| `custodian` | reference | The organisation which maintains the document | |
+| `date` | date |  When the DocumentReference instance itself was created | |
+| `description` | string | A brief description of the document | |
+| `encounter` | reference | Context of the document content | |
+| `event` | token | Main clinical acts documented | |
+| `facility` | token |  The kind of facility | |
+| `format` | token | The format of the DocumentReference | |
+| `identifier` | token | An identifier for the DocumentReference and/or contained document | |
+| `language` | token | Human language of the content (BCP-47) | |
+| `location` | uri | Uri where the data can be found | |
+| `related` | reference | Other identifiers associated with the DocumentReference |  |
+| `relatesto` | reference | Target of the relationship |  |
+| `relation` | token | replaces, transforms, signs, appends |  |
+| `relationship` | composite | Combination of relation and relatesTo |  |
+| `security-label` | token | Token specifying the security labels of the document |  |
+| `setting` | token |  The specific practice setting |  |
+| `subject` | reference | Who/what is the subject of the document |  |
+
+**TODO** - or should queries with unsupported parameters be rejected with an error response instead of ignoring the unsupported parameters?
+
+#### Control parameters
 
 | Parameter | Type | Cardinality | Definition | Notes |
 | :----- | :----- | :----- | :----- | :----- |
-| `_format` | token | 0..1 | The format of the response bundle | E.g. `application/fhir+json` or `application/fhir+xml` |
-| `_count` | number | 0..1 | The maximum number of resources to return in the response bundle | |
-| `_sort` | string | 0..1 | The parameter to sort the results by | E.g. `date` or `-date` for descending order |
+| `_format` | token | optional | The format of the response bundle | E.g. `application/fhir+json` or `application/fhir+xml` |
+| `_count` | number | optional | The maximum number of resources to return in the response bundle | |
+| `_sort` | string | optional | The parameter to sort the results by | E.g. `date` or `-date` for descending order |
 
-#### Example Request
+#### Example request
 
 The following example searches for DocumentReference resources associated with a patient with IHI 8003608833357361, that are of type LOINC code 34133-9 (Summary of episode note), created on or after January 1, 2024, and are currently active:
 

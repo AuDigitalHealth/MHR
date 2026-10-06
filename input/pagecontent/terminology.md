@@ -3,6 +3,5 @@ The [value sets](http://hl7.org/fhir/R4/valueset.html) and [code systems](http:/
 ### Value sets
 {% include list-simple-valuesets.xhtml %}
 
-
 ### Code systems
 {% include list-simple-codesystems.xhtml %}
