@@ -195,3 +195,23 @@ sequenceDiagram
 1. MedicationRequest - refer to [MoF FHIR Gateway - Get MedicationRequest](mofFhirGateway_retrieval_firstclass_medicationrequest.html)
 2. MedicationDispense - refer to [MoF FHIR Gateway - Get MedicationDispense](mofFhirGateway_retrieval_firstclass_medicationdispense.html)
 
+<script type="text/javascript">
+(function() {
+  // the template renders mermaid diagrams in sandboxed iframes with no natural height, forcing a scrollbar; re-render inline instead
+  var mermaidSources = [];
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre.language-mermaid code.language-mermaid').forEach(function(code) {
+      mermaidSources.push(code.textContent);
+    });
+  });
+  window.addEventListener('load', function() {
+    if (!window.mermaid) { return; }
+    document.querySelectorAll('div.mermaid').forEach(function(div, i) {
+      div.removeAttribute('data-processed');
+      div.textContent = mermaidSources[i] || div.textContent;
+    });
+    mermaid.initialize({ securityLevel: 'loose' });
+    mermaid.run();
+  });
+})();
+</script>
