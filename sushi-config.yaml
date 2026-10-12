@@ -85,6 +85,10 @@ pages:
         title: MHR FHIR Gateway - Get document bundle
       mofFhirGateway_retrieval_firstclass.md:
         title: MHR FHIR Gateway - Get first-class resource
+        mofFhirGateway_retrieval_firstclass_medicationrequest.md:
+          title: MHR FHIR Gateway - Get MedicationRequest
+        mofFhirGateway_retrieval_firstclass_medicationdispense.md:
+          title: MHR FHIR Gateway - Get MedicationDispense
   conformance.md:
     title: Conformance
   guidance.md:
