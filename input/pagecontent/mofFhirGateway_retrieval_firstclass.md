@@ -2,21 +2,9 @@ Retrieval of a specific first-class resource is performed using the document ID 
 
 The high-level flow is shown in the following diagram.
 
-```mermaid
-flowchart LR
-    Client
-    Facade["MoF Façade"]
-    Adapter["Adapter:<br/>Get Document"]
-    MyHR["Existing MyHR via OSB"]
-    NRS["MoF NRS"]
-    
-    Client -->|"1 - B2B FHIR Client<br/>GET /{resource}?<br/>identifier=document ID"| Facade
-    Facade -->|2 - Forward request to<br/>Get Document Camel route| Adapter
-    Adapter -->|3 - Functional_Authorise| MyHR
-    Adapter -->|4 - GET document<br/>identifier=Document ID| NRS
-    Adapter -->|5 - Convert from CDA<br/>to FHIR if required| Adapter
-    Adapter -->|6 - Return FHIR resource<br/>to caller| Facade
-```
+<div style="clear: both; text-align: center; margin: 1.5em 0;">
+  <img src="mofFhirGateway-retrieval-firstclass-overview.svg" alt="High-level flow for retrieving a first-class resource" style="display: block; margin: 0 auto; max-width: 100%; height: auto;"/>
+</div>
 
 > Note the document identifier `<system>` is a placeholder and the real implementation will use the value documented in the Agency's Implementation Guide.
 
@@ -154,64 +142,12 @@ GET /DocumentReference/531052/$binary-access-read?path=DocumentReference.content
 This returns the native binary resource (i.e. it is NOT base64 encoded). The Adapter extracts the CDA_ROOT.XML file from the zip, transforms it to FHIR, and returns it to the caller.
 
 ## Sequence Diagram
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Client as FHIR Client
-    participant GW as API Gateway
-    participant Facade as MoF Façade
-    participant Adapter as Adapter: Get Document
-    participant OSB as Existing MyHR (OSB)
-    participant OES as OES/OID
-    participant RLS as RLS
-    participant NRS as MoF NRS
 
-    Client->>GW: GET /{resource}?patient.identifier=<IHI>&identifier=DocumentID
-    GW->>Facade: Forward (token validated at gateway)
-    Facade->>Adapter: Forward to Get Document Camel route
-
-    Adapter->>OSB: OSB_Functional_Authorise (IHI, DocumentID)
-    OSB->>OES: Functional Authorisation
-    Note right of OES: 1. IHI is present and active<br/>2. Org has read access<br/>3. Document type authorised
-    OES-->>OSB: Authorisation "approved"
-    OSB->>RLS: Verify DocumentID is in the allowed list for patient IHI
-    RLS-->>OSB: DocumentID confirmed — patient details (IHI, name, gender, birthDate)
-    OSB-->>Adapter: Approval + patient details (IHI, name, gender, birthDate)
-
-    Adapter->>NRS: GET /DocumentReference?patient:Patient.identifier=<system>|<IHI>><br/>&identifier=<system>|<DocumentID>&_include=DocumentReference:related
-    NRS-->>Adapter: DocumentReference (potentially with FHIR resource as an include)
-    alt A FHIR resource is not returned along with the DocumentReference. Retrieve the CDA.zip and convert to FHIR on-the-fly
-      Adapter->>NRS: GET /DocumentReference/<resource.id>/$binary-access-read?path=DocumentReference.content.attachment
-      NRS-->>Adapter: Return the CDA.zip as a binary stream 
-      Adapter->>Adapter: Convert the CDA content to FHIR
-    end
-    Adapter-->>Facade: Resource (FHIR R4)
-    Facade-->>GW: Resource (FHIR R4)
-    GW-->>Client: 200 OK — Resource (FHIR R4)
-```
+<div style="overflow-x: auto; margin: 1.5em 0;">
+  <img src="mofFhirGateway-retrieval-firstclass-sequence.svg" alt="Sequence diagram for retrieving a first-class resource" style="max-width: none; height: auto; display: block;"/>
+</div>
 
 ### Supported resources
 
 1. MedicationRequest - refer to [MoF FHIR Gateway - Get MedicationRequest](mofFhirGateway_retrieval_firstclass_medicationrequest.html)
 2. MedicationDispense - refer to [MoF FHIR Gateway - Get MedicationDispense](mofFhirGateway_retrieval_firstclass_medicationdispense.html)
-
-<script type="text/javascript">
-(function() {
-  // the template renders mermaid diagrams in sandboxed iframes with no natural height, forcing a scrollbar; re-render inline instead
-  var mermaidSources = [];
-  document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('pre.language-mermaid code.language-mermaid').forEach(function(code) {
-      mermaidSources.push(code.textContent);
-    });
-  });
-  window.addEventListener('load', function() {
-    if (!window.mermaid) { return; }
-    document.querySelectorAll('div.mermaid').forEach(function(div, i) {
-      div.removeAttribute('data-processed');
-      div.textContent = mermaidSources[i] || div.textContent;
-    });
-    mermaid.initialize({ securityLevel: 'loose' });
-    mermaid.run();
-  });
-})();
-</script>
