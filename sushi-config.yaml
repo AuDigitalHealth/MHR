@@ -90,6 +90,8 @@ pages:
           title: MHR FHIR Gateway - Get MedicationRequest
         mofFhirGateway_retrieval_firstclass_medicationdispense.md:
           title: MHR FHIR Gateway - Get MedicationDispense
+    mofFhirGateway_deletion.md:
+      title: MHR FHIR Gateway - Deletion interfaces      
   conformance.md:
     title: Conformance
   guidance.md:
@@ -174,6 +176,7 @@ menu:
     Upload interfaces: mofFhirGateway_upload.html
     Discovery interfaces: mofFhirGateway_discovery.html
     Retrieval interfaces: mofFhirGateway_retrieval.html
+    Deletion interfaces: mofFhirGateway_deletion.html
   Conformance: conformance.html
   Guidance: guidance.html
   Security and Privacy: security-and-privacy.html
