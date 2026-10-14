@@ -73,7 +73,7 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * dosageInstruction[0].route.coding[0].display = "Oral route"
 
 * dispenseRequest.numberOfRepeatsAllowed = 5
-* dispenseRequest.dispenseInterval = 20 'd'
+* dispenseRequest.dispenseInterval = 28 'd'
 * dispenseRequest.validityPeriod.start = "2026-01-12"
 * dispenseRequest.validityPeriod.end = "2027-01-12"
 * dispenseRequest.quantity.value = 30
