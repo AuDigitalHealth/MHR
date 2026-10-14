@@ -74,6 +74,10 @@ pages:
         title: MHR FHIR Gateway - Upload document interface
       mofFhirGateway_upload_firstclass.md:
         title: MHR FHIR Gateway - Upload first-class resource interface
+      mofFhirGateway_upload_medicationrequest.md:
+        title: MHR FHIR Gateway - Upload MedicationRequest interface
+      mofFhirGateway_upload_medicationdispense.md:
+        title: MHR FHIR Gateway - Upload MedicationDispense interface
     mofFhirGateway_discovery.md:
       title: MHR FHIR Gateway - Discovery interfaces
       mofFhirGateway_discovery_document.md:
