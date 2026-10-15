@@ -1,65 +1,86 @@
 ### Overview
 
+This page describes the common pattern for uploading first-class FHIR resources to the MHR FHIR Façade. Resource-specific pages identify the supported resource type, applicable profile, any resource-specific processing, and examples.
+
 #### Sequence diagram
 
 ```mermaid
 sequenceDiagram
   autonumber
   participant Client as FHIR Client
-  participant Facade as MoF Façade
-  participant Profile as Profile Repository
-  participant Onto as Terminology Server
+  participant Facade as MHR FHIR Façade
+  participant Validation as Profile and terminology validation
   participant Adapter as MoF Adapter
   participant NRS as MoF NRS
 
   Client->>Facade: POST /<<resource>> (FHIR R4)
-  Facade->>Profile: Validate incoming FHIR instance
-  Profile->>Onto: Validate terminology codes
-  Onto-->>Profile: Terminology validation result
-  Profile-->>Facade: Validation passed
-
-  Facade->>Adapter: Forward request to the adapter
-
-  Adapter->>Adapter: Create transaction Bundle
-  Adapter->>NRS: Persist the FHIR transaction bundle
-  NRS-->>Adapter: Committed — resource IDs assigned
-
-  Adapter-->>Facade: Success (created resource references)
-  Facade-->>Client: 201 Created
+  Facade->>Validation: Validate against applicable profile and terminology
+  Validation-->>Facade: Validation result
+  alt Validation succeeds
+    Facade->>Adapter: Forward request for persistence
+    Adapter->>NRS: Persist transaction
+    NRS-->>Adapter: Persistence result and created resource references
+    Adapter-->>Facade: Persistence result
+    Facade-->>Client: 201 Created with Location of created resource
+  else Validation fails
+    Facade-->>Client: Error response with OperationOutcome
+  end
 ```
 
 ##### Overview of steps
 
-1. The FHIR Client sends a `POST` request to the MoF Façade endpoint associated with the specific resource, e.g., a `MedicationRequest` resource to the `/MedicationRequest` endpoint.
-2. The MoF Façade validates the incoming FHIR instance against the relevant profile using the Profile Repository
-3. The Profile Repository validates any terminology codes with the Terminology Server
-4. The Terminology Server returns the validation result to the Profile Repository.
-5. The Profile Repository returns the validation result to the MoF Façade. Alternate flow: If validation fails, an error response is returned to the FHIR Client.
-6. Upon successful validation, the MoF Façade forwards the request to the MoF Adapter, for internal processing
-7. The MoF Adapter creates a FHIR transaction Bundle containing the specific submitted resource and other related resources, such as DocumentReference, Provenance.
-8. The MoF Adapter sends the transaction Bundle to the MoF NRS for persistence.
-9. The MoF NRS commits the transaction and returns the assigned resource IDs to the MoF Adapter.
-10. The MoF Adapter returns a success response with the created resource references to the MoF Façade.
-11. The MoF Façade responds to the FHIR Client with a `201 Created` status.
+1. The FHIR Client sends a `POST` request to the endpoint for the resource type being uploaded, for example, `/MedicationRequest`.
+2. The MHR FHIR Façade instigates validation of the submitted resource against the profile applicable to that resource type, including terminology requirements. The resource-specific upload page identifies the profile.
+3. The validation result is returned to the MHR FHIR Façade.
+4. When validation succeeds, the façade forwards the request for persistence.
+5. The submitted resource is sent for persistence within a transaction Bundle.
+6. The MoF NRS returns the persistence result to the adapter.
+7. The adapter returns the persistence result to the façade.
+8. The façade returns the persistence result to the client when the resource is successfully created.
+9. The alternate path when validation fails, the façade returns an error response with an `OperationOutcome` describing the validation issues.
 
-#### Inputs
+### Assumptions
 
-The uploading client SHALL include the necessary HTTP headers and provide a valid instance of the specific resource being uploaded in the request body.
+The submitting client is assumed to have the necessary authentication and authorisation to perform the upload operation. TODO - add reference to the relevant content
 
-### HTTP Headers
+### Inputs
 
-TBD - probably refer out to a common HTTP headers documentation section
+The uploading client **SHALL** send a single FHIR resource instance in the request body and include the HTTP headers required by the interface.
 
-### Body HTTP
+The resource-specific upload pages identify the resource type, applicable profile, and any additional requirements for the request body.
 
-The request body SHALL contain a valid instance of the specific resource being uploaded.
+#### HTTP Headers
 
-#### Processing
+To be confirmed:
 
-#### Outputs
+The request SHALL set `Content-Type` to the FHIR media type matching its body (`application/fhir+json` or `application/fhir+xml`) and SHALL use `Accept` to indicate the response representation. Additional required headers, including authorization and any correlation headers, remain to be confirmed and SHALL be documented here or in linked common interface and security guidance before publication.
 
-#### Example
+The client-facing response SHALL include a `Location` header identifying the created resource at its public MHR FHIR URL. Where resource versioning is supported, the URL SHOULD identify the created version, for example:
 
-##### Success
+```HTTP
+Location: https://<base>/<resourceType>/<id>/_history/<versionId>
+```
 
-##### Failure
+#### Request body
+
+The body **SHALL** contain one resource of the resource type specified by the endpoint and **SHALL** conform to the profile identified on that resource type's upload page.
+
+### Processing
+
+The façade's validation and public response are part of the API contract. The adapter's transaction Bundle, persistence process, and storage-provider response are internal implementation details.
+
+### Outputs
+
+On successful creation, the façade **SHALL** return `201 Created` and a `Location` header for the created resource.
+
+On validation or persistence failure, the façade **SHALL** return an appropriate HTTP error status and an `OperationOutcome`. The status-code mapping and failure behavior are to be confirmed. The response **SHALL** describe the issue without exposing internal diagnostics or sensitive information.
+
+### Example
+
+#### Success
+
+See the resource-specific upload page for a complete request and response example.
+
+#### Failure
+
+See the resource-specific upload page for representative validation or persistence failure examples.

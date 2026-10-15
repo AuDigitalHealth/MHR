@@ -1,64 +1,31 @@
 ### Overview
 
-This API flow describes the process by which a client application uploads a `MedicationRequest` resource to the MHR FHIR Façade for storage within the My Health Record system. The flow covers the submission of the resource, its validation against the relevant profile and terminology requirements, and the subsequent storage of the resource along with its associated `DocumentReference` and `Provenance` resources. Both successful and failed outcomes are described for each stage of processing.
+This page describes the MedicationRequest-specific requirements and examples for uploading a prescription to the MHR FHIR Façade. The common request, validation, persistence, and response pattern for first-class resources is described in [MHR FHIR Gateway - Upload first-class resource](mofFhirGateway_upload_firstclass.html).
 
-### Assumptions
+### MedicationRequest upload
 
-The submitting client is assumed to have the necessary authentication and authorisation to perform the upload operation. TODO - add reference to the relevant content
-
-### Inputs
-
-The uploading client **SHALL** include the necessary HTTP headers and provide a valid `MedicationRequest` resource in the request body.
-
-#### HTTP Headers
-
-TODO - add details about the expected headers
-
-Exact header requirements for the request are yet to be determined.
+The request SHALL use the common first-class upload interaction and submit a single `MedicationRequest` that conforms to the [Common_MedicationRequest](StructureDefinition-common-medicationrequest.html) profile.
 
 ```HTTP
 POST <base>/MedicationRequest
-header
 ```
 
-#### HTTP Body
-
-The HTTP request body **SHALL** contain a single instance of MedicationRequest that conforms to the [Common_MedicationRequest](StructureDefinition-common-medicationrequest.html) profile. For example:
+For example:
 
 {% fragment MedicationRequest/medicationrequest-lipitor-example-1 JSON %}
 
-### Internal processing
+### MedicationRequest-specific processing
 
-#### 1. Instance validation
-
-After receiving the `MedicationRequest` resource, the MHR FHIR Façade **SHALL** instigate a validation of the `MedicationRequest` resource against the above profile, including terminology. The possible outcomes are:
-
-##### Successful validation
-
-The `MedicationRequest` resource is valid (i.e. no validation errors are raised) and can proceed to storage.
-
-##### Failed validation
-
-TODO - this step requires validation with MoF architects/engineers
-
-The `MedicationRequest` resource is invalid (i.e. validation errors are raised) and an `OperationOutcome` resource **SHALL** be included in the response body back to the submitting client, with a description of the validation errors.
+The façade validates the submitted resource against `Common_MedicationRequest`, including terminology requirements, as described in the common upload pattern. A validation failure is returned as an `OperationOutcome`. For example, the following illustrative response reports a missing mandatory `subject` element and an unknown code for `status`. The HTTP status shown is provisional; confirm the status-code mapping in the common upload contract.
 
 ```HTTP
-HTTP/1.1 200 OK
+HTTP/1.1 422 Unprocessable Entity
 Content-Type: application/fhir+json
 ```
 
-An example of an `OperationOutcome` resource returned with 2 validation errors - the mandatory `subject` element is missing and an unknown code is used for the `status` element.
-
 {% fragment OperationOutcome/medicationrequest-validate-failure JSON %}
 
-#### 2. Storage
-
-The `MedicationRequest` resource will be submitted for storage within a system-generated Bundle of type transaction, along with associated `DocumentReference` and `Provenance` resources. Note that the contained `Medication` resource within the `MedicationRequest` is not separately persisted.
-
-##### Successful storage
-
-The `MedicationRequest` resource, along with associated `DocumentReference` and `Provenance` resources, has been successfully stored. The response to the submitting client **SHALL** include a `201 Created` HTTP status code, a Location header and the following `OperationOutcome` resource.
+For successful creation, the submitted `MedicationRequest` is persisted with associated `DocumentReference` and `Provenance` resources. The contained `Medication` resource is not separately persisted. The response follows the common first-class upload contract; this example shows the created MedicationRequest's public URL in the `Location` header.
 
 ```HTTP
 HTTP/1.1 201 Created
@@ -67,11 +34,7 @@ Location: https://<base>/MedicationRequest/533003/_history/1
 
 {% fragment OperationOutcome/medicationrequest-create-success JSON %}
 
-##### Failed storage
-
-TODO - this step requires validation with MoF architects/engineers
-
-If the storage operation fails, the response to the submitting client **SHALL** include an appropriate HTTP error status code and an `OperationOutcome` resource describing the failure.
+If persistence fails, the façade returns an HTTP error and an `OperationOutcome` according to the common first-class upload contract. The status code and failure behavior shown here are provisional pending confirmation with MoF architects and engineers.
 
 ```HTTP
 HTTP/1.1 500 Internal Server Error
@@ -79,4 +42,3 @@ Content-Type: application/fhir+json
 ```
 
 {% fragment OperationOutcome/medicationrequest-create-failure JSON %}
-
