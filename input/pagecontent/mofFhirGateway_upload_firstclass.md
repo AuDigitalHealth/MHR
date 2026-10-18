@@ -55,23 +55,25 @@ To be confirmed:
 
 The request SHALL set `Content-Type` to the FHIR media type matching its body (`application/fhir+json` or `application/fhir+xml`) and SHALL use `Accept` to indicate the response representation. Additional required headers, including authorization and any correlation headers, remain to be confirmed and SHALL be documented here or in linked common interface and security guidance before publication.
 
-The client-facing response SHALL include a `Location` header identifying the created resource at its public MHR FHIR URL. Where resource versioning is supported, the URL SHOULD identify the created version, for example:
-
-```HTTP
-Location: https://<base>/<resourceType>/<id>/_history/<versionId>
-```
-
 #### Request body
 
 The body **SHALL** contain one resource of the resource type specified by the endpoint and **SHALL** conform to the profile identified on that resource type's upload page.
 
 ### Processing
 
-The façade's validation and public response are part of the API contract. The adapter's transaction Bundle, persistence process, and storage-provider response are internal implementation details.
+The façade instigates a validation of the submitted resource including terminology requirements; this validation and the public response form part of the public API contract.
+
+The adapter's transaction Bundle, persistence process, and storage-provider response are internal implementation details.
 
 ### Outputs
 
+To be confirmed:
+
 On successful creation, the façade **SHALL** return `201 Created` and a `Location` header for the created resource.
+
+```HTTP
+Location: https://<base>/<resourceType>/<id>/_history/<versionId>
+```
 
 On validation or persistence failure, the façade **SHALL** return an appropriate HTTP error status and an `OperationOutcome`. The status-code mapping and failure behavior are to be confirmed. The response **SHALL** describe the issue without exposing internal diagnostics or sensitive information.
 
