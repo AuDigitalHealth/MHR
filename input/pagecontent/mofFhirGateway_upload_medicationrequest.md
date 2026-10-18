@@ -8,6 +8,7 @@ The request **SHALL** use the common first-class upload interaction and submit a
 
 ```HTTP
 POST <base>/MedicationRequest
+Accept: application/fhir+json
 ```
 
 For example:
@@ -16,7 +17,7 @@ For example:
 
 ### MedicationRequest-specific processing
 
-The façade validates the submitted resource against `Common_MedicationRequest`, including terminology requirements, as described in the common upload pattern. 
+The façade instigates validation of the submitted resource against `Common_MedicationRequest`, including terminology requirements, as described in the common upload pattern. 
 
 ### MedicationRequest-specific outputs
 
@@ -31,7 +32,7 @@ Content-Type: application/fhir+json
 
 {% fragment OperationOutcome/medicationrequest-validate-failure JSON %}
 
-#### Successful creation
+#### Resource creation success
 
 Following successful validation and successful creation, the submitted `MedicationRequest` is persisted with associated `DocumentReference` and `Provenance` resources. The contained `Medication` resource is not separately persisted. The response follows the common first-class upload contract; this example shows the created MedicationRequest's public URL in the `Location` header.
 
@@ -42,9 +43,9 @@ Location: https://<base>/MedicationRequest/533003/_history/1
 
 {% fragment OperationOutcome/medicationrequest-create-success JSON %}
 
-#### Persistence failure
+#### Resource creation failure
 
-If persistence fails, the façade returns an HTTP error and an `OperationOutcome` according to the common first-class upload contract. The status code and failure behavior shown here are provisional pending confirmation with MoF architects and engineers.
+If creation fails, the façade returns an HTTP error and an `OperationOutcome` according to the common first-class upload contract. The status code and failure behavior shown here are provisional pending confirmation with MoF architects and engineers.
 
 ```HTTP
 HTTP/1.1 500 Internal Server Error
