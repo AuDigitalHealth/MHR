@@ -19,6 +19,7 @@ This guide is divided into several pages which are listed at the top of each pag
   - [Upload interfaces](mofFhirGateway_upload.html): This page provides details on the upload interfaces for the MHR FHIR services.
   - [Discovery interfaces](mofFhirGateway_discovery.html): This page provides details on the discovery interfaces for the MHR FHIR services.
   - [Retrieval interfaces](mofFhirGateway_retrieval.html): This page provides details on the retrieval interfaces for the MHR FHIR services.
+  - [Deletion interfaces](mofFhirGateway_deletion.html): This page provides details on the deletion interfaces for the MHR FHIR services.
 - [Conformance](conformance.html): This page describes the set of rules to claim conformance to this guide including capability statements and actor definitions.
 - [Guidance](guidance.html): This page provides implementation guidance and best practices for using the MHR FHIR IG.
 - [Security and Privacy](security-and-privacy.html): This page provides Security requirements including TLS encryption standards, FHIR communications security, and privacy obligations for MHR implementations.
