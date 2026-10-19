@@ -1,5 +1,7 @@
 {% include table-styles.md %}
 
+{% include status-progress.md status="wip" %}
+
 ### Overview
 
 This page describes the common pattern for retrieving first-class FHIR resources from the MHR FHIR Façade. Retrieval is performed using the document ID associated with that resource. Resource-specific pages identify the supported resource type, applicable profile, any resource-specific processing, and examples.

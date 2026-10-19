@@ -1,3 +1,5 @@
+{% include status-progress.md status="wip" %}
+
 This page describes retrieval of a MedicationDispense (dispense) first-class resource by document ID. For the shared retrieval flow, authorisation, and NRS/document processing details, refer to [MoF FHIR Gateway - Get first-class resource](mofFhirGateway_retrieval_firstclass.html).
 
 ### Get Dispense Document

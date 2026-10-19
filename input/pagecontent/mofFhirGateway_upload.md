@@ -1,3 +1,5 @@
+{% include status-progress.md status="wip" %}
+
 Upload allows an authorised client to submit new clinical content to MHR, either as document-style content or as individually submitted first-class resources.
 
 ### Upload patterns

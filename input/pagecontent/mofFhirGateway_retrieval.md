@@ -1,3 +1,5 @@
+{% include status-progress.md status="wip" %}
+
 After an artefact has been discovered (for example via DocumentReference search or resource list queries), the client can retrieve that specific artefact using the identifier returned by discovery.
 
 ### Retrieval patterns for specific artefacts
