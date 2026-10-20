@@ -4,14 +4,14 @@
 
 ### Overview
 
-This page describes the common pattern for retrieving first-class FHIR resources from the MHR FHIR Façade. Retrieval is performed using the document ID associated with that resource. Resource-specific pages identify the supported resource type, applicable profile, any resource-specific processing, and examples.
+This page describes the common pattern for retrieving first-class FHIR resources from the MHR FHIR API Gateway. Retrieval is performed using the document ID associated with that resource. Resource-specific pages identify the supported resource type, applicable profile, any resource-specific processing, and examples.
 
 This retrieval pattern, described below, is applied to each supported resource type, with a dedicated page describing any resource-specific examples.
 
 Supported resources include:
 
-1. MedicationRequest - refer to [MoF FHIR Gateway - Get MedicationRequest](mofFhirGateway_retrieval_firstclass_medicationrequest.html)
-2. MedicationDispense - refer to [MoF FHIR Gateway - Get MedicationDispense](mofFhirGateway_retrieval_firstclass_medicationdispense.html)
+1. MedicationRequest - refer to [MHR FHIR API Gateway - Get MedicationRequest](mofFhirGateway_retrieval_firstclass_medicationrequest.html)
+2. MedicationDispense - refer to [MHR FHIR API Gateway - Get MedicationDispense](mofFhirGateway_retrieval_firstclass_medicationdispense.html)
 
 #### Sequence diagram
 
@@ -63,7 +63,7 @@ API search requests support the following HTTP request headers:
 
 #### Search Request structure
 
-Search requests to the MoF FHIR Gateway should follow the standard FHIR search conventions. The request URL should include the resource type and any applicable search parameters. For example:
+Search requests to the MHR FHIR API Gateway should follow the standard FHIR search conventions. The request URL should include the resource type and any applicable search parameters. For example:
 
 ```http
 GET /<ResourceType>?[searchParameters]

@@ -2,13 +2,13 @@
 
 ### Overview
 
-This page describes retrieval of a MedicationDispense (dispense) first-class resource by document ID. For the shared retrieval flow, authorisation, and NRS/document processing details, refer to [MoF FHIR Gateway - Get first-class resource](mofFhirGateway_retrieval_firstclass.html).
+This page describes retrieval of a MedicationDispense (dispense) first-class resource by document ID. For the shared retrieval flow, authorisation, and NRS/document processing details, refer to [MHR FHIR API Gateway - Get first-class resource](mofFhirGateway_retrieval_firstclass.html).
 
 ### Prerequisites
 
 - The client must have a valid IHI for the patient.
 - The client must have the document ID of the MedicationDispense to be retrieved.
-- The client must be authorised to access the MoF FHIR Gateway.
+- The client must be authorised to access the MHR FHIR API Gateway.
 
 ### Get MedicationDispense API inputs
 
