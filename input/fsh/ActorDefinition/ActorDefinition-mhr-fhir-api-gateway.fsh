@@ -1,0 +1,14 @@
+Instance: mhr-fhir-apigateway
+InstanceOf: ActorDefinition
+Title: "MHR FHIR API Gateway"
+Usage: #definition
+Description: """
+The external-facing FHIR API gateway through which client systems access My Health Record content.
+"""
+* status = #draft
+* type = #system
+* name = "MHR_FHIR_API_Gateway"
+* capabilities = "http://digitalhealth.gov.au/fhir/mhr/CapabilityStatement/mhr-cs-api-gateway"
+* documentation = """
+The API gateway exposes the MHR FHIR API to client systems. Initial interactions include discovery, retrieval, and upload of documents and supported first-class resources. It applies the API's validation and authorisation requirements and coordinates processing with internal services; those internal services are outside the scope of this actor.
+"""
