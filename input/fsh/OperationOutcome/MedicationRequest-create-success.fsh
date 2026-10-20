@@ -3,6 +3,10 @@ Alias: $hapi-fhir-storage-response-code = https://hapifhir.io/fhir/CodeSystem/ha
 Instance: medicationrequest-create-success
 InstanceOf: OperationOutcome
 Usage: #example
+Description: """
+Sample successful creation for a MedicationRequest resource.
+"""
+
 * issue.severity = #information
 * issue.code = #informational
 * issue.details = $hapi-fhir-storage-response-code#SUCCESSFUL_CREATE "Create succeeded."

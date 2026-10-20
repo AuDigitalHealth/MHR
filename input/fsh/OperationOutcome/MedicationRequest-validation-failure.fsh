@@ -3,6 +3,10 @@ Alias: $java-core-messageId = http://hl7.org/fhir/java-core-messageId
 Instance: medicationrequest-validate-failure
 InstanceOf: OperationOutcome
 Usage: #example
+Description: """
+Sample validation failure for a MedicationRequest resource.
+"""
+
 * issue[0].severity = #error
 * issue[=].code = #processing
 * issue[=].details = $java-core-messageId#Terminology_PassThrough_TX_Message
