@@ -19,32 +19,29 @@ Supported resources include:
 sequenceDiagram
   autonumber
   participant Client as FHIR Client
-  participant Facade as MHR FHIR Façade
-  participant Adapter as Adapter
-  participant NRS as MoF NRS
+  participant Gateway as MHR API Gateway
+  participant Processor as Internal Processing Layer
+  participant NRS as MHR NRS
 
-  Client->>Facade: GET /<<resource>>?patient.identifier=<IHI>&identifier=<ResourceIdentifier>
+  Client->>Gateway: GET /<<resource>>?patient.identifier=<IHI>&identifier=<ResourceIdentifier>
+  Gateway->>Processor: Forward request
   alt Resource exists
-    Facade->>Adapter: Retrieve resource
-    Adapter->>NRS: Fetch resource
-    NRS-->>Adapter: Resource data
-    Adapter-->>Facade: Resource data
-    Facade-->>Client: 200 OK with Bundle containing the resource
+    Processor->>NRS: Fetch resource
+    NRS-->>Gateway: Resource data
+    Gateway-->>Client: Success response back to client - 200 OK with Bundle containing the resource
   else Resource not found
-    Facade-->>Client: 200 OK with empty Bundle
+    Gateway-->>Client: Success response back to client - 200 OK with empty Bundle
   end
 ```
 
 ##### Overview of steps
 
-1. The client sends a GET request to the MHR FHIR Façade with the patient identifier and resource identifier.
-2. The Façade checks if the resource exists.
-3. If the resource exists, the Façade requests the Adapter to retrieve the resource.
-4. The Adapter fetches the resource from the MoF NRS.
-5. The NRS returns the resource data to the Adapter.
-6. The Adapter returns the resource data to the Façade.
-7. The Façade responds to the client with a 200 OK status and the resource.
-8. If the resource does not exist, the Façade responds to the client with a 404 Not Found status.
+1. The client sends a GET request to the MHR API Gateway with the patient identifier and resource identifier as parameter values.
+2. The MHR API Gateway forwards the request to the internal processing layer for further handling.
+3. The resource is fetched.
+4. If the resource exists, the resource is retrieved from the NRS.
+5. The MHR API Gateway responds to the client with a 200 OK status and the resource.
+6. If the resource does not exist, the MHR API Gateway responds to the client with a 200 OK status and an empty Bundle.
 
 ### Assumptions
 

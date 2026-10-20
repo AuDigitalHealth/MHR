@@ -10,36 +10,33 @@ This page describes the common pattern for uploading first-class FHIR resources 
 sequenceDiagram
   autonumber
   participant Client as FHIR Client
-  participant Facade as MHR FHIR Façade
-  participant Validation as Profile and terminology validation
-  participant Adapter as MoF Adapter
-  participant NRS as MoF NRS
+  participant Gateway as MHR API Gateway
+  participant Processor as Internal Processing Layer
+  participant NRS as MHR NRS
 
-  Client->>Facade: POST /<<resource>> (FHIR R4)
-  Facade->>Validation: Validate against applicable profile and terminology
-  Validation-->>Facade: Validation result
+  Client->>Gateway: POST /<<resource>>
+  Gateway->>Processor: Send for processing
+  Processor->>Processor: Validate submitted resource
   alt Validation succeeds
-    Facade->>Adapter: Forward request for persistence
-    Adapter->>NRS: Persist transaction
-    NRS-->>Adapter: Persistence result and created resource references
-    Adapter-->>Facade: Persistence result
-    Facade-->>Client: 201 Created with Location of created resource
+    Processor->>NRS: Forward resource for persistence
+    NRS->>NRS: Persist resource
+    NRS-->>Gateway: Persistence result
+    Gateway-->>Client: Success response back to client
   else Validation fails
-    Facade-->>Client: Error response with OperationOutcome
+    Gateway-->>Client: Error response with OperationOutcome
   end
 ```
 
 ##### Overview of steps
 
-1. The FHIR Client sends a `POST` request to the endpoint for the resource type being uploaded, for example, `/MedicationRequest`.
-2. The MHR FHIR Façade instigates validation of the submitted resource against the profile applicable to that resource type, including terminology requirements. The resource-specific upload page identifies the profile.
-3. The validation result is returned to the MHR FHIR Façade.
-4. When validation succeeds, the façade forwards the request for persistence.
-5. The submitted resource is sent for persistence within a transaction Bundle.
-6. The MoF NRS returns the persistence result to the adapter.
-7. The adapter returns the persistence result to the façade.
-8. The façade returns the persistence result to the client when the resource is successfully created.
-9. The alternate path when validation fails, the façade returns an error response with an `OperationOutcome` describing the validation issues.
+1. The FHIR Client sends a `POST` request to the MHR API Gateway for the resource type being uploaded, for example, `/MedicationRequest`.
+2. The MHR API Gateway sends the resource for internal processing.
+3. The internal processing layer instigates validation of the submitted resource against the profile applicable to that resource type.
+4. When validation succeeds, the internal processing layer forwards the resource to the MHR NRS for persistence.
+5. The MHR NRS persists the resource.
+6. The MHR NRS returns the persistence result to the MHR API Gateway.
+6. The MHR API Gateway returns the persistence result to the client when the resource is successfully created.
+7. The alternate path when validation fails, the MHR API Gateway returns an error response to the submitting client with an `OperationOutcome`.
 
 ### Assumptions
 
