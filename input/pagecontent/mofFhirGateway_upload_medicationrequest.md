@@ -47,7 +47,7 @@ Location: https://<base>/MedicationRequest/533003/_history/1
 
 #### Resource creation failure
 
-If creation fails, the façade returns an HTTP error and an `OperationOutcome` according to the common first-class upload contract. The status code and failure behavior shown here are provisional pending confirmation with MoF architects and engineers.
+If creation fails, the façade returns an HTTP error and an `OperationOutcome` according to the common first-class upload contract. The status code and failure behavior shown here are provisional pending confirmation with architects and engineers.
 
 ```HTTP
 HTTP/1.1 500 Internal Server Error
