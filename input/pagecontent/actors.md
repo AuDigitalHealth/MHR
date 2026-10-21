@@ -12,4 +12,4 @@ The external-facing API that accepts client requests, applies the API's validati
 
 See the [MHR FHIR API Gateway ActorDefinition](ActorDefinition-mhr-fhir-apigateway.html).
 
-The initial interactions are described in the [MHR FHIR Gateway interface documentation](mhr-interfaces.html). Actor definitions describe the roles; detailed interaction requirements are specified on the relevant interface pages.
+The initial interactions are described in the [MHR FHIR API Gateway Interfaces](mhr-interfaces.html) documentation. Actor definitions describe the roles; detailed interaction requirements are specified on the relevant interface pages.
