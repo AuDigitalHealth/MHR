@@ -28,10 +28,14 @@ The html source is not well formed: Found%
 # Expected error as the AU Base PBS CodeSystem is defined without content included
 Unknown code '8214H' in the CodeSystem 'http://pbs.gov.au/code/item'
 
-# supporess information about OIDs for now
+# suppress information about OIDs for now
 The resource ImplementationGuide/au.gov.digitalhealth.fhir.mhr could usefully have an OID assigned%
 The resource StructureDefinition/common-medicationrequest could usefully have an OID assigned%
 The resource StructureDefinition/common-medication could usefully have an OID assigned%
+The resource ActorDefinition/mhr-fhir-client could usefully have an OID assigned%
+The resource ActorDefinition/mhr-fhir-apigateway could usefully have an OID assigned%
+The resource CapabilityStatement/mhr-cs-client could usefully have an OID assigned%
+The resource CapabilityStatement/mhr-cs-gateway could usefully have an OID assigned%
 
 # Inherited from FHIR standard
 Reference to deprecated ValueSet http://hl7.org/fhir/5.0/ValueSet/jurisdiction|5.0.0
