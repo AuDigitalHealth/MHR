@@ -24,7 +24,7 @@ API interactions exposed by the MHR FHIR API Gateway.
 * implementationGuide[0] = "http://hl7.org.au/fhir/ImplementationGuide/hl7.fhir.au.base"
 * implementationGuide[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * implementationGuide[=].extension[0].valueCode = #SHALL
-* implementationGuide[+] = "http://hl7.org.au/fhir/ImplementationGuide/hl7.fhir.au.core"
+* implementationGuide[+] = "http://hl7.org.au/fhir/core/ImplementationGuide/hl7.fhir.au.core"
 * implementationGuide[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * implementationGuide[=].extension[0].valueCode = #SHALL
 
