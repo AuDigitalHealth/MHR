@@ -11,7 +11,7 @@ releaseLabel: ci-build
 experimental: false
 
 version: 26.0.0-alpha.2
-date: 2024-10-26
+date: 2024-10-23
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 language: en
 
