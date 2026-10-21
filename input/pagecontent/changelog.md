@@ -2,13 +2,18 @@ All notable changes to this Implementation Guide are documented on this page.
 
 ### Release 26.0.0-alpha.2
 
-- Publication date: 2024-10-26
+- Publication date: 2024-10-23
 - Publication status: internal version for vendor partners
 - Based on FHIR version: 4.0.1
 
 #### Summary of substantive changes
 
-- TBD
+- Added preliminary content for the MHR FHIR Gateway interfaces, focussing on patterns for first-class resource [upload](mofFhirGateway_upload_firstclass.html) and [retrieval](mofFhirGateway_retrieval_firstclass.html).
+- Extended this to include initial support for `MedicationRequest` [upload](mofFhirGateway_upload_medicationrequest.html) and [retrieval](mofFhirGateway_retrieval_firstclass_medicationrequest.html)
+- Added preliminary [Common MedicationRequest profile](StructureDefinition-common-medicationrequest.html) to support the `MedicationRequest` [upload](mofFhirGateway_upload_medicationrequest.html) flow.
+- Added preliminary [ActorDefinitions](actors.html) and [CapabilityStatements](capability-statements.html) for the MHR FHIR Client and MHR FHIR API Gateway.
+- Added success/failure OperationOutcome examples.
+
 
 ### Release 26.0.0-alpha.1
 
