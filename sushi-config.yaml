@@ -69,35 +69,35 @@ pages:
   index.md:
     title: Home
   mhr-interfaces.md:
-    title: MHR FHIR Gateway Interfaces
+    title: MHR FHIR API Gateway Interfaces
     mofFhirGateway_upload.md:
-      title: MHR FHIR Gateway - Upload interfaces
+      title: Upload interfaces
       mofFhirGateway_upload_document.md:
-        title: MHR FHIR Gateway - Upload document interface
+        title: Upload document interface
       mofFhirGateway_upload_firstclass.md:
-        title: MHR FHIR Gateway - Upload first-class resource interface
-      mofFhirGateway_upload_medicationrequest.md:
-        title: MHR FHIR Gateway - Upload MedicationRequest interface
-      mofFhirGateway_upload_medicationdispense.md:
-        title: MHR FHIR Gateway - Upload MedicationDispense interface
+        title: Upload first-class resource interface
+        mofFhirGateway_upload_medicationrequest.md:
+          title: Upload MedicationRequest
+        mofFhirGateway_upload_medicationdispense.md:
+          title: Upload MedicationDispense
     mofFhirGateway_discovery.md:
-      title: MHR FHIR Gateway - Discovery interfaces
+      title: Discovery interfaces
       mofFhirGateway_discovery_document.md:
-        title: MHR FHIR Gateway - Get document list
+        title: Get document list interface
       mofFhirGateway_discovery_firstclass.md:
-        title: MHR FHIR Gateway - Get first-class resources list
+        title: Get first-class resources list interface
     mofFhirGateway_retrieval.md:
-      title: MHR FHIR Gateway - Retrieval interfaces
+      title: Retrieval interfaces
       mofFhirGateway_retrieval_document.md:
-        title: MHR FHIR Gateway - Get document bundle
+        title: Get document bundle interface
       mofFhirGateway_retrieval_firstclass.md:
-        title: MHR FHIR Gateway - Get first-class resource
+        title: Get first-class resource
         mofFhirGateway_retrieval_firstclass_medicationrequest.md:
-          title: MHR FHIR Gateway - Get MedicationRequest
+          title: Get MedicationRequest
         mofFhirGateway_retrieval_firstclass_medicationdispense.md:
-          title: MHR FHIR Gateway - Get MedicationDispense
+          title: Get MedicationDispense
     mofFhirGateway_deletion.md:
-      title: MHR FHIR Gateway - Deletion interfaces      
+      title: Deletion interfaces      
   conformance.md:
     title: Conformance
   guidance.md:
