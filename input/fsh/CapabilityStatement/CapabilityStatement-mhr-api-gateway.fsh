@@ -35,14 +35,23 @@ API interactions exposed by the MHR FHIR API Gateway.
 * rest.security.extension[0].valueCode = #SHALL
 
 // =======================================================================================================================================
-// MedicationRequest resource interactions for the MHR FHIR Client
+// MedicationRequest resource interactions
+// =======================================================================================================================================
 
 * rest.resource[0].type = #MedicationRequest
+
+// only supports GET search interactions
+* rest.resource[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-search-mode"
+* rest.resource[=].extension[0].valueCode = #GET
+
+// supported profiles
 * rest.resource[=].supportedProfile[0] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/common-medicationrequest"
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
 * rest.resource[=].documentation = "Search and upload interactions for MedicationRequest resources. (`rest.resource.documentation`)"
+
+// Interactions - supported
 
 * rest.resource[=].interaction[0].code = #search-type
 * rest.resource[=].interaction[0].documentation = "Search for MedicationRequest resources. (`rest.resource.interaction.documentation`)"
@@ -53,6 +62,20 @@ API interactions exposed by the MHR FHIR API Gateway.
 * rest.resource[=].interaction[=].documentation = "Create a new MedicationRequest resource. (`rest.resource.interaction.documentation`)"
 * rest.resource[=].interaction[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].interaction[=].extension[0].valueCode = #SHALL
+
+// Interactions - not supported
+
+// * rest.resource[=].interaction[+].code = #read
+// * rest.resource[=].interaction[=].documentation = "Direct read access to a MedicationRequest resource is not supported."
+// * rest.resource[=].interaction[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].interaction[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].interaction[+].code = #vread
+// * rest.resource[=].interaction[=].documentation = "`vread` access to a MedicationRequest resource is not supported."
+// * rest.resource[=].interaction[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].interaction[=].modifierExtension[0].valueBoolean = true
+
+// SearchParams - supported
 
 * rest.resource[=].searchParam[0].name = "patient.identifier"
 * rest.resource[=].searchParam[=].type = #token
@@ -66,3 +89,108 @@ API interactions exposed by the MHR FHIR API Gateway.
 * rest.resource[=].searchParam[=].documentation = "Identifier of the MedicationRequest in system|value form. Required for retrieval."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].extension[0].valueCode = #SHALL
+* rest.resource[=].extension[1].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-search-parameter-combination"
+* rest.resource[=].extension[1].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].extension[1].extension[0].valueCode = #SHALL
+* rest.resource[=].extension[1].extension[1].url = "required"
+* rest.resource[=].extension[1].extension[1].valueString = "patient.identifier"
+* rest.resource[=].extension[1].extension[2].url = "required"
+* rest.resource[=].extension[1].extension[2].valueString = "identifier"
+
+// SearchParams - not supported
+
+// * rest.resource[=].searchParam[+].name = "category"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-category"
+// * rest.resource[=].searchParam[=].type = #token
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "code"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-code"
+// * rest.resource[=].searchParam[=].type = #token
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "date"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-date"
+// * rest.resource[=].searchParam[=].type = #date
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "encounter"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-encounter"
+// * rest.resource[=].searchParam[=].type = #reference
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "intended-dispenser"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-intended-dispenser"
+// * rest.resource[=].searchParam[=].type = #reference
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "intended-performer"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-intended-performer"
+// * rest.resource[=].searchParam[=].type = #reference
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "intended-performertype"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-intended-performertype"
+// * rest.resource[=].searchParam[=].type = #token
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "intent"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-intent"
+// * rest.resource[=].searchParam[=].type = #token
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "medication"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-medication"
+// * rest.resource[=].searchParam[=].type = #reference
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "priority"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-priority"
+// * rest.resource[=].searchParam[=].type = #token
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "requester"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-requester"
+// * rest.resource[=].searchParam[=].type = #reference
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "status"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-status"
+// * rest.resource[=].searchParam[=].type = #token
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// * rest.resource[=].searchParam[+].name = "subject"
+// * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/medicationrequest-subject"
+// * rest.resource[=].searchParam[=].type = #reference
+// * rest.resource[=].searchParam[=].documentation = "This search parameter is not supported by the MHR FHIR API Gateway"
+// * rest.resource[=].searchParam[=].modifierExtension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-prohibited"
+// * rest.resource[=].searchParam[=].modifierExtension[0].valueBoolean = true
+
+// =======================================================================================================================================
