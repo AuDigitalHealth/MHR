@@ -65,7 +65,7 @@ API search requests support the following HTTP request headers:
 
 Search requests to the MHR FHIR API Gateway should follow the standard FHIR search conventions. The request URL should include the resource type and any applicable search parameters. For example:
 
-```http
+```HTTP
 GET /<ResourceType>?[searchParameters]
 ```
 
