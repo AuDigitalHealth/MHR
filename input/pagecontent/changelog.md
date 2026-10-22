@@ -12,7 +12,7 @@ TBD
 
 ### Release 26.0.0-alpha.2
 
-- Publication date: 2024-10-23
+- Publication date: 2024-10-23 (git tag `v26.0.0-alpha.2`)
 - Publication status: internal version for vendor partners
 - Based on FHIR version: 4.0.1
 
@@ -24,10 +24,9 @@ TBD
 - Added preliminary [ActorDefinitions](actors.html) and [CapabilityStatements](capability-statements.html) for the MHR FHIR Client and MHR FHIR API Gateway.
 - Added success/failure OperationOutcome examples.
 
-
 ### Release 26.0.0-alpha.1
 
-- Publication date: 2024-10-06
+- Publication date: 2024-10-06 (git tag `v26.0.0-alpha.1`)
 - Publication status: internal version for vendor partners
 - Based on FHIR version: 4.0.1
 
