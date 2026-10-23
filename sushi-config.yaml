@@ -86,6 +86,10 @@ pages:
         title: Get document list interface
       mofFhirGateway_discovery_firstclass.md:
         title: Get first-class resources list interface
+        mofFhirGateway_discovery_firstclass_medicationrequest.md:
+          title: Get MedicationRequest list
+        mofFhirGateway_discovery_firstclass_medicationdispense.md:
+          title: Get MedicationDispense list
     mofFhirGateway_retrieval.md:
       title: Retrieval interfaces
       mofFhirGateway_retrieval_document.md:
