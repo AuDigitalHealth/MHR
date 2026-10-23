@@ -87,4 +87,3 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 
 * requester ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * requester ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
-* requester ^extension[$DataAbsentReason].valueCode = #not-applicable
