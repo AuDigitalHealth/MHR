@@ -11,8 +11,26 @@ Description: "This profile defines the MHR Medication structure for ADHA mapping
 * ^status = #draft
 * ^experimental = false
 
+* . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
+* . ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
 * extension contains
     Medication_Formula_String named formula 0..1 and
     Medication_Additional_Therapeutic_Good_Detail_String named additionalTherapeuticGoodDetail 0..1 and
     http://hl7.org.au/fhir/StructureDefinition/medication-generic-name named genericName 0..1 and
     http://hl7.org.au/fhir/StructureDefinition/medication-strength named strength 0..1
+
+* code ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* code ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* extension[formula] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* extension[formula] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* extension[additionalTherapeuticGoodDetail] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* extension[additionalTherapeuticGoodDetail] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* extension[genericName] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* extension[genericName] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* extension[strength] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* extension[strength] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client

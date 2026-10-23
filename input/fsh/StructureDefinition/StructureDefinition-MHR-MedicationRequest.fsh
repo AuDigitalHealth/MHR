@@ -11,10 +11,14 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 * ^status = #draft
 * ^experimental = false
 
+* . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
+* . ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
+* contained 1..
 * contained ^slicing.discriminator[0].type = #type
 * contained ^slicing.discriminator[=].path = "$this"
 * contained ^slicing.rules = #closed
-* contained contains medication 0..1
+* contained contains medication 1..1
 * contained[medication] only MHR_Medication
 
 * extension contains
@@ -34,6 +38,16 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 
 * identifier[AULocalPrescriptionIdentifier] only $AULocalPrescriptionIdentifier
 
+* identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
 * medication[x] only Reference(MHR_Medication)
+* medicationReference 1..
 * medicationReference only Reference(MHR_Medication)
 * medicationReference ^type[0].aggregation[+] = #contained
+
+* medicationReference ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
+* medicationReference ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
+* subject ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
