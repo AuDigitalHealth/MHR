@@ -1,4 +1,4 @@
-This page defines the system actors involved in the initial MHR FHIR Façade API interactions.
+This page defines the system actors involved in the initial MHR FHIR API Gatewayinteractions.
 
 ### MHR FHIR Client
 
