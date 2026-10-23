@@ -21,3 +21,7 @@ Alias: $SourceCDADocumentIdentifier = http://digitalhealth.gov.au/fhir/cc/Struct
 
 Alias: $LOINC = http://loinc.org
 Alias: $SCT = http://snomed.info/sct
+
+// Actors
+Alias: $MHR_FHIR_API_Gateway = http://digitalhealth.gov.au/fhir/mhr/ActorDefinition/mhr-fhir-apigateway
+Alias: $MHR_FHIR_Client = http://digitalhealth.gov.au/fhir/mhr/ActorDefinition/mhr-fhir-client
