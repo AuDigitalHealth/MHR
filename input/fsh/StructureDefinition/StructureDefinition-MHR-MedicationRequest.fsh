@@ -1,12 +1,12 @@
-// Common MedicationRequest Profile
+// MHR MedicationRequest Profile
 // Derived from AU Core MedicationRequest, provides common constraints intended
 // for broader reuse across ADHA medication request mappings.
 
-Profile: Common_MedicationRequest
+Profile: MHR_MedicationRequest
 Parent: http://hl7.org.au/fhir/core/StructureDefinition/au-core-medicationrequest
-Id: common-medicationrequest
-Title: "Common MedicationRequest"
-Description: "Common MedicationRequest profile for ADHA mapping use cases. Derived from AU Core MedicationRequest with shared structural constraints and extension bindings for CDA-to-FHIR transformations."
+Id: mhr-medicationrequest
+Title: "MHR MedicationRequest"
+Description: "This profile defines the MHR MedicationRequest structure for ADHA mapping use cases. Derived from AU Core MedicationRequest with shared structural constraints and extension bindings for CDA-to-FHIR transformations."
 * ^purpose = "The purpose of this profile is to provide a reusable MedicationRequest profile layer for ADHA mappings, isolating common structural constraints from use-case-specific obligations and mandatory rules."
 * ^status = #draft
 * ^experimental = false
@@ -15,7 +15,7 @@ Description: "Common MedicationRequest profile for ADHA mapping use cases. Deriv
 * contained ^slicing.discriminator[=].path = "$this"
 * contained ^slicing.rules = #closed
 * contained contains medication 0..1
-* contained[medication] only Common_Medication
+* contained[medication] only MHR_Medication
 
 * extension contains
     Source_CDA_Document_Identifier named sourceCDADocumentId 0..1
@@ -34,6 +34,6 @@ Description: "Common MedicationRequest profile for ADHA mapping use cases. Deriv
 
 * identifier[AULocalPrescriptionIdentifier] only $AULocalPrescriptionIdentifier
 
-* medication[x] only Reference(Common_Medication)
-* medicationReference only Reference(Common_Medication)
+* medication[x] only Reference(MHR_Medication)
+* medicationReference only Reference(MHR_Medication)
 * medicationReference ^type[0].aggregation[+] = #contained
