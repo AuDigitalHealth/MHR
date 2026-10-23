@@ -34,3 +34,9 @@ Description: "This profile defines the MHR Medication structure for ADHA mapping
 
 * extension[strength] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * extension[strength] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* manufacturer ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* manufacturer ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* form ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
+* form ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client

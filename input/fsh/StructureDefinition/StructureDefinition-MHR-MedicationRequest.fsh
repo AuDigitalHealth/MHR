@@ -29,6 +29,8 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 
 * dispenseRequest.quantity.extension[quantityDescription] ^short = "Quantity description"
 * dispenseRequest.quantity.extension[quantityDescription] ^definition = "Human-readable quantity description (e.g. '30 tablets (1 month supply)') mapped from CDA entryRelationship act with SNOMED CT code 246205007 (Quantity)."
+* dispenseRequest.quantity.extension[quantityDescription]  ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* dispenseRequest.quantity.extension[quantityDescription]  ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
 
 * identifier ^slicing.discriminator.type = #profile
 * identifier ^slicing.discriminator.path = "$this"
@@ -46,8 +48,43 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 * medicationReference only Reference(MHR_Medication)
 * medicationReference ^type[0].aggregation[+] = #contained
 
-* medicationReference ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
+* medicationReference ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * medicationReference ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
 
-* subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
+* subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * subject ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* status ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* status ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* reasonCode.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* reasonCode.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* note.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* note.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* dosageInstruction.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* dosageInstruction.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* dosageInstruction.route ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* dosageInstruction.route ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* dispenseRequest.numberOfRepeatsAllowed ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* dispenseRequest.numberOfRepeatsAllowed ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* dispenseRequest.dispenseInterval ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* dispenseRequest.dispenseInterval ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* dispenseRequest.validityPeriod 1..1
+* dispenseRequest.validityPeriod.end 1..1
+* dispenseRequest.validityPeriod.end ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* dispenseRequest.validityPeriod.end ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* substitution.allowed[x] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* substitution.allowed[x] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* authoredOn ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* authoredOn ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+
+* requester ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* requester ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* requester ^extension[$DataAbsentReason].valueCode = #not-applicable
