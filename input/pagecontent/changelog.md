@@ -10,6 +10,7 @@ All notable changes to this Implementation Guide are documented on this page.
 
 - renamed *Common MedicationRequest* profile to *MHR MedicationRequest* profile
 - improved documentation for consistency and clarity across the Implementation Guide
+- add preliminary actor obligations on the MHR Medication and MHR MedicationRequest profiles
 
 ### Release 26.0.0-alpha.2
 
