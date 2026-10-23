@@ -6,7 +6,7 @@ This page describes the MedicationRequest-specific requirements and examples for
 
 ### MedicationRequest upload inputs
 
-The request **SHALL** use the common first-class upload interaction and submit a single `MedicationRequest` that conforms to the [Common_MedicationRequest](StructureDefinition-common-medicationrequest.html) profile.
+The request **SHALL** use the common first-class upload interaction and submit a single `MedicationRequest` that conforms to the [MHR_MedicationRequest](StructureDefinition-mhr-medicationrequest.html) profile.
 
 ```HTTP
 POST <base>/MedicationRequest
@@ -19,7 +19,7 @@ For example:
 
 ### MedicationRequest-specific processing
 
-The façade instigates validation of the submitted resource against `Common_MedicationRequest`, including terminology requirements, as described in the common upload pattern. 
+The façade instigates validation of the submitted resource against `MHR_MedicationRequest`, including terminology requirements, as described in the common upload pattern. 
 
 ### MedicationRequest-specific outputs
 

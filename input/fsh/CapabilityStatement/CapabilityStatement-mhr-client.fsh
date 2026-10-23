@@ -28,7 +28,7 @@ Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway.
 
 * rest.resource[0].type = #MedicationRequest
 
-* rest.resource[=].supportedProfile[0] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/common-medicationrequest"
+* rest.resource[=].supportedProfile[0] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medicationrequest"
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 

@@ -1,9 +1,9 @@
 // Inline Medication contained within the MedicationRequest below
 Instance: med-lipitor-request-inline-1
-InstanceOf: Common_Medication
+InstanceOf: MHR_Medication
 Usage: #inline
 
-* meta.profile[0] = Canonical(Common_Medication)
+* meta.profile[0] = Canonical(MHR_Medication)
 * code.coding[0].system = "http://snomed.info/sct"
 * code.coding[0].code = #"27437011000036101"
 * code.coding[0].display = "Atorvastatin 20 mg tablet, 30"
@@ -24,7 +24,7 @@ Usage: #inline
 // ---------------------------------------------------------------------------
 
 Instance: medicationrequest-lipitor-example-1
-InstanceOf: Common_MedicationRequest
+InstanceOf: MHR_MedicationRequest
 Usage: #example
 Title: "MedicationRequest Example - Lipitor Atorvastatin 20mg"
 Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 30) with 5 repeats allowed and a 7-month validity period. Represents a PBS-subsidised prescription for hyperlipidaemia with a 28-day dispense interval, generating 6 dispense events from 2026-01-12 to 2026-06-01."
@@ -45,7 +45,7 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * identifier[AULocalPrescriptionIdentifier].value = "PBS-LIP-20260112-001"
 * identifier[AULocalPrescriptionIdentifier].assigner.display = "Not specified"
 
-* meta.profile[0] = Canonical(Common_MedicationRequest)
+* meta.profile[0] = Canonical(MHR_MedicationRequest)
 * status = #active
 * intent = #plan
 
