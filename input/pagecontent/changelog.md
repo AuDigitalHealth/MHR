@@ -8,7 +8,8 @@ All notable changes to this Implementation Guide are documented on this page.
 
 #### Summary of substantive changes
 
-TBD
+- renamed *Common MedicationRequest* profile to *MHR MedicationRequest* profile
+- improved documentation for consistency and clarity across the Implementation Guide
 
 ### Release 26.0.0-alpha.2
 
@@ -20,7 +21,7 @@ TBD
 
 - Added preliminary content for the MHR FHIR API Gateway interfaces, focussing on patterns for first-class resource [upload](mofFhirGateway_upload_firstclass.html) and [retrieval](mofFhirGateway_retrieval_firstclass.html).
 - Extended this to include initial support for `MedicationRequest` [upload](mofFhirGateway_upload_medicationrequest.html) and [retrieval](mofFhirGateway_retrieval_firstclass_medicationrequest.html)
-- Added preliminary [Common MedicationRequest profile](StructureDefinition-common-medicationrequest.html) to support the `MedicationRequest` [upload](mofFhirGateway_upload_medicationrequest.html) flow.
+- Added preliminary [Common MedicationRequest profile](StructureDefinition-mhr-medicationrequest.html) to support the `MedicationRequest` [upload](mofFhirGateway_upload_medicationrequest.html) flow.
 - Added preliminary [ActorDefinitions](actors.html) and [CapabilityStatements](capability-statements.html) for the MHR FHIR Client and MHR FHIR API Gateway.
 - Added success/failure OperationOutcome examples.
 
