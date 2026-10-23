@@ -14,7 +14,7 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 * . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
 * . ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
 
-* contained 1..
+* contained 1..1
 * contained ^slicing.discriminator[0].type = #type
 * contained ^slicing.discriminator[=].path = "$this"
 * contained ^slicing.rules = #closed
