@@ -22,21 +22,35 @@ Description: "This profile defines the MHR Medication structure for ADHA mapping
 
 * code ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * code ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* code ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* code ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
 
 * extension[formula] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * extension[formula] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* extension[formula] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* extension[formula] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
 
 * extension[additionalTherapeuticGoodDetail] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * extension[additionalTherapeuticGoodDetail] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* extension[additionalTherapeuticGoodDetail] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* extension[additionalTherapeuticGoodDetail] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
 
 * extension[genericName] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * extension[genericName] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* extension[genericName] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* extension[genericName] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
 
 * extension[strength] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * extension[strength] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* extension[strength] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* extension[strength] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
 
 * manufacturer ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * manufacturer ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* manufacturer ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* manufacturer ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
 
 * form ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * form ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* form ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* form ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
