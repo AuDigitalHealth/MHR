@@ -4,23 +4,23 @@
 
 ### Overview
 
-This page describes the common pattern for retrieving first-class FHIR resources from the MHR FHIR API Gateway. Retrieval is performed using the document ID associated with that resource. Resource-specific pages identify the supported resource type, applicable profile, any resource-specific processing, and examples.
+This page describes the common pattern for retrieving first-class FHIR resources from the MHR FHIR API Gateway. Retrieval is performed using the document ID associated with that resource. 
 
-This retrieval pattern, described below, is applied to each supported resource type, with a dedicated page describing any resource-specific examples.
-
-Supported resources include:
+Resource-specific pages identify the supported resource type, the applicable profile, any resource-specific processing, and examples, and this upload pattern, described below, is applied to each supported resource type with a dedicated page describing any resource-specific examples. Supported resources include:
 
 1. MedicationRequest - refer to [MHR FHIR API Gateway - Get MedicationRequest](mofFhirGateway_retrieval_firstclass_medicationrequest.html)
 2. MedicationDispense - refer to [MHR FHIR API Gateway - Get MedicationDispense](mofFhirGateway_retrieval_firstclass_medicationdispense.html)
 
 #### Sequence diagram
 
+In the following sequence diagram, the common retrieval interactions for first-class FHIR resources is illustrated, showing the flow from the FHIR Client to the MHR FHIR API Gateway, internal processing, and persistence in the MHR National Repository Service (NRS).
+
 ```mermaid
 sequenceDiagram
   autonumber
   participant Client as FHIR Client
   participant Gateway as MHR API Gateway
-  participant Processor as Internal Processing Layer
+  participant Processor as Internal processing layer
   participant NRS as MHR NRS
 
   Client->>Gateway: GET /<<resource>>?patient.identifier=<IHI>&identifier=<ResourceIdentifier>

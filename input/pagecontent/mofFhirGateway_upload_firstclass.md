@@ -2,16 +2,23 @@
 
 ### Overview
 
-This page describes the common pattern for uploading first-class FHIR resources to the MHR FHIR Façade. Resource-specific pages identify the supported resource type, applicable profile, any resource-specific processing, and examples.
+This page describes the common pattern for uploading first-class FHIR resources to the MHR FHIR API Gateway. 
+
+Resource-specific pages identify the supported resource type, the applicable profile, any resource-specific processing, and examples, and this upload pattern, described below, is applied to each supported resource type with a dedicated page describing any resource-specific examples. Supported resources include:
+
+1. MedicationRequest - refer to [MHR FHIR API Gateway - Upload MedicationRequest](mofFhirGateway_upload_medicationrequest.html)
+2. MedicationDispense - refer to [MHR FHIR API Gateway - Upload MedicationDispense](mofFhirGateway_upload_medicationdispense.html)
 
 #### Sequence diagram
+
+In the following sequence diagram, the common upload interactions for first-class FHIR resources is illustrated, showing the flow from the FHIR Client to the MHR FHIR API Gateway, internal processing, and persistence in the MHR National Repository Service (NRS).
 
 ```mermaid
 sequenceDiagram
   autonumber
   participant Client as FHIR Client
   participant Gateway as MHR API Gateway
-  participant Processor as Internal Processing Layer
+  participant Processor as Internal processing layer
   participant NRS as MHR NRS
 
   Client->>Gateway: POST /<<resource>>
@@ -60,9 +67,9 @@ The body **SHALL** contain one resource of the resource type specified by the en
 
 ### Processing
 
-The façade instigates a validation of the submitted resource including terminology requirements; this validation and the public response form part of the public API contract.
+The MHR FHIR API Gateway instigates a validation of the submitted resource including terminology requirements; this validation and the public response form part of the public API contract.
 
-The adapter's transaction Bundle, persistence process, and storage-provider response are internal implementation details.
+The MHR FHIR API Gateway's transaction Bundle, persistence process, and storage-provider response are internal implementation details.
 
 ### Outputs
 
