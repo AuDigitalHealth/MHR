@@ -24,7 +24,8 @@ Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway.
 * rest.documentation = "Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway. (`rest.documentation`)"
 
 // =======================================================================================================================================
-// MedicationRequest resource interactions for the MHR FHIR Client
+// MedicationRequest resource interactions
+// =======================================================================================================================================
 
 * rest.resource[0].type = #MedicationRequest
 
@@ -49,5 +50,35 @@ Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway.
 * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/clinical-identifier"
 * rest.resource[=].searchParam[=].type = #token
 * rest.resource[=].searchParam[=].documentation = "Identifier of the MedicationRequest in system|value form. Required for retrieval."
+* rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
+
+// =======================================================================================================================================
+// MedicationDispense resource interactions
+// =======================================================================================================================================
+
+* rest.resource[0].type = #MedicationDispense
+
+* rest.resource[=].supportedProfile[0] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medicationdispense"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].interaction[0].code = #search-type
+* rest.resource[=].interaction[0].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].interaction[0].extension[0].valueCode = #SHALL
+* rest.resource[=].interaction[+].code = #create
+* rest.resource[=].interaction[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].interaction[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].searchParam[0].name = "patient.identifier"
+* rest.resource[=].searchParam[=].type = #token
+* rest.resource[=].searchParam[=].documentation = "Patient IHI in system|value form. Required for MedicationDispense retrieval."
+* rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].searchParam[+].name = "identifier"
+* rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/clinical-identifier"
+* rest.resource[=].searchParam[=].type = #token
+* rest.resource[=].searchParam[=].documentation = "Identifier of the MedicationDispense in system|value form. Required for retrieval."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
