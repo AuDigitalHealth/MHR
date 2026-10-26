@@ -75,13 +75,13 @@ The MHR FHIR API Gateway's transaction Bundle, persistence process, and storage-
 
 To be confirmed:
 
-On successful creation, the façade **SHALL** return `201 Created` and a `Location` header for the created resource.
+On successful creation, the API Gateway **SHALL** return `201 Created` and a `Location` header for the created resource.
 
 ```HTTP
 Location: https://<base>/<resourceType>/<id>/_history/<versionId>
 ```
 
-On validation or persistence failure, the façade **SHALL** return an appropriate HTTP error status and an `OperationOutcome`. The status-code mapping and failure behavior are to be confirmed. The response **SHALL** describe the issue without exposing internal diagnostics or sensitive information.
+On validation or persistence failure, the API Gateway **SHALL** return an appropriate HTTP error status and an `OperationOutcome`. The status-code mapping and failure behavior are to be confirmed. The response **SHALL** describe the issue without exposing internal diagnostics or sensitive information.
 
 ### Example
 
