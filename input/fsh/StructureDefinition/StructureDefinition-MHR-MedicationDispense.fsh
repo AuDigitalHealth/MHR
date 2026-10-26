@@ -1,0 +1,94 @@
+// MHR MedicationDispense Profile
+// Derived from AU Core MedicationDispense, provides common constraints intended
+// for broader reuse across ADHA medication dispense mappings.
+
+Profile: MHR_MedicationDispense
+Parent: http://hl7.org.au/fhir/core/StructureDefinition/au-core-medicationdispense
+Id: mhr-medicationdispense
+Title: "MHR MedicationDispense"
+Description: "MHR MedicationDispense profile for ADHA mapping use cases. Derived from AU Core MedicationDispense with shared structural constraints and extension bindings for CDA-to-FHIR transformations."
+* ^purpose = "The purpose of this profile is to provide a reusable MedicationDispense profile layer for ADHA mappings, isolating common structural constraints from use-case-specific obligations and mandatory rules."
+* ^status = #draft
+* ^experimental = false
+
+* . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
+* . ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
+* contained ^slicing.discriminator[0].type = #type
+* contained ^slicing.discriminator[=].path = "$this"
+* contained ^slicing.rules = #closed
+* contained contains medication 0..1
+* contained[medication] only MHR_Medication
+
+* extension contains
+    Medication_Dispense_Unique_Prescription_Number_String named uniquePrescriptionNumber 0..1 and
+    Medication_Dispense_Repeat_Status_Code named repeatStatus 0..1 and
+    Medication_Dispense_Maximum_Number_Of_Repeats named maximumNumberOfRepeats 0..1 and
+    Source_CDA_Document_Identifier named sourceCDADocumentId 0..1
+
+* identifier ^slicing.discriminator.type = #profile
+* identifier ^slicing.discriminator.path = "$this"
+* identifier ^slicing.rules = #open
+
+* identifier contains localDispenseId 0..1
+* identifier[localDispenseId] only $AULocalDispenseIdentifier
+
+* identifier[localDispenseId] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* identifier[localDispenseId] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* identifier[localDispenseId] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* identifier[localDispenseId] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
+* medication[x] only Reference(MHR_Medication)
+* medicationReference only Reference(MHR_Medication)
+* medicationReference ^type[0].aggregation[+] = #contained
+
+* medicationReference ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* medicationReference ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* medicationReference ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* medicationReference ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
+* subject.identifier only $IHIprofile
+
+* subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
+* subject ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* subject ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
+* status ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* status ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* status ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* status ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
+* authorizingPrescription only Reference(MHR_MedicationRequest)
+
+* authorizingPrescription ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* authorizingPrescription ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* authorizingPrescription ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* authorizingPrescription ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
+* whenHandedOver ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* whenHandedOver ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* whenHandedOver ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* whenHandedOver ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
+* note.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* note.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* note.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* note.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
+* dosageInstruction.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* dosageInstruction.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* dosageInstruction.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* dosageInstruction.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
+* dosageInstruction.route ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* dosageInstruction.route ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* dosageInstruction.route ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* dosageInstruction.route ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+
+* quantity.extension contains Medication_Dispense_Quantity_Description named quantityDescription 0..1
+
+* quantity.extension[quantityDescription] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* quantity.extension[quantityDescription] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* quantity.extension[quantityDescription] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* quantity.extension[quantityDescription] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
