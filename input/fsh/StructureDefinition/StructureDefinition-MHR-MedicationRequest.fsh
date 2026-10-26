@@ -29,10 +29,10 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 
 * dispenseRequest.quantity.extension[quantityDescription] ^short = "Quantity description"
 * dispenseRequest.quantity.extension[quantityDescription] ^definition = "Human-readable quantity description (e.g. '30 tablets (1 month supply)') mapped from CDA entryRelationship act with SNOMED CT code 246205007 (Quantity)."
-* dispenseRequest.quantity.extension[quantityDescription]  ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* dispenseRequest.quantity.extension[quantityDescription]  ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
-* dispenseRequest.quantity.extension[quantityDescription]  ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* dispenseRequest.quantity.extension[quantityDescription]  ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* dispenseRequest.quantity.extension[quantityDescription] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* dispenseRequest.quantity.extension[quantityDescription] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* dispenseRequest.quantity.extension[quantityDescription] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* dispenseRequest.quantity.extension[quantityDescription] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
 
 
 * identifier ^slicing.discriminator.type = #profile
