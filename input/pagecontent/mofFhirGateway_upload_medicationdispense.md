@@ -32,7 +32,7 @@ HTTP/1.1 422 Unprocessable Entity
 Content-Type: application/fhir+json
 ```
 
-{% fragment OperationOutcome/MedicationDispense-validate-failure JSON %}
+{% fragment OperationOutcome/medicationdispense-validate-failure JSON %}
 
 #### Resource creation success
 
@@ -43,7 +43,7 @@ HTTP/1.1 201 Created
 Location: https://<base>/MedicationDispense/00000002/_history/1
 ```
 
-{% fragment OperationOutcome/MedicationDispense-create-success JSON %}
+{% fragment OperationOutcome/medicationdispense-create-success JSON %}
 
 #### Resource creation failure
 
@@ -54,4 +54,4 @@ HTTP/1.1 500 Internal Server Error
 Content-Type: application/fhir+json
 ```
 
-{% fragment OperationOutcome/MedicationDispense-create-failure JSON %}
+{% fragment OperationOutcome/medicationdispense-create-failure JSON %}
