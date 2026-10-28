@@ -108,6 +108,8 @@ pages:
     title: Guidance
   security-and-privacy.md:
     title: Security and Privacy
+    OAuth-Developer-Guide.md:
+      title: OAuth Developer Guide for Organisation Access to MHR FHIR APIs
   artifacts.html:
     title: FHIR Artefacts
     actors.md:
