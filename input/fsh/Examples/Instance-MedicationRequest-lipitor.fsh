@@ -31,19 +31,18 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 
 * contained[medication] = med-lipitor-request-inline-1
 
-* extension[sourceCDADocumentId].valueIdentifier.type = $ADHAIdentifierTypeCS#CDII "CDA Instance Identifier"
-* extension[sourceCDADocumentId].valueIdentifier.system = "urn:ietf:rfc:3986"
-* extension[sourceCDADocumentId].valueIdentifier.value = "urn:oid:2.25.302836700598455765556474351659180321001"
-* extension[sourceCDADocumentId].valueIdentifier.assigner.identifier.system = "urn:ietf:rfc:3986"
-* extension[sourceCDADocumentId].valueIdentifier.assigner.identifier.value = "urn:oid:1.2.36.1.2001.1007.10.8003640002000050"
-* extension[sourceCDADocumentId].valueIdentifier.assigner.display = "PCEHR Assigned Identifier - Repository"
-
 * identifier[AULocalPrescriptionIdentifier].type.coding[0].system = "http://terminology.hl7.org.au/CodeSystem/v2-0203"
 * identifier[AULocalPrescriptionIdentifier].type.coding[0].code = #"LPN"
 * identifier[AULocalPrescriptionIdentifier].type.coding[0].display = "Local Prescription Number"
 * identifier[AULocalPrescriptionIdentifier].system = "urn:oid:1.2.36.1.2001.1005.52"
 * identifier[AULocalPrescriptionIdentifier].value = "PBS-LIP-20260112-001"
 * identifier[AULocalPrescriptionIdentifier].assigner.display = "Not specified"
+
+* identifier[BusinessDocumentIdentifier].system = $MHRBusinessDocumentIdentifierSystem
+* identifier[BusinessDocumentIdentifier].value = "2.25.302836700598455765556474351659180321001"
+
+* identifier[SetIdentifier].system = $MHRSetIdentifierSystem
+* identifier[SetIdentifier].value = "2.25.12336700598455765556474351659180321001"
 
 * meta.profile[0] = Canonical(MHR_MedicationRequest)
 * status = #active

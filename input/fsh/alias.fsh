@@ -8,6 +8,10 @@ Alias: $IHIprofile = http://hl7.org.au/fhir/StructureDefinition/au-ihi
 Alias: $HPIOsystem = http://ns.electronichealth.net.au/id/hi/hpio/1.0
 Alias: $HPIOprofile = http://hl7.org.au/fhir/StructureDefinition/au-hpio
 
+// MHR Document Identifier approach
+Alias: $MHRBusinessDocumentIdentifierSystem = http://ns.electronichealth.net.au/id/document-instance-identifier
+Alias: $MHRSetIdentifierSystem = http://ns.electronichealth.net.au/id/document-set-identifier
+
 // AU Base Local Dispense Identifier
 Alias: $AULocalDispenseIdentifier = http://hl7.org.au/fhir/StructureDefinition/au-localdispenseidentifier
 

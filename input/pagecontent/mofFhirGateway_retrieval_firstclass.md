@@ -97,13 +97,13 @@ The identifier of the specific resource instance. This parameter is required for
 
 This **SHALL** take the form of `<system>|<value>` where:
 
-* `<system>` **SHALL** be the system URI for the identifier - this has yet to be determined
+* `<system>` **SHALL** be the system URI of the resource-specific Business Document Identifier, as defined by that resource type's profile (e.g. `http://ns.electronichealth.net.au/id/document-instance-identifier` for `MedicationRequest`, per the [MHR_MedicationRequest](StructureDefinition-mhr-medicationrequest.html) profile). Refer to the resource-specific retrieval page to confirm the applicable system.
 * `<value>` is the actual identifier value.
 
 An example usage is:
 
 ```HTTP
-GET /<ResourceType>?identifier=http://digitalhealth.gov.au/fhir/identifier|md-123a
+GET /<ResourceType>?identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123
 ```
 
 

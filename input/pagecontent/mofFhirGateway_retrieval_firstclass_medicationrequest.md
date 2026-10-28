@@ -12,9 +12,11 @@ This page describes retrieval of a MedicationRequest first-class resource by its
 
 ### Get MedicationRequest API inputs
 
+The `identifier` parameter value is the Business Document Identifier (system `http://ns.electronichealth.net.au/id/document-instance-identifier`) of the MedicationRequest to retrieve, as defined by the [MHR_MedicationRequest](StructureDefinition-mhr-medicationrequest.html) profile.
+
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://digitalhealth.gov.au/fhir/identifier|mr-456a
+                        &identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123
 ```
 
 ### API response
@@ -40,8 +42,14 @@ When a MedicationRequest matching the specified patient identifier and document 
         "id": "451245",
         "identifier": [
           {
-            "system": "http://digitalhealth.gov.au/fhir/identifier",
-            "value": "mr-456a"
+            "type": { "text": "Document Identifier" },
+            "system": "http://ns.electronichealth.net.au/id/document-instance-identifier",
+            "value": "DOC-2026-00123"
+          },
+          {
+            "type": { "text": "Set Identifier" },
+            "system": "http://ns.electronichealth.net.au/id/document-set-identifier",
+            "value": "SET-2026-45678"
           }
         ],
         <___ TRUNCATED FOR BREVITY ___>

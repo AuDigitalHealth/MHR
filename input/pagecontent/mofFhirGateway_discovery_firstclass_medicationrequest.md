@@ -42,8 +42,14 @@ When one or more MedicationRequest resources matching the specified patient iden
         "id": "447784",
         "identifier": [
           {
-            "system": "http://digitalhealth.gov.au/fhir/identifier",
-            "value": "mr-12345"
+            "type": { "text": "Document Identifier" },
+            "system": "http://ns.electronichealth.net.au/id/document-instance-identifier",
+            "value": "DOC-2026-00123"
+          },
+          {
+            "type": { "text": "Set Identifier" },
+            "system": "http://ns.electronichealth.net.au/id/document-set-identifier",
+            "value": "SET-2026-45678"
           }
         ],
         <___ TRUNCATED FOR BREVITY ___>
@@ -59,8 +65,14 @@ When one or more MedicationRequest resources matching the specified patient iden
         "id": "447789",
         "identifier": [
           {
-            "system": "http://digitalhealth.gov.au/fhir/identifier",
-            "value": "md-23456"
+            "type": { "text": "Document Identifier" },
+            "system": "http://ns.electronichealth.net.au/id/document-instance-identifier",
+            "value": "DOC-2026-00456"
+          },
+          {
+            "type": { "text": "Set Identifier" },
+            "system": "http://ns.electronichealth.net.au/id/document-set-identifier",
+            "value": "SET-2026-78901"
           }
         ],
         <___ TRUNCATED FOR BREVITY ___>
