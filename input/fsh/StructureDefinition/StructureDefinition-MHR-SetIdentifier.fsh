@@ -11,5 +11,5 @@ Description: "Identifier that remains common across an entire lineage, family, o
 * ^experimental = false
 
 * system 1..1 MS
-* system = $MHRSetIdentifierSystem
+* system = $MHRSetIdentifierSystem (exactly)
 * value 1..1 MS

@@ -42,12 +42,10 @@ When a MedicationRequest matching the specified patient identifier and document 
         "id": "451245",
         "identifier": [
           {
-            "type": { "text": "Document Identifier" },
             "system": "http://ns.electronichealth.net.au/id/document-instance-identifier",
             "value": "DOC-2026-00123"
           },
           {
-            "type": { "text": "Set Identifier" },
             "system": "http://ns.electronichealth.net.au/id/document-set-identifier",
             "value": "SET-2026-45678"
           }

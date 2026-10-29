@@ -11,5 +11,5 @@ Description: "Identifier that uniquely identifies a document instance (e.g. a pr
 * ^experimental = false
 
 * system 1..1 MS
-* system = $MHRBusinessDocumentIdentifierSystem
+* system = $MHRBusinessDocumentIdentifierSystem (exactly)
 * value 1..1 MS
