@@ -20,7 +20,7 @@ Constraint failed: dom-6: 'A resource should have narrative for robust managemen
 The HTML fragment 'expansion-params.xhtml' is not included anywhere in the produced implementation guide
 
 # The use of the obligation extension generates multiple slicing information messages in the snapshot. This extension is reused across many resources in leading to repeated validation messages that do not appear to indicate an actual problem. Other IGs that are using obligations (e.g. IPS, IPA, EPS) show the same set of QA "element does not match any known slice" slicing information messages that have been accepted for publication (see https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/Obligations.20extension.20does.20not.20meet.20slice/with/553529895)
-This element does not match any known slice defined in the profile http://hl7.org/fhir/StructureDefinition/obligation|5.3.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+This element does not match any known slice defined in the profile http://hl7.org/fhir/StructureDefinition/obligation|5.4.0 (this may not be a problem, but you should check that it's not intended to match a slice)
 
 # IG publisher bug
 The html source is not well formed: Found%
@@ -30,17 +30,18 @@ Unknown code '8214H' in the CodeSystem 'http://pbs.gov.au/code/item'
 
 # suppress information about OIDs for now
 The resource ImplementationGuide/au.gov.digitalhealth.fhir.mhr could usefully have an OID assigned%
-The resource StructureDefinition/common-medicationrequest could usefully have an OID assigned%
-The resource StructureDefinition/common-medication could usefully have an OID assigned%
+The resource StructureDefinition/mhr-medicationrequest could usefully have an OID assigned%
+The resource StructureDefinition/mhr-medication could usefully have an OID assigned%
 The resource ActorDefinition/mhr-fhir-client could usefully have an OID assigned%
 The resource ActorDefinition/mhr-fhir-apigateway could usefully have an OID assigned%
 The resource CapabilityStatement/mhr-cs-client could usefully have an OID assigned%
 The resource CapabilityStatement/mhr-cs-gateway could usefully have an OID assigned%
+The resource StructureDefinition/mhr-medication could usefully have an OID assigned%
 
 # Inherited from FHIR standard
 Reference to deprecated ValueSet http://hl7.org/fhir/5.0/ValueSet/jurisdiction|5.0.0
 The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing) 
-The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.3.0 is deprecated with the note: 'Use additionalBinding extension or element instead'
+The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.0 is deprecated with the note: 'Use additionalBinding extension or element instead'
 
 # AU Base PBS CodeSystem is defined without content included
 Unknown code '8214H' in the CodeSystem 'http://pbs.gov.au/code/item'; The provided code 'http://pbs.gov.au/code/item#8214H' was not found in the value set 'https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1|1.0.2'
