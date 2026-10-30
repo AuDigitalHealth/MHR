@@ -1,3 +1,5 @@
+{% include table-styles.md %}
+
 {% include status-progress.md status="wip" %}
 
 ### Overview
