@@ -4,7 +4,7 @@
 
 ### Overview
 
-This page describes the common pattern for discovering first-class FHIR resources for a patient. Discovery is performed using a standard FHIR search returning a `Bundle` of type `searchset` containing all matching resources for the patient, optionally constrained by a date range. Resource-specific pages identify the supported resource type, applicable profile, any resource-specific processing, and examples.
+This page describes the common pattern for discovering first-class FHIR resources for a patient. Discovery is performed using a standard FHIR search returning a `Bundle` of type `searchset` containing all matching resources for the patient, optionally constrained by other data point such as a date range. Resource-specific pages identify the supported resource type, applicable profile, any resource-specific search parameters, processing, and examples.
 
 This discovery pattern, described below, is applied to each supported resource type, with a dedicated page describing any resource-specific examples.
 
@@ -15,6 +15,8 @@ Supported resources include:
 
 #### Sequence diagram
 
+In the following sequence diagram, the common discovery interactions for first-class FHIR resources is illustrated, showing the flow from the FHIR Client to the MHR FHIR API Gateway, internal processing, and the persisted content in the MHR National Repository Service (NRS).
+
 ```mermaid
 sequenceDiagram
   autonumber
@@ -23,7 +25,7 @@ sequenceDiagram
   participant Processor as Internal Processing Layer
   participant NRS as MHR NRS
 
-  Client->>Gateway: GET /<<resource>>?patient.identifier=<IHI>&[dateRange]
+  Client->>Gateway: GET /<<resource>>?patient.identifier=<IHI>&[other params]
   Gateway->>Processor: Forward request
   Processor->>Processor: Determine resources the caller is authorised to access
   alt Matching resources found
@@ -37,7 +39,7 @@ sequenceDiagram
 
 ##### Overview of steps
 
-1. The client sends a GET request to the MHR API Gateway with the patient identifier and, optionally, a date range as parameter values.
+1. The client sends a GET request to the MHR API Gateway with the patient identifier and, optionally, other parameter values.
 2. The MHR API Gateway forwards the request to the internal processing layer for further handling.
 3. The internal processing layer determines which resources the caller is authorised to access for the patient.
 4. If matching resources are found, they are retrieved from the NRS.
@@ -81,7 +83,6 @@ The search parameters supported are as follows:
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
 | `patient.identifier` | The IHI of the patient for whom to list resources. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
-| A resource-specific date parameter (e.g. `authoredon`) | Constrains the list to resources within a date range, expressed as a pair of `ge`/`lt` prefixed values. **TBD** - what should happen if a date range is not provided - return all matching resources, or default to a limited recent period. | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
 | `_include` | Resource-specific include parameter to also return related resources, e.g. `MedicationDispense:prescription`. | [string](https://hl7.org/fhir/R4/search.html#string) | OPTIONAL |
 
 ##### Parameter: `patient.identifier`
