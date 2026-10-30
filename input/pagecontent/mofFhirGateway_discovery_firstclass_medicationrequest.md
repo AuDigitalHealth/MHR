@@ -11,19 +11,41 @@ This page describes discovery (listing) of MedicationRequest first-class resourc
 
 ### Get MedicationRequest list API inputs
 
+#### Search parameters
+
+The [MHR FHIR API Gateway - Get first-class resources list](mofFhirGateway_discovery_firstclass.html) page describes the common search parameters that can be used when retrieving first-class resources, including `patient.identifier`.
+
+Additional search parameters for MedicationRequest include:
+
+| Parameter | Description | Type | Conformance |
+|:----------|:------------|:------------|:------------|
+| `authoredon`| The date the medication request was authored. Can be used with prefixes such as `ge` (greater than or equal to) and `lt` (less than) | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
+
+#### Example: All available MedicationRequest resources
+
+The following below illustrates an example of a GET request to retrieve a list of all available MedicationRequest resources for a specific patient.
+
+```HTTP
+GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
+```
+
+> **TBD** What should happen if a date range is not provided? Return all matching resources, or default to the past 'n' months.
+
+#### Example: MedicationRequest resources within a date range
+
+The following below illustrates an example of a GET request to retrieve a list of MedicationRequest resources for the same patient, that were authored between the date range of 1 January 2026 and 1 June 2026.
+
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
                         &authoredon=ge2026-01-01
                         &authoredon=lt2026-06-01
 ```
 
-> **TBD** What should happen if a date range is not provided? Return all matching resources, or default to the past 'n' months.
-
 ### API response
 
 #### Success - matching MedicationRequest resources found
 
-When one or more MedicationRequest resources matching the specified patient identifier and date range are found, the API returns a Bundle of type `searchset` containing the matching resources. The following is a potential response with most of the content removed to focus on the Bundle searchset response.
+When one or more MedicationRequest resources matching the specified patient identifier and date range are found, the API returns a Bundle of type `searchset` containing the matching resource(s). The following is a potential response with most of the content removed to focus on the Bundle searchset response.
 
 ```HTTP
 200 OK
@@ -99,4 +121,4 @@ When no MedicationRequest resources match the specified patient identifier and d
 
 #### Failure
 
-These have not been fully determined and documented at this stage.
+If an error is encountered during processing, an OperationOutcome response is returned to the caller. Details to come.

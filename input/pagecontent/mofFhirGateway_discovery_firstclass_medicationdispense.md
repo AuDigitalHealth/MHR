@@ -1,3 +1,5 @@
+{% include table-styles.md %}
+
 {% include status-progress.md status="wip" %}
 
 ### Overview
@@ -11,15 +13,37 @@ This page describes discovery (listing) of MedicationDispense first-class resour
 
 ### Get MedicationDispense list API inputs
 
+#### Search parameters
+
+The [MHR FHIR API Gateway - Get first-class resources list](mofFhirGateway_discovery_firstclass.html) page describes the common search parameters that can be used when retrieving first-class resources, including `patient.identifier`.
+
+Additional search parameters for MedicationDispense include:
+
+| Parameter | Description | Type | Conformance |
+|:----------|:------------|:------------|:------------|
+| `whenhandedover`| The date the medication was handed over to the patient. Can be used with prefixes such as `ge` (greater than or equal to) and `lt` (less than) | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
+
+#### Example: All available MedicationDispense resources
+
+The following below illustrates an example of a GET request to retrieve a list of all available MedicationDispense resources for a specific patient.
+
+```HTTP
+GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068
+```
+
+> **TBD** What should happen if a date range is not provided? Return all matching resources, or default to the past 'n' months.
+
+#### Example: MedicationDispense resources within a date range
+
+The following below illustrates an example of a GET request to retrieve a list of MedicationDispense resources for the same patient, that were handed over between the date range of 1 January 2026 and 1 June 2026.
+
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
                         &whenhandedover=ge2026-01-01
                         &whenhandedover=lt2026-06-01
 ```
 
-> **TBD** What should happen if a date range is not provided? Return all matching resources, or default to the past 'n' months.
-
-### Get MedicationDispense list with included authorising prescriptions
+#### Example: Get MedicationDispense list with included authorising prescriptions
 
 The client can also request the matching MedicationRequest resources that authorised each returned MedicationDispense, using the `_include=MedicationDispense:prescription` search parameter.
 
@@ -144,4 +168,4 @@ When no MedicationDispense resources match the specified patient identifier and 
 
 #### Failure
 
-These have not been fully determined and documented at this stage.
+If an error is encountered during processing, an OperationOutcome response is returned to the caller. Details to come.
