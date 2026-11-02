@@ -1,3 +1,5 @@
+{% include table-styles.md %}
+
 {% include status-progress.md status="wip" %}
 
 ### Overview
@@ -59,7 +61,9 @@ The resource-specific upload pages identify the resource type, applicable profil
 
 To be confirmed:
 
-The request SHALL set `Content-Type` to the FHIR media type matching its body (`application/fhir+json` or `application/fhir+xml`) and SHALL use `Accept` to indicate the response representation. Additional required headers, including authorization and any correlation headers, remain to be confirmed and SHALL be documented here or in linked common interface and security guidance before publication.
+This API upload interaction supports the following HTTP request headers:
+
+{% include request-headers.md %}
 
 #### Request body
 

@@ -62,13 +62,11 @@ The incoming request will need to provide sufficient information to allow the au
 
 #### Search Request Headers
 
-API search requests support the following HTTP request headers:
+To be confirmed:
 
-| Header	| Value	| Conformance | 
-|:----------|:------------|:------------|
-| `Authorization` | The Authorization header will carry the TBD  | REQUIRED |
-| `Accept` | The Accept header indicates the format of the response the client is able to understand, if set, this must be either application/fhir+json or application/fhir+xml. | OPTIONAL |
-| TBD | | |
+This API search interaction supports the following HTTP request headers:
+
+{% include request-headers.md %}
 
 #### Search Request structure
 
