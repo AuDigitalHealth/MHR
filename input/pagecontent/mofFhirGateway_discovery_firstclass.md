@@ -82,6 +82,8 @@ The search parameters supported are as follows:
 |:----------|:------------|:------------|:------------|
 | `patient.identifier` | The IHI of the patient for whom to list resources. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
 | `_include` | Resource-specific include parameter to also return related resources, e.g. `MedicationDispense:prescription`. | [string](https://hl7.org/fhir/R4/search.html#string) | OPTIONAL |
+| `_count` | Requested result pagesize. Integer from 1 to 100; default 20. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
+| `_page_token` | Opaque cursor from the next link of a previousBundle. 1 to 512 characters. | [string](https://hl7.org/fhir/R4/search.html#string) | OPTIONAL |
 
 ##### Parameter: `patient.identifier`
 
