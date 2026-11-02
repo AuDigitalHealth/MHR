@@ -57,6 +57,16 @@ The uploading client **SHALL** send a single FHIR resource instance in the reque
 
 The resource-specific upload pages identify the resource type, applicable profile, and any additional requirements for the request body.
 
+#### HTTP Method
+
+The uploading client **SHALL** use the `POST` HTTP method to submit the resource to the MHR API Gateway.
+
+The endpoint for the upload operation corresponds to the resource type being submitted, following this pattern:
+
+```
+POST <external-base-url>/<resource type>
+```
+
 #### HTTP Headers
 
 To be confirmed:
