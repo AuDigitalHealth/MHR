@@ -49,7 +49,7 @@ sequenceDiagram
 
 ### Assumptions
 
-The submitting client is assumed to have the necessary authentication and authorisation to perform the upload operation. TODO - add reference to the relevant content
+The submitting client is assumed to have the necessary authentication and authorisation to perform the upload operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
 
 ### Inputs
 
