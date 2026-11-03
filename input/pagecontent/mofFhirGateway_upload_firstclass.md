@@ -6,7 +6,7 @@
 
 This page describes the common pattern for uploading first-class FHIR resources to the MHR FHIR API Gateway. 
 
-Resource-specific pages identify the supported resource type, the applicable profile, any resource-specific processing, and examples, and this upload pattern, described below, is applied to each supported resource type with a dedicated page describing any resource-specific examples. Supported resources include:
+Resource-specific pages identify the supported resource type, the applicable profile, any resource-specific processing, and examples This upload pattern is applied to each supported resource type with a dedicated page describing any resource-specific examples. Supported resources include:
 
 1. MedicationRequest - refer to [MHR FHIR API Gateway - Upload MedicationRequest](mofFhirGateway_upload_medicationrequest.html)
 2. MedicationDispense - refer to [MHR FHIR API Gateway - Upload MedicationDispense](mofFhirGateway_upload_medicationdispense.html)

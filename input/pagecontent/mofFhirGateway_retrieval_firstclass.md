@@ -6,7 +6,7 @@
 
 This page describes the common pattern for retrieving first-class FHIR resources from the MHR FHIR API Gateway. Retrieval is performed using the document ID associated with that resource. 
 
-Resource-specific pages identify the supported resource type, the applicable profile, any resource-specific processing, and examples, and this upload pattern, described below, is applied to each supported resource type with a dedicated page describing any resource-specific examples. Supported resources include:
+Resource-specific pages identify the supported resource type, the applicable profile, any resource-specific processing, and examples This retrieval pattern, described below, is applied to each supported resource type with a dedicated page describing any resource-specific examples. Supported resources include:
 
 1. MedicationRequest - refer to [MHR FHIR API Gateway - Get MedicationRequest](mofFhirGateway_retrieval_firstclass_medicationrequest.html)
 2. MedicationDispense - refer to [MHR FHIR API Gateway - Get MedicationDispense](mofFhirGateway_retrieval_firstclass_medicationdispense.html)
@@ -36,7 +36,7 @@ sequenceDiagram
 
 ##### Overview of steps
 
-1. The client sends a GET request to the MHR API Gateway with the patient identifier and resource identifier as parameter values.
+1. The client sends a GET request to the MHR API Gateway with the patient identifier, resource identifier (and any other applicable search parameters) as parameter values.
 2. The MHR API Gateway forwards the request to the internal processing layer for further handling.
 3. The resource is fetched.
 4. If the resource exists, the resource is retrieved from the NRS.
@@ -45,21 +45,17 @@ sequenceDiagram
 
 ### Assumptions
 
-#### Authorisation tokens
-
-The incoming request will need to provide sufficient information to allow the authorisation of the caller. TBD - add reference to the relevant content. 
+The submitting client is assumed to have the necessary authentication and authorisation to perform the retrieval operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
 
 ### Search request
 
 #### Search Request Headers
 
-API search requests support the following HTTP request headers:
+To be confirmed:
 
-| Header	| Value	| Conformance | 
-|:----------|:------------|:------------|
-| `Authorization` | The Authorization header will carry the TBD  | REQUIRED |
-| `Accept` | The Accept header indicates the format of the response the client is able to understand, if set, this must be either application/fhir+json or application/fhir+xml. | OPTIONAL |
-| TBD | | |
+This API retrieval interaction supports the following HTTP request headers:
+
+{% include request-headers.md %}
 
 #### Search Request structure
 
@@ -69,12 +65,17 @@ Search requests to the MHR FHIR API Gateway should follow the standard FHIR sear
 GET /<ResourceType>?[searchParameters]
 ```
 
-The search parameters supported are as follows:
+#### Common Search Parameters
+
+The search parameters supported that are common across resource types are as follows. 
 
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
 | `patient.identifier` | The IHI of the patient for whom to retrieve resources. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
 | `identifier` | The identifier of the specific resource instance. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
+| `_count` | Optional page size for the result set, with a maximum of 100 and default of 20. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
+| `_page_token` | Optional opaque paging cursor taken from the `Bundle.link.next` URL for continuation of a prior search result. | [string](https://hl7.org/fhir/R4/search.html#string) | OPTIONAL |
+
 
 ##### Parameter: `patient.identifier`
 
@@ -91,13 +92,13 @@ An example usage is:
 GET /<ResourceType>?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608333647261
 ```
 
-###### Parameter: `identifier`
+##### Parameter: `identifier`
 
 The identifier of the specific resource instance. This parameter is required for all search requests.
 
 This **SHALL** take the form of `<system>|<value>` where:
 
-* `<system>` **SHALL** be the system URI of the resource-specific Business Document Identifier, as defined by that resource type's profile (e.g. `http://ns.electronichealth.net.au/id/document-instance-identifier` for `MedicationRequest`, per the [MHR_MedicationRequest](StructureDefinition-mhr-medicationrequest.html) profile). Refer to the resource-specific retrieval page to confirm the applicable system.
+* `<system>` **SHALL** be the fixed system URI for the resource-specific [Business Document Identifier](StructureDefinition-mhr-businessdocumentidentifier.html),  `http://ns.electronichealth.net.au/id/document-instance-identifier`
 * `<value>` is the actual identifier value.
 
 An example usage is:
@@ -106,6 +107,19 @@ An example usage is:
 GET /<ResourceType>?identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123
 ```
 
+##### Parameter: `_count`
+
+Refer to the [R4 FHIR specification](https://hl7.org/fhir/R4/search.html#count) for usage regarding the `_count` search parameter.
+
+##### Parameter: `_page_token`
+
+TBD
+
+#### Resource specific Search Parameters
+
+Retrieval of specific resources will require the use of resource-specific search parameters in addition to the common ones. Refer to the relevant resource documentation for the full list of supported search parameters.
+
+For example, retrieval of MedicationRequest resources can include the `authoredon` search parameter in addition to the common ones.
 
 ### Search response
 
@@ -122,7 +136,7 @@ A successful execution of the search interaction will:
 
 Details to be determined.
 
-There are a number of failure states that can occur when attempting to retrieve a MedicationRequest. These include scenarios where there are inconsistencies between repositories, or authorization issues, or multiple matches for a single document ID.
+There are a number of failure states that can occur when attempting to retrieve a resource. These include scenarios where there are inconsistencies between repositories, or authorization issues, or multiple matches for a single document ID.
 
 A failed execution of the search interaction will:
 
