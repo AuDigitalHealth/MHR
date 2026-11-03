@@ -13,10 +13,8 @@ API interactions exposed by the MHR FHIR API Gateway.
 * kind = #capability
 * software.name = "MHR FHIR API Gateway"
 * fhirVersion = #4.0.1
+// Only application/fhir+json is produced and accepted; other media types return HTTP 415
 * format[0] = #json
-* format[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
-* format[=].extension[0].valueCode = #SHALL
-* format[+] = #xml
 * format[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * format[=].extension[0].valueCode = #SHALL
 
@@ -29,8 +27,9 @@ API interactions exposed by the MHR FHIR API Gateway.
 * implementationGuide[=].extension[0].valueCode = #SHALL
 
 * rest.mode = #server
-* rest.documentation = "API interactions exposed by the MHR FHIR API Gateway. (`rest.documentation`)"
-* rest.security.description = "Security configuration for the MHR FHIR API Gateway. (`rest.security.description`)"
+* rest.documentation = "API interactions exposed by the MHR FHIR API Gateway. Only `application/fhir+json` is produced and accepted; other media types return HTTP 415. An optional `X-Request-Id` correlation header may be supplied and is echoed on responses for tracing. Rate-limited requests return HTTP 429 with a `Retry-After` header. Errors are returned as an OperationOutcome."
+* rest.security.description = "Bearer token (JWT) authentication is required. Supply the token in the HTTP `Authorization` header as `Bearer <token>`."
+* rest.security.service = http://terminology.hl7.org/CodeSystem/restful-security-service#OAuth "OAuth"
 * rest.security.extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.security.extension[0].valueCode = #SHALL
 
@@ -50,6 +49,10 @@ API interactions exposed by the MHR FHIR API Gateway.
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
 * rest.resource[=].documentation = "Search and upload interactions for MedicationRequest resources. (`rest.resource.documentation`)"
+
+// Conditional create/update are not currently supported
+* rest.resource[=].conditionalCreate = false
+* rest.resource[=].conditionalUpdate = false
 
 // Interactions - supported
 
@@ -90,15 +93,34 @@ API interactions exposed by the MHR FHIR API Gateway.
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
-* rest.resource[=].extension[0].valueCode = #SHALL
-* rest.resource[=].extension[1].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-search-parameter-combination"
-* rest.resource[=].extension[1].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
-* rest.resource[=].extension[1].extension[0].valueCode = #SHALL
-* rest.resource[=].extension[1].extension[1].url = "required"
-* rest.resource[=].extension[1].extension[1].valueString = "patient.identifier"
-* rest.resource[=].extension[1].extension[2].url = "required"
-* rest.resource[=].extension[1].extension[2].valueString = "identifier"
+* rest.resource[=].searchParam[+].name = "authoredon"
+* rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/MedicationRequest-authoredon"
+* rest.resource[=].searchParam[=].type = #date
+* rest.resource[=].searchParam[=].documentation = "Optional date bound when retrieving a list of MedicationRequest resources. Repeat with prefixes (e.g. `ge`, `lt`) for a lower and upper bound."
+* rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].searchParam[=].extension[0].valueCode = #SHOULD
+
+* rest.resource[=].searchParam[+].name = "_count"
+* rest.resource[=].searchParam[=].type = #number
+* rest.resource[=].searchParam[=].documentation = "Optional requested page size (1-100, default 20)."
+* rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].searchParam[=].extension[0].valueCode = #MAY
+
+* rest.resource[=].searchParam[+].name = "_page_token"
+* rest.resource[=].searchParam[=].type = #string
+* rest.resource[=].searchParam[=].documentation = "Optional opaque paging cursor taken from a Bundle.link `next` URL."
+* rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].searchParam[=].extension[0].valueCode = #MAY
+
+* rest.resource[=].extension[1].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].extension[1].valueCode = #SHALL
+* rest.resource[=].extension[2].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-search-parameter-combination"
+* rest.resource[=].extension[2].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].extension[2].extension[0].valueCode = #SHALL
+* rest.resource[=].extension[2].extension[1].url = "required"
+* rest.resource[=].extension[2].extension[1].valueString = "patient.identifier"
+* rest.resource[=].extension[2].extension[2].url = "required"
+* rest.resource[=].extension[2].extension[2].valueString = "identifier"
 
 // SearchParams - not supported
 
@@ -199,7 +221,7 @@ API interactions exposed by the MHR FHIR API Gateway.
 // MedicationDispense resource interactions
 // =======================================================================================================================================
 
-* rest.resource[0].type = #MedicationDispense
+* rest.resource[+].type = #MedicationDispense
 
 // only supports GET search interactions
 * rest.resource[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-search-mode"
@@ -211,6 +233,10 @@ API interactions exposed by the MHR FHIR API Gateway.
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
 * rest.resource[=].documentation = "Search and upload interactions for MedicationDispense resources. (`rest.resource.documentation`)"
+
+// Conditional create/update are not currently supported
+* rest.resource[=].conditionalCreate = false
+* rest.resource[=].conditionalUpdate = false
 
 // Interactions - supported
 
@@ -239,14 +265,33 @@ API interactions exposed by the MHR FHIR API Gateway.
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
-* rest.resource[=].extension[0].valueCode = #SHALL
-* rest.resource[=].extension[1].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-search-parameter-combination"
-* rest.resource[=].extension[1].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
-* rest.resource[=].extension[1].extension[0].valueCode = #SHALL
-* rest.resource[=].extension[1].extension[1].url = "required"
-* rest.resource[=].extension[1].extension[1].valueString = "patient.identifier"
-* rest.resource[=].extension[1].extension[2].url = "required"
-* rest.resource[=].extension[1].extension[2].valueString = "identifier"
+* rest.resource[=].searchParam[+].name = "whenhandedover"
+* rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/MedicationDispense-whenhandedover"
+* rest.resource[=].searchParam[=].type = #date
+* rest.resource[=].searchParam[=].documentation = "Optional date bound when retrieving a list of MedicationDispense resources. Repeat with prefixes (e.g. `ge`, `lt`) for a lower and upper bound."
+* rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].searchParam[=].extension[0].valueCode = #SHOULD
+
+* rest.resource[=].searchParam[+].name = "_count"
+* rest.resource[=].searchParam[=].type = #number
+* rest.resource[=].searchParam[=].documentation = "Optional requested page size (1-100, default 20)."
+* rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].searchParam[=].extension[0].valueCode = #MAY
+
+* rest.resource[=].searchParam[+].name = "_page_token"
+* rest.resource[=].searchParam[=].type = #string
+* rest.resource[=].searchParam[=].documentation = "Optional opaque paging cursor taken from a Bundle.link `next` URL."
+* rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].searchParam[=].extension[0].valueCode = #MAY
+
+* rest.resource[=].extension[1].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].extension[1].valueCode = #SHALL
+* rest.resource[=].extension[2].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-search-parameter-combination"
+* rest.resource[=].extension[2].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].extension[2].extension[0].valueCode = #SHALL
+* rest.resource[=].extension[2].extension[1].url = "required"
+* rest.resource[=].extension[2].extension[1].valueString = "patient.identifier"
+* rest.resource[=].extension[2].extension[2].url = "required"
+* rest.resource[=].extension[2].extension[2].valueString = "identifier"
 
 // SearchParams - not supported
