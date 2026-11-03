@@ -28,7 +28,7 @@ API interactions exposed by the MHR FHIR API Gateway.
 
 * rest.mode = #server
 * rest.documentation = "API interactions exposed by the MHR FHIR API Gateway. Only `application/fhir+json` is produced and accepted; other media types return HTTP 415. An optional `X-Request-Id` correlation header may be supplied and is echoed on responses for tracing. Rate-limited requests return HTTP 429 with a `Retry-After` header. Errors are returned as an OperationOutcome."
-* rest.security.description = "Bearer token (JWT) authentication is required. Supply the token in the HTTP `Authorization` header as `Bearer <token>`."
+* rest.security.description = "Bearer token (JWT) authentication is required. Supply the token in the HTTP `Authorization` header as `Bearer` &lt;token&gt;."
 * rest.security.service = http://terminology.hl7.org/CodeSystem/restful-security-service#OAuth "OAuth"
 * rest.security.extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.security.extension[0].valueCode = #SHALL

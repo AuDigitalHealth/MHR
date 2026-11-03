@@ -20,7 +20,7 @@ Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway.
 
 * rest.mode = #client
 * rest.documentation = "Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway. The client SHALL use `application/fhir+json`; other media types are rejected with HTTP 415. The client MAY supply an `X-Request-Id` correlation header, which the gateway echoes on responses for tracing. The client SHALL handle HTTP 429 (rate limited) responses by honouring the `Retry-After` header, and SHALL process error responses returned as an OperationOutcome."
-* rest.security.description = "The client SHALL authenticate using a bearer token (JWT) supplied in the HTTP `Authorization` header as `Bearer <token>`."
+* rest.security.description = "The client SHALL authenticate using a bearer token (JWT) supplied in the HTTP `Authorization` header as `Bearer` &lt;token&gt;."
 * rest.security.service = http://terminology.hl7.org/CodeSystem/restful-security-service#OAuth "OAuth"
 * rest.security.extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.security.extension[0].valueCode = #SHALL
