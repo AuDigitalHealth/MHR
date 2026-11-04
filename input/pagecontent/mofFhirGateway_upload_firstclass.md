@@ -30,7 +30,7 @@ sequenceDiagram
     Processor->>NRS: Forward resource for persistence
     NRS->>NRS: Persist resource
     NRS-->>Gateway: Persistence result
-    Gateway-->>Client: Success response back to client
+    Gateway-->>Client: Success response 201 back to client
   else Validation fails
     Gateway-->>Client: Error response with OperationOutcome
   end
@@ -44,8 +44,8 @@ sequenceDiagram
 4. When validation succeeds, the internal processing layer forwards the resource to the MHR NRS for persistence.
 5. The MHR NRS persists the resource.
 6. The MHR NRS returns the persistence result to the MHR API Gateway.
-6. The MHR API Gateway returns the persistence result to the client when the resource is successfully created.
-7. The alternate path when validation fails, the MHR API Gateway returns an error response to the submitting client with an `OperationOutcome`.
+7. The MHR API Gateway returns a 201 Created response code and the persistence result to the client when the resource is successfully created.
+8. The alternate path when validation fails, the MHR API Gateway returns an error response to the submitting client with an `OperationOutcome`.
 
 ### Assumptions
 
