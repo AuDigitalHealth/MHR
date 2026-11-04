@@ -71,11 +71,10 @@ The search parameters supported that are common across resource types are as fol
 
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
-| `patient.identifier` | The IHI of the patient for whom to retrieve resources. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
-| `identifier` | The identifier of the specific resource instance. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
-| `_count` | Optional page size for the result set, with a maximum of 100 and default of 20. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
-| `_page_token` | Optional opaque paging cursor taken from the `Bundle.link.next` URL for continuation of a prior search result. | [string](https://hl7.org/fhir/R4/search.html#string) | OPTIONAL |
-
+| `patient.identifier` | The IHI of the patient for whom to retrieve resources, in `system\|value` form. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
+| `identifier` | The business identifier of the specific resource instance, in `system\|value` form. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
+| `_count` | Requested result page size for paginated results. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
+| `_offset` | Offset for paginated results. Positive integer. Default 0. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
 
 ##### Parameter: `patient.identifier`
 
@@ -111,7 +110,7 @@ GET /<ResourceType>?identifier=http://ns.electronichealth.net.au/id/document-ins
 
 Refer to the [R4 FHIR specification](https://hl7.org/fhir/R4/search.html#count) for usage regarding the `_count` search parameter.
 
-##### Parameter: `_page_token`
+##### Parameter: `_offset`
 
 TBD
 
