@@ -76,14 +76,16 @@ Search requests to the MHR FHIR API Gateway should follow the standard FHIR sear
 GET /<ResourceType>?[searchParameters]
 ```
 
-The search parameters supported are as follows:
+#### Common Search Parameters
+
+The search parameters supported that are common across resource types are as follows. 
 
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
 | `patient.identifier` | The IHI of the patient for whom to list resources. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
 | `_include` | Resource-specific include parameter to also return related resources, e.g. `MedicationDispense:prescription`. | [string](https://hl7.org/fhir/R4/search.html#string) | OPTIONAL |
-| `_count` | Requested result pagesize. Integer from 1 to 100; default 20. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
-| `_page_token` | Opaque cursor from the next link of a previousBundle. 1 to 512 characters. | [string](https://hl7.org/fhir/R4/search.html#string) | OPTIONAL |
+| `_count` | Requested result page size for paginated results. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
+| `_offset` | Offset for paginated results. Positive integer. Default 0. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
 
 ##### Parameter: `patient.identifier`
 
@@ -99,6 +101,18 @@ An example usage is:
 ```HTTP
 GET /<ResourceType>?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608333647261
 ```
+
+##### Parameter: `_include`
+
+TBD
+
+##### Parameter: ``_count
+
+Refer to the [R4 FHIR specification](https://hl7.org/fhir/R4/search.html#count) for usage regarding the `_count` search parameter.
+
+##### Parameter: `_offset`
+
+TBD
 
 ### Search response
 
