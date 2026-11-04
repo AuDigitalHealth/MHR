@@ -16,7 +16,7 @@ All notable changes to this Implementation Guide are documented on this page.
 - Mandated contained `Medication` instances within the MHR `MedicationRequest` profile
 - Improved documentation consistency and clarity across the Implementation Guide
 - Added a preliminary OAuth developer guide page, with links from the relevant header sections
-- Added markdown tables for request and response header requirements and incorporated them into documentation
+- Added a markdown page for request and response header requirements and incorporated them into documentation
 - Added preliminary actor obligations for the MHR Medication and MHR MedicationRequest profiles
 - Added optional search parameters `_count` and `_page_token` for first-class resource retrieval
 - Updated the CapabilityStatement artefacts to align with the project OpenAPI documentation for `MedicationRequest` and `MedicationDispense`
