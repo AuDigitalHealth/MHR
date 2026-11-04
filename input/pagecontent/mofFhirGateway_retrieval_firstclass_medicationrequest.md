@@ -52,10 +52,6 @@ When a MedicationRequest matching the specified patient identifier and document 
           {
             "system": "http://ns.electronichealth.net.au/id/document-instance-identifier",
             "value": "DOC-2026-00123"
-          },
-          {
-            "system": "http://ns.electronichealth.net.au/id/document-set-identifier",
-            "value": "SET-2026-45678"
           }
         ],
         <___ TRUNCATED FOR BREVITY ___>

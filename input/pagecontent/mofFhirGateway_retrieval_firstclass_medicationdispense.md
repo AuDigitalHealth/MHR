@@ -14,7 +14,7 @@ This page describes retrieval of a MedicationDispense (dispense) first-class res
 
 ```code
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://digitalhealth.gov.au/fhir/identifier|md-123a
+                        &identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123456
 
 Authorization: Bearer <JWT-token>
 Content-Type: application/fhir+json
@@ -51,8 +51,8 @@ The following is a potential response with most of the content removed to focus 
         "id": "530852",
         "identifier": [
           {
-            "system": "http://digitalhealth.gov.au/fhir/identifier",
-            "value": "md-123a"
+            "system": "http://ns.electronichealth.net.au/id/document-instance-identifier",
+            "value": "DOC-2026-00123456"
           }
         ],
         <___ TRUNCATED FOR BREVITY ___>
