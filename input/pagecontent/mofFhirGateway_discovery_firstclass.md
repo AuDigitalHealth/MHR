@@ -62,7 +62,7 @@ The submitting client is assumed to have the necessary authentication and author
 
 #### Search Request Headers
 
-Refer to the [HTTP header requirements](header-requirements.md#request) page for details.
+Refer to the [HTTP header requirements](header-requirements.html) page for details.
 
 #### Search Request structure
 

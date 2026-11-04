@@ -69,7 +69,7 @@ POST <external-base-url>/<resource type>
 
 #### HTTP Headers
 
-Refer to the [HTTP header requirements](header-requirements.md#request) page for details.
+Refer to the [HTTP header requirements](header-requirements.html) page for details.
 
 #### Request body
 
