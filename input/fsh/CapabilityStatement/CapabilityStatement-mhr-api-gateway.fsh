@@ -27,7 +27,17 @@ API interactions exposed by the MHR FHIR API Gateway.
 * implementationGuide[=].extension[0].valueCode = #SHALL
 
 * rest.mode = #server
-* rest.documentation = "API interactions exposed by the MHR FHIR API Gateway. Only `application/fhir+json` is produced and accepted; other media types return HTTP 415. An optional `X-Request-Id` correlation header may be supplied and is echoed on responses for tracing. Rate-limited requests return HTTP 429 with a `Retry-After` header. Errors are returned as an OperationOutcome."
+
+* rest.documentation = """
+API interactions exposed by the MHR FHIR API Gateway. 
+
+Only `application/fhir+json` is produced and accepted; other media types return HTTP 415. 
+
+For full details about HTTP header requirements refer to the [HTTP header requirements](header-requirements.html) page.
+
+All errors are returned as an OperationOutcome.
+"""
+
 * rest.security.description = "Bearer token (JWT) authentication is required. Supply the token in the HTTP `Authorization` header as `Bearer` &lt;token&gt;."
 * rest.security.service = http://terminology.hl7.org/CodeSystem/restful-security-service#OAuth "OAuth"
 * rest.security.extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
@@ -48,7 +58,7 @@ API interactions exposed by the MHR FHIR API Gateway.
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].documentation = "Search and upload interactions for MedicationRequest resources. (`rest.resource.documentation`)"
+* rest.resource[=].documentation = "Search and upload interactions for MedicationRequest resources."
 
 // Conditional create/update are not currently supported
 * rest.resource[=].conditionalCreate = false
@@ -57,12 +67,12 @@ API interactions exposed by the MHR FHIR API Gateway.
 // Interactions - supported
 
 * rest.resource[=].interaction[0].code = #search-type
-* rest.resource[=].interaction[0].documentation = "Search for MedicationRequest resources. (`rest.resource.interaction.documentation`)"
+* rest.resource[=].interaction[0].documentation = "Search for MedicationRequest resources."
 * rest.resource[=].interaction[0].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].interaction[0].extension[0].valueCode = #SHALL
 
 * rest.resource[=].interaction[+].code = #create
-* rest.resource[=].interaction[=].documentation = "Create a new MedicationRequest resource. (`rest.resource.interaction.documentation`)"
+* rest.resource[=].interaction[=].documentation = "Create a new MedicationRequest resource."
 * rest.resource[=].interaction[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].interaction[=].extension[0].valueCode = #SHALL
 
@@ -89,7 +99,7 @@ API interactions exposed by the MHR FHIR API Gateway.
 * rest.resource[=].searchParam[+].name = "identifier"
 * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/clinical-identifier"
 * rest.resource[=].searchParam[=].type = #token
-* rest.resource[=].searchParam[=].documentation = "Identifier of the MedicationRequest in system|value form. Required for retrieval."
+* rest.resource[=].searchParam[=].documentation = "Business identifier of the MedicationRequest in system|value form."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 
@@ -102,13 +112,13 @@ API interactions exposed by the MHR FHIR API Gateway.
 
 * rest.resource[=].searchParam[+].name = "_count"
 * rest.resource[=].searchParam[=].type = #number
-* rest.resource[=].searchParam[=].documentation = "Optional requested page size (1-100, default 20)."
+* rest.resource[=].searchParam[=].documentation = "Optional requested page size (1-100, default 20); use with `_offset` to page through results."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #MAY
 
-* rest.resource[=].searchParam[+].name = "_page_token"
-* rest.resource[=].searchParam[=].type = #string
-* rest.resource[=].searchParam[=].documentation = "Optional opaque paging cursor taken from a Bundle.link `next` URL."
+* rest.resource[=].searchParam[+].name = "_offset"
+* rest.resource[=].searchParam[=].type = #number
+* rest.resource[=].searchParam[=].documentation = "Optional zero-based index of the first result in a set of query results (default 0); use with `_count` for pagination."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #MAY
 
@@ -232,7 +242,7 @@ API interactions exposed by the MHR FHIR API Gateway.
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].documentation = "Search and upload interactions for MedicationDispense resources. (`rest.resource.documentation`)"
+* rest.resource[=].documentation = "Search and upload interactions for MedicationDispense resources."
 
 // Conditional create/update are not currently supported
 * rest.resource[=].conditionalCreate = false
@@ -241,12 +251,12 @@ API interactions exposed by the MHR FHIR API Gateway.
 // Interactions - supported
 
 * rest.resource[=].interaction[0].code = #search-type
-* rest.resource[=].interaction[0].documentation = "Search for MedicationDispense resources. (`rest.resource.interaction.documentation`)"
+* rest.resource[=].interaction[0].documentation = "Search for MedicationDispense resources."
 * rest.resource[=].interaction[0].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].interaction[0].extension[0].valueCode = #SHALL
 
 * rest.resource[=].interaction[+].code = #create
-* rest.resource[=].interaction[=].documentation = "Create a new MedicationDispense resource. (`rest.resource.interaction.documentation`)"
+* rest.resource[=].interaction[=].documentation = "Create a new MedicationDispense resource."
 * rest.resource[=].interaction[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].interaction[=].extension[0].valueCode = #SHALL
 
@@ -261,7 +271,7 @@ API interactions exposed by the MHR FHIR API Gateway.
 * rest.resource[=].searchParam[+].name = "identifier"
 * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/clinical-identifier"
 * rest.resource[=].searchParam[=].type = #token
-* rest.resource[=].searchParam[=].documentation = "Identifier of the MedicationDispense in system|value form. Required for retrieval."
+* rest.resource[=].searchParam[=].documentation = "Business identifier of the MedicationDispense in system|value form. Required for retrieval."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 
