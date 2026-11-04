@@ -8,12 +8,18 @@ This page describes the MedicationDispense-specific requirements and examples fo
 
 The request **SHALL** use the common first-class upload interaction and submit a single `MedicationDispense` that conforms to the [MHR_MedicationDispense](StructureDefinition-mhr-MedicationDispense.html) profile.
 
+For example:
+
 ```HTTP
 POST <base>/MedicationDispense
+Authorization: Bearer <JWT-token>
+Content-Type: application/fhir+json
 Accept: application/fhir+json
+X-Request-Id: c2f1a7e4-5b0d-4f3e-8a6b-9d2e7c1f0a34
+MHR-Client-User-Id: user-12345
+MHR-Client-Id-Type: HPIO
+MHR-Client-Username: Dr. John Smith
 ```
-
-For example:
 
 {% fragment MedicationDispense/medicationdispense-lipitor-example-1 JSON %}
 

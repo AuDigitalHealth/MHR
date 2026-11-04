@@ -17,6 +17,14 @@ The `identifier` parameter value is the Business Document Identifier (system `ht
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
                         &identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123
+
+Authorization: Bearer <JWT-token>
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+X-Request-Id: c2f1a7e4-5b0d-4f3e-8a6b-9d2e7c1f0a34
+MHR-Client-User-Id: user-12345
+MHR-Client-Id-Type: HPIO
+MHR-Client-Username: Dr. John Smith
 ```
 
 ### API response

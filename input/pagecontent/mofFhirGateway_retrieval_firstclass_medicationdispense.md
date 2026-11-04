@@ -15,6 +15,14 @@ This page describes retrieval of a MedicationDispense (dispense) first-class res
 ```code
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
                         &identifier=http://digitalhealth.gov.au/fhir/identifier|md-123a
+
+Authorization: Bearer <JWT-token>
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+X-Request-Id: c2f1a7e4-5b0d-4f3e-8a6b-9d2e7c1f0a34
+MHR-Client-User-Id: user-12345
+MHR-Client-Id-Type: HPIO
+MHR-Client-Username: Dr. John Smith
 ```
 
 ### API Response
@@ -26,7 +34,6 @@ When a MedicationDispense matching the specified patient identifier and document
 ```HTTP
 200 OK
 ```
-
 
 The following is a potential response with most of the content removed to focus on the Bundle searchset response.
 
