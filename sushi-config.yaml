@@ -101,7 +101,9 @@ pages:
         mofFhirGateway_retrieval_firstclass_medicationdispense.md:
           title: Get MedicationDispense
     mofFhirGateway_deletion.md:
-      title: Deletion interfaces      
+      title: Deletion interfaces
+    header-requirements.md:
+      title: HTTP Header Requirements
   conformance.md:
     title: Conformance
   guidance.md:
