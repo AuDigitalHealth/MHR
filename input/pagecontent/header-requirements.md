@@ -1,8 +1,10 @@
-### HTTP Headers
+{% include table-styles.md %}
+
+{% include status-progress.md status="wip" %}
 
 The following tables outline the MHR API Gateway server requirements with regards to HTTP headers
 
-#### Request
+### Request
 
 | Header                | Conformance | Value(s)                                                               | Notes                                                                                                                                                                                           |
 | --------------------- | ----------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -16,7 +18,21 @@ The following tables outline the MHR API Gateway server requirements with regard
 
 Other headers submitted by the client may be overwritten by the API Gateway or ignored by the server.
 
-#### Response
+#### Example
+
+An illustrative example:
+
+```HTTP
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+X-Request-Id: c2f1a7e4-5b0d-4f3e-8a6b-9d2e7c1f0a34
+MHR-Client-User-Id: user-12345
+MHR-Client-Id-Type: HPIO
+MHR-Client-Username: Dr. John Smith
+```
+
+### Response
 
 | Header         | Applies to            | Value(s)                                 | Notes                                                     |
 | -------------- | --------------------- | ---------------------------------------- | --------------------------------------------------------- |
@@ -25,3 +41,13 @@ Other headers submitted by the client may be overwritten by the API Gateway or i
 | `Retry-After`  | `429` error responses | Integer number of seconds (minimum 0)    | The number of seconds to wait before retrying the request |
 
 Other additional response headers will be propagated to the client as received from the server.
+
+#### Example
+
+An illustrative example:
+
+```HTTP
+HTTP/1.1 200 OK
+Content-Type: application/fhir+json
+X-Request-Id: c2f1a7e4-5b0d-4f3e-8a6b-9d2e7c1f0a34
+```
