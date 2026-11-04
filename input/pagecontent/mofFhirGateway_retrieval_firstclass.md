@@ -51,11 +51,7 @@ The submitting client is assumed to have the necessary authentication and author
 
 #### Search Request Headers
 
-To be confirmed:
-
-This API retrieval interaction supports the following HTTP request headers:
-
-{% include request-headers.md %}
+Refer to the [HTTP header requirements](header-requirements.md#request) page for details.
 
 #### Search Request structure
 

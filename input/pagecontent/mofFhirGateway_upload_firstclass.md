@@ -69,11 +69,7 @@ POST <external-base-url>/<resource type>
 
 #### HTTP Headers
 
-To be confirmed:
-
-This API upload interaction supports the following HTTP request headers:
-
-{% include request-headers.md %}
+Refer to the [HTTP header requirements](header-requirements.md#request) page for details.
 
 #### Request body
 
