@@ -8,17 +8,18 @@ All notable changes to this Implementation Guide are documented on this page.
 
 #### Summary of substantive changes
 
+- Updated the IG home page to reflect the latest structure and content for the MHR FHIR API Gateway interfaces
 - Added documentation for discovery mechanisms in the MHR FHIR API Gateway, including examples for `MedicationRequest` and `MedicationDispense` retrieval
 - Added documentation for upload of first-class `MedicationDispense` resources, including `OperationOutcome` examples
 - Added the MHR `MedicationDispense` profile and supporting example
-- Renamed the *Common MedicationRequest* profile to the *MHR MedicationRequest* profile
+- Renamed the *Common MedicationRequest* profile to the *MHR MedicationRequest* profile, and the *Common Medication* profile to the *MHR Medication* profile
 - Added two new profiles: MHR Set Identifier and MHR Business Document Identifier, with supporting examples and updated documentation
 - Mandated contained `Medication` instances within the MHR `MedicationRequest` profile
 - Improved documentation consistency and clarity across the Implementation Guide
 - Added a preliminary OAuth developer guide page, with links from the relevant header sections
 - Added a markdown page for request and response header requirements and incorporated them into documentation
 - Added preliminary actor obligations for the MHR Medication and MHR MedicationRequest profiles
-- Added optional search parameters `_count` and `_page_token` for first-class resource retrieval
+- Added optional pagination search parameters for first-class resource retrieval: `_count` and `_offset` for `MedicationRequest`, `_count` and `_page_token` for `MedicationDispense`
 - Updated the CapabilityStatement artefacts to align with the project OpenAPI documentation for `MedicationRequest` and `MedicationDispense`
 - Updated the LOINC copyright statement
 
