@@ -1,14 +1,22 @@
 > {% include active-development-boilerplate.md %}
 
+### Scope
+
+**~~ Under development ~~**
+
+This Implementation Guide (IG) defines how a My Health Record (MHR) FHIR Client interacts with an MHR FHIR API Gateway, specifying the expected behaviours for each.
+
+The capability statements in this IG set out the minimum operations and behaviours that conformant implementations must support.
+
+The MHR FHIR IG is an open specification, allowing implementers to extend it for their own use cases as long as they meet its conformance requirements. Feedback from the Australian FHIR Community Process (AFCP) strongly supported keeping the specification open, enabling a wider range of provider directory implementations and simplifying connectivity between systems.
+
 ### Introduction
 
-Introduction .... TBD
+**~~ Under development ~~**
 
-### Intended audience
+MHR is Australia's secure consumer-controlled national electronic health record system that contains an online summary of an individual's key health information.
 
-This implementation guide is aimed at software development teams, architects, designers and other technical personnel interested in implementing or consuming the My Health Record FHIR API services.
-
-This implementation guide and related artefacts are technical in nature and the audience is expected to be familiar with the language of health data specifications and to have some familiarity with health information standards and specifications, such as FHIR.
+MHR enables consumers to securely access key health information online, anytime and anywhere, including in an emergency. It also allows healthcare providers to securely access and upload health information to support consumer's treatment and coordination of care.
 
 ### How to read this guide
 
@@ -36,6 +44,27 @@ This guide is divided into several pages which are listed at the top of each pag
   - [Downloads](downloads.html): This page provides links to downloadable artefacts including the Agency FHIR NPM package.
 - [Change Log](changelog.html): This page documents the version history and changes made to this implementation guide across different releases.
 - [License and Legal](legal.html): This page lists the licensing, copyright, and disclaimers under which this guide is issued.
+
+### Document purpose and scope
+
+The primary aim of this implementation guide is to support implementers integrating with the MHR services using F[FHIR, Release 4 (v{{ site.data.fhir.version }}) [HL7FHIR4]](#HL7FHIR4). It provides the technical specifications, FHIR profiles, and terminology definitions required for healthcare provider data exchange through MHR FHIR APIs.
+
+This document describes specific system behaviours such as obligations, API HTTP response codes, and search parameters. Other system behavioural requirements such as the presentation of information and user experience are managed separately and must be met before systems can be assessed for conformance and granted access to MHR FHIR APIs.
+
+Reference has been made to International and Australian Standards, and to Standards from HL7. The following standards are referred to in the text in such a way that some or all of its content constitutes requirements for the purposes of this specification:
+
+* [FHIR, Release 4 (v{{ site.data.fhir.version }}) [HL7FHIR4]](#HL7FHIR4)
+* [Australian Base Profiles Implementation Guide [HL7AUBIG]](#HL7AUBIG)
+* [Australian Core Profiles Implementation Guide [HL7AUCIG]](#HL7AUCIG)
+* [FHIRPath Specification v2.0.0 [HL7FHIRPATH]](#HL7FHIRPATH)
+
+Wherever possible, material in this specification is based on existing standards. All efforts have been made to minimise divergence from the HL7 Australia standards ([AU Core [HL7AUCIG]](#HL7AUCIG) and [AU Base [HL7AUBIG]](#HL7AUBIG)) to provide for system interoperability and compatibility with other profiles. Issues of an editorial nature in the source material (such as spelling or punctuation errors) are intentionally reproduced.
+
+### Intended audience
+
+This implementation guide is aimed at software development teams, architects, designers and other technical personnel interested in implementing or consuming the My Health Record FHIR API services.
+
+This implementation guide and related artefacts are technical in nature and the audience is expected to be familiar with the language of health data specifications and to have some familiarity with health information standards and specifications, such as FHIR.
 
 ### Relationships with other work
 
