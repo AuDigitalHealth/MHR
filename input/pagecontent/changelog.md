@@ -8,7 +8,11 @@ All notable changes to this Implementation Guide are documented on this page.
 
 #### Summary of substantive changes
 
-- TBD
+- Added `authoredon` resource-specific search parameter (validation regex, max-two-occurrence rule, range and single-bound examples) to the `MedicationRequest` retrieval page, and the equivalent `whenhandedover` parameter to the `MedicationDispense` retrieval page
+- Added `Bundle.link` (`relation: self`) documentation and examples to both resources' retrieval response examples, with a common explanation added to the parent first-class retrieval page
+- Linked the parent first-class retrieval page to the new resource-specific search parameter sections for both resources
+- Updated the CapabilityStatement artefacts (`mhr-api-gateway`, `mhr-client`) to document the `authoredon`/`whenhandedover` validation rule (date format, permitted prefixes, max occurrences)
+- Clarified across discovery pages and OpenAPI documentation that only `gt`, `lt`, `ge`, `le` prefixes are permitted for `authoredon`/`whenhandedover`
 
 ### Release 26.0.0-alpha.3
 
