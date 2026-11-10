@@ -470,7 +470,7 @@ components:
     AuthoredOn:
       name: authoredon
       in: query
-      description: Date search bound. Repeat this parameter for a lower and upper bound. Only to be used in retrieving a list of Medication Requests
+      description: Date search bound. Repeat this parameter for a lower and upper bound. Only to be used in retrieving a list of Medication Requests. Only `gt`, `lt`, `ge`, or `le` prefixes are permitted.
       style: form
       explode: true
       schema:
