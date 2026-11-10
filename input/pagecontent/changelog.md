@@ -1,5 +1,15 @@
 All notable changes to this Implementation Guide are documented on this page.
 
+### Release 26.0.0-alpha.4
+
+- Publication date: 2024-11-23 (git tag `v26.0.0-alpha.4`)
+- Publication status: internal version for vendor partners
+- Based on FHIR version: 4.0.1
+
+#### Summary of substantive changes
+
+- TBD
+
 ### Release 26.0.0-alpha.3
 
 - Publication date: 2024-11-06 (git tag `v26.0.0-alpha.3`)

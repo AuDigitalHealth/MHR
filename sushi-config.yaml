@@ -10,8 +10,8 @@ status: draft # draft | active | retired | unknown
 releaseLabel: ci-build
 experimental: false
 
-version: 26.0.0-alpha.3
-date: 2024-11-06
+version: 26.0.0-alpha.4
+date: 2024-11-23
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 language: en
 
