@@ -21,7 +21,7 @@ Additional search parameters for MedicationRequest include:
 
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
-| `authoredon`| The date the medication request was authored. Can be used with prefixes such as `ge` (greater than or equal to) and `lt` (less than) | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
+| `authoredon`| The date the medication request was authored. Can only be used with the prefixes `gt`, `lt`, `ge`, or `le` (no other prefixes permitted). | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
 
 #### Example: All available MedicationRequest resources
 

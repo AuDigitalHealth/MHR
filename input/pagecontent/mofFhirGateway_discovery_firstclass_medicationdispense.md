@@ -21,7 +21,7 @@ Additional search parameters for MedicationDispense include:
 
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
-| `whenhandedover`| The date the medication was handed over to the patient. Can be used with prefixes such as `ge` (greater than or equal to) and `lt` (less than) | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
+| `whenhandedover`| The date the medication was handed over to the patient. Can only be used with the prefixes `gt`, `lt`, `ge`, or `le` (no other prefixes permitted). | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
 
 #### Example: All available MedicationDispense resources
 

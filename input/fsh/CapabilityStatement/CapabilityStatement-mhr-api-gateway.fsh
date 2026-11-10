@@ -106,7 +106,7 @@ All errors are returned as an OperationOutcome.
 * rest.resource[=].searchParam[+].name = "authoredon"
 * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/MedicationRequest-authoredon"
 * rest.resource[=].searchParam[=].type = #date
-* rest.resource[=].searchParam[=].documentation = "Optional date bound when retrieving a list of MedicationRequest resources. Repeat with prefixes (e.g. `ge`, `lt`) for a lower and upper bound."
+* rest.resource[=].searchParam[=].documentation = "Optional date bound when retrieving a list of MedicationRequest resources. Format `YYYY-MM-DD` with an optional prefix restricted to `gt`, `lt`, `ge`, or `le` only (no other FHIR date-search prefixes permitted); may be repeated up to a maximum of two occurrences to bound a range."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHOULD
 
@@ -278,7 +278,7 @@ All errors are returned as an OperationOutcome.
 * rest.resource[=].searchParam[+].name = "whenhandedover"
 * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/MedicationDispense-whenhandedover"
 * rest.resource[=].searchParam[=].type = #date
-* rest.resource[=].searchParam[=].documentation = "Optional date bound when retrieving a list of MedicationDispense resources. Repeat with prefixes (e.g. `ge`, `lt`) for a lower and upper bound."
+* rest.resource[=].searchParam[=].documentation = "Optional date bound when retrieving a list of MedicationDispense resources. Format `YYYY-MM-DD` with an optional prefix restricted to `gt`, `lt`, `ge`, or `le` only (no other FHIR date-search prefixes permitted); may be repeated up to a maximum of two occurrences to bound a range."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHOULD
 

@@ -112,9 +112,10 @@ TBD
 
 #### Resource specific Search Parameters
 
-Retrieval of specific resources will require the use of resource-specific search parameters in addition to the common ones. Refer to the relevant resource documentation for the full list of supported search parameters.
+Retrieval of specific resources will require the use of resource-specific search parameters in addition to the common ones. Refer to the relevant resource documentation for the full list of supported search parameters:
 
-For example, retrieval of MedicationRequest resources can include the `authoredon` search parameter in addition to the common ones.
+* MedicationRequest supports the `authoredon` search parameter - refer to [MHR FHIR API Gateway - Get MedicationRequest](mofFhirGateway_retrieval_firstclass_medicationrequest.html#resource-specific-search-parameters).
+* MedicationDispense supports the `whenhandedover` search parameter - refer to [MHR FHIR API Gateway - Get MedicationDispense](mofFhirGateway_retrieval_firstclass_medicationdispense.html#resource-specific-search-parameters).
 
 ### Search response
 
@@ -126,6 +127,7 @@ A successful execution of the search interaction will:
 * return a `Bundle` response body of type `searchset`, containing either:
   * `Bundle.total=0` (zero) total value indicating no records matched the search criteria, i.e. an empty `Bundle`.
   * `Bundle.total=1` indicating that one record matched the search criteria, with the matching resources included in the `Bundle.entry` array.
+* include a `Bundle.link` entry with `relation` value `self`, whose `url` echoes the full submitted request URL (including the query string) exactly as submitted by the client, not a canonicalized form.
 
 #### Failure
 
