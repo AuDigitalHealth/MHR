@@ -93,13 +93,13 @@ The identifier of the specific resource instance. This parameter is required for
 
 This **SHALL** take the form of `<system>|<value>` where:
 
-* `<system>` **SHALL** be the fixed system URI for the resource-specific [Business Document Identifier](StructureDefinition-mhr-businessdocumentidentifier.html),  `http://ns.electronichealth.net.au/id/document-instance-identifier`
+* `<system>` **SHALL** be the fixed system URI for the resource-specific [Information Instance Identifier](StructureDefinition-mhr-informationinstanceidentifier.html),  `http://ns.electronichealth.net.au/id/information-instance-identifier`
 * `<value>` is the actual identifier value.
 
 An example usage is:
 
 ```HTTP
-GET /<ResourceType>?identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123
+GET /<ResourceType>?identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123
 ```
 
 ##### Parameter: `_count`

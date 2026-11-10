@@ -2,15 +2,27 @@
 // Reusable Identifier profile fixing the system used to identify the lineage
 // (set of revisions) a document instance belongs to.
 
-Profile: MHR_SetIdentifier
+Profile: MHR_InformationSetIdentifier
 Parent: Identifier
-Id: mhr-setidentifier
-Title: "MHR Set Identifier"
+Id: mhr-informationsetidentifier
+Title: "MHR Information Set Identifier"
 Description: "This identifier profile defines a unique business identifier for a set of related FHIR resources. It remains common across the same logical set or revision lineage, such as different representations or versions of the same clinical information." 
 
 * ^status = #draft
 * ^experimental = false
+* . ^short = "MHR Information Set Identifier"
 
-* system 1..1 MS
-* system = $MHRSetIdentifierSystem (exactly)
-* value 1..1 MS
+* type.coding 1..1
+* type.coding = $v2-0203-au#ISI
+
+* system 1..1
+* system = $MHRInformationSetIdentifierSystem (exactly)
+
+* value ^example[0].label = "ARC-based OID"
+* value ^example[0].valueString = "1.2.36.1.2001.1005.52.20260112.1"
+* value ^example[1].label = "UUID-converted OID"
+* value ^example[1].valueString = "2.25.12336700598455765556474351659180321001"
+* value 1..1
+* value ^short = "Globally unique Information Set Identifier as an OID"
+
+* value obeys mhr-oid-format

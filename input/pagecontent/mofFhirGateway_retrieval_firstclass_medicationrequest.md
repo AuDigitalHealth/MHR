@@ -14,11 +14,11 @@ This page describes retrieval of a MedicationRequest first-class resource by its
 
 ### Get MedicationRequest API inputs
 
-The `identifier` parameter value is the Business Document Identifier (system `http://ns.electronichealth.net.au/id/document-instance-identifier`) of the MedicationRequest to retrieve, as defined by the [MHR_MedicationRequest](StructureDefinition-mhr-medicationrequest.html) profile.
+The `identifier` parameter value is the Business Document Identifier (system `http://ns.electronichealth.net.au/id/information-instance-identifier`) of the MedicationRequest to retrieve, as defined by the [MHR_MedicationRequest](StructureDefinition-mhr-medicationrequest.html) profile.
 
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123
 
 Authorization: Bearer <JWT-token>
 Content-Type: application/fhir+json
@@ -47,7 +47,7 @@ An example usage bounding the authored date between 1 January 2026 and 1 June 20
 
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123
                         &authoredon=ge2026-01-01
                         &authoredon=lt2026-06-01
 ```
@@ -56,7 +56,7 @@ An example usage retrieving MedicationRequest resources authored on or after 1 J
 
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123
                         &authoredon=ge2026-01-01
 ```
 
@@ -64,7 +64,7 @@ An example usage retrieving MedicationRequest resources authored before 1 June 2
 
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123
                         &authoredon=lt2026-06-01
 ```
 
@@ -86,7 +86,7 @@ When a MedicationRequest matching the specified patient identifier and document 
   "link": [
     {
       "relation": "self",
-      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
+      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
     }
   ],
   "entry": [
@@ -97,8 +97,17 @@ When a MedicationRequest matching the specified patient identifier and document 
         "id": "451245",
         "identifier": [
           {
-            "system": "http://ns.electronichealth.net.au/id/document-instance-identifier",
-            "value": "DOC-2026-00123"
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+                  "code": "III",
+                  "display": "Information Instance Identifier"
+                }
+              ]
+            },
+            "system": "http://ns.electronichealth.net.au/id/information-instance-identifier",
+            "value": "1.2.36.1.2001.1005.52.20260112.1"
           }
         ],
         <___ TRUNCATED FOR BREVITY ___>
@@ -129,7 +138,7 @@ When a MedicationRequest matching the specified patient identifier and document 
   "link": [
     {
       "relation": "self",
-      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/document-instance-identifier|DOC-2026-00123&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
+      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
     }
   ]
 }

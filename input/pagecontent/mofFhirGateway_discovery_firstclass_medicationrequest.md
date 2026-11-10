@@ -66,12 +66,30 @@ When one or more MedicationRequest resources matching the specified patient iden
         "id": "447784",
         "identifier": [
           {
-            "system": "http://ns.electronichealth.net.au/id/document-instance-identifier",
-            "value": "DOC-2026-00123"
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+                  "code": "III",
+                  "display": "Information Instance Identifier"
+                }
+              ]
+            },
+            "system": "http://ns.electronichealth.net.au/id/information-instance-identifier",
+            "value": "2.25.654167167191398137697"
           },
           {
-            "system": "http://ns.electronichealth.net.au/id/document-set-identifier",
-            "value": "SET-2026-45678"
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+                  "code": "ISI",
+                  "display": "Information Set Identifier"
+                }
+              ]
+            },
+            "system": "http://ns.electronichealth.net.au/id/information-set-identifier",
+            "value": "2.25.654167167191398137698"
           }
         ],
         <___ TRUNCATED FOR BREVITY ___>
@@ -87,12 +105,30 @@ When one or more MedicationRequest resources matching the specified patient iden
         "id": "447789",
         "identifier": [
           {
-            "system": "http://ns.electronichealth.net.au/id/document-instance-identifier",
-            "value": "DOC-2026-00456"
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+                  "code": "III",
+                  "display": "Information Instance Identifier"
+                }
+              ]
+            },
+            "system": "http://ns.electronichealth.net.au/id/information-instance-identifier",
+            "value": "2.25.12336700598455765556474351659180321001"
           },
           {
-            "system": "http://ns.electronichealth.net.au/id/document-set-identifier",
-            "value": "SET-2026-78901"
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+                  "code": "ISI",
+                  "display": "Information Set Identifier"
+                }
+              ]
+            },
+            "system": "http://ns.electronichealth.net.au/id/information-set-identifier",
+            "value": "2.25.12336700598455765556474351659180321002"
           }
         ],
         <___ TRUNCATED FOR BREVITY ___>

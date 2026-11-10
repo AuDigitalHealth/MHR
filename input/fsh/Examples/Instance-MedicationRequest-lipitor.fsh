@@ -38,10 +38,10 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * identifier[AULocalPrescriptionIdentifier].value = "PBS-LIP-20260112-001"
 * identifier[AULocalPrescriptionIdentifier].assigner.display = "Not specified"
 
-* identifier[BusinessDocumentIdentifier].system = $MHRBusinessDocumentIdentifierSystem
+* identifier[BusinessDocumentIdentifier].system = $MHRInformationInstanceIdentifierSystem
 * identifier[BusinessDocumentIdentifier].value = "2.25.302836700598455765556474351659180321001"
 
-* identifier[SetIdentifier].system = $MHRSetIdentifierSystem
+* identifier[SetIdentifier].system = $MHRInformationSetIdentifierSystem
 * identifier[SetIdentifier].value = "2.25.12336700598455765556474351659180321001"
 
 * meta.profile[0] = Canonical(MHR_MedicationRequest)
