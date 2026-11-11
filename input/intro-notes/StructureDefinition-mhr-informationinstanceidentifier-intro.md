@@ -1,6 +1,6 @@
 ### Usage notes
 
-Use this identifier to refer to a specific business resource in MHR. For retrieval, use the identifier with the applicable resource-specific search interaction. Use the Resource Business Set Identifier to group related resources, not to retrieve an individual resource.
+Use this identifier to refer to a specific business resource in MHR. For retrieval, use the identifier with the applicable resource-specific search interaction. Use the Information Set Identifier to group related resources, not to retrieve an individual resource.
 
 To support MHR indexing and retrieval mechanisms, the identifier value **SHALL** be globally unique and conform to the OID format.
 
