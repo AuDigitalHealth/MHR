@@ -79,3 +79,17 @@ This implementation guide builds on other specifications, helping ensure a consi
 ### Global profiles
 
 {% include globals-table.xhtml %}
+
+### References
+
+|[<a name="HL7AUBIG">HL7AUBIG</a>]| HL7 Australia, FHIR R4 standard for AU Base Implementation Guide, v6.0.0|
+||[https://hl7.org.au/fhir/6.0.0/index.html](https://hl7.org.au/fhir/6.0.0/index.html)|  
+
+|[<a name="HL7FHIR4">HL7FHIR4</a>]|Health Level Seven, Inc., 30 October 2019, FHIR R4.|
+||[http://hl7.org/fhir/R4/](http://hl7.org/fhir/R4/)|
+
+|[<a name="HL7AUCIG">HL7AUCIG</a>]| HL7 Australia, FHIR R4 standard for AU Core Implementation Guide, v2.0.0|
+||[https://hl7.org.au/fhir/core/2.0.0/index.html](https://hl7.org.au/fhir/core/2.0.0/index.html)|  
+
+|[<a name="HL7FHIRPATH">HL7FHIRPATH</a>]| HL7 International, FHIRPath Specification, v2.0.0|
+||[http://hl7.org/fhirpath](http://hl7.org/fhirpath)|
