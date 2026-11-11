@@ -131,7 +131,9 @@ pages:
   downloads.md:
     title: Downloads
   changelog.md:
-    title: Change Log 
+    title: Change Log
+    contributing.md:
+      title: Contributing
   legal.md:
     title: Licence and Legal 
 #
