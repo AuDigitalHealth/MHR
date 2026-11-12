@@ -39,7 +39,7 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 * identifier ^slicing.discriminator.path = "$this"
 * identifier ^slicing.rules = #open
 
-* identifier contains AULocalPrescriptionIdentifier 0..1 and InformationInstanceIdentifier 1..1 and InformationSetIdentifier 0..1
+* identifier contains AULocalPrescriptionIdentifier 0..1 and MHR_Information_Instance_Identifier 1..1 and MHR_Information_Set_Identifier 0..1
 
 * identifier[AULocalPrescriptionIdentifier] only $AULocalPrescriptionIdentifier
 * identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
@@ -47,17 +47,17 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 * identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
 * identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
 
-* identifier[InformationInstanceIdentifier] only MHR_InformationInstanceIdentifier
-* identifier[InformationInstanceIdentifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
-* identifier[InformationInstanceIdentifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
-* identifier[InformationInstanceIdentifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* identifier[InformationInstanceIdentifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* identifier[MHR_Information_Instance_Identifier] only MHR_Information_Instance_Identifier
+* identifier[MHR_Information_Instance_Identifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
+* identifier[MHR_Information_Instance_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* identifier[MHR_Information_Instance_Identifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* identifier[MHR_Information_Instance_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
 
-* identifier[InformationSetIdentifier] only MHR_InformationSetIdentifier
-* identifier[InformationSetIdentifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* identifier[InformationSetIdentifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
-* identifier[InformationSetIdentifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* identifier[InformationSetIdentifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* identifier[MHR_Information_Set_Identifier] only MHR_Information_Set_Identifier
+* identifier[MHR_Information_Set_Identifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* identifier[MHR_Information_Set_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* identifier[MHR_Information_Set_Identifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* identifier[MHR_Information_Set_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
 
 * medication[x] only Reference(MHR_Medication)
 * medicationReference 1..

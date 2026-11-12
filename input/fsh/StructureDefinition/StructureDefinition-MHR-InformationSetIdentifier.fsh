@@ -2,7 +2,7 @@
 // Reusable Identifier profile fixing the system used to identify the lineage
 // (set of revisions) a document instance belongs to.
 
-Profile: MHR_InformationSetIdentifier
+Profile: MHR_Information_Set_Identifier
 Parent: Identifier
 Id: mhr-informationsetidentifier
 Title: "MHR Information Set Identifier"

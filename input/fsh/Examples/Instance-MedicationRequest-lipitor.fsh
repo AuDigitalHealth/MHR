@@ -36,13 +36,13 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * identifier[AULocalPrescriptionIdentifier].value = "PBS-LIP-20260112-001"
 * identifier[AULocalPrescriptionIdentifier].assigner.display = "Not specified"
 
-* identifier[InformationInstanceIdentifier].type.coding = $v2-0203-au#III "Information Instance Identifier"
-* identifier[InformationInstanceIdentifier].system = $MHRInformationInstanceIdentifierSystem
-* identifier[InformationInstanceIdentifier].value = "2.25.302836700598455765556474351659180321001"
+* identifier[MHR_Information_Instance_Identifier].type.coding = $v2-0203-au#III "Information Instance Identifier"
+* identifier[MHR_Information_Instance_Identifier].system = $MHRInformationInstanceIdentifierSystem
+* identifier[MHR_Information_Instance_Identifier].value = "2.25.302836700598455765556474351659180321001"
 
-* identifier[InformationSetIdentifier].type.coding = $v2-0203-au#ISI "Information Set Identifier"
-* identifier[InformationSetIdentifier].system = $MHRInformationSetIdentifierSystem
-* identifier[InformationSetIdentifier].value = "2.25.12336700598455765556474351659180321001"
+* identifier[MHR_Information_Set_Identifier].type.coding = $v2-0203-au#ISI "Information Set Identifier"
+* identifier[MHR_Information_Set_Identifier].system = $MHRInformationSetIdentifierSystem
+* identifier[MHR_Information_Set_Identifier].value = "2.25.12336700598455765556474351659180321001"
 
 * meta.profile[0] = Canonical(MHR_MedicationRequest)
 * status = #active
