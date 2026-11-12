@@ -189,10 +189,10 @@ parameters:
 menu:
   Home: index.html
   MHR Interfaces:
-    Upload interfaces: mofFhirGateway_upload.html
-    Discovery interfaces: mofFhirGateway_discovery.html
-    Retrieval interfaces: mofFhirGateway_retrieval.html
-    Deletion interfaces: mofFhirGateway_deletion.html
+    Upload Interfaces: mofFhirGateway_upload.html
+    Discovery Interfaces: mofFhirGateway_discovery.html
+    Retrieval Interfaces: mofFhirGateway_retrieval.html
+    Deletion Interfaces: mofFhirGateway_deletion.html
   Conformance: conformance.html
   Guidance: guidance.html
   Security and Privacy: security-and-privacy.html
