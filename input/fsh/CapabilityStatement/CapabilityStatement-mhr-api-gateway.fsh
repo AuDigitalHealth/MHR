@@ -5,11 +5,13 @@ Title: "MHR FHIR API Gateway CapabilityStatement"
 Description: """
 API interactions exposed by the MHR FHIR API Gateway.
 """
+
 * version = "26.0.0"
 * date = "2026-10-23"
 * name = "MHR_FHIR_API_Gateway"
 * status = #draft
 * description = "API interactions exposed by the MHR FHIR API Gateway."
+* purpose = "The purpose of this CapabilityStatement is to define the API interactions exposed by the MHR FHIR API Gateway."
 * kind = #capability
 * software.name = "MHR FHIR API Gateway"
 * fhirVersion = #4.0.1

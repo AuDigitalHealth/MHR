@@ -8,6 +8,8 @@ Id: mhr-informationinstanceidentifier
 Title: "MHR Information Instance Identifier"
 Description: "This identifier profile defines a unique business identifier for a single FHIR resource assigned by its creator. It is used to reference and retrieve the resource from MHR. A new identifier is assigned to each revision or representation of the resource. This identifier is distinct from the server-managed Resource.id."
 
+* ^purpose = "The purpose of this profile is to define a unique identifier for each instance of a FHIR resource within the MHR, ensuring that each resource can be distinctly referenced and retrieved."
+
 * ^status = #draft
 * ^experimental = false
 * . ^short = "MHR Information Instance Identifier"

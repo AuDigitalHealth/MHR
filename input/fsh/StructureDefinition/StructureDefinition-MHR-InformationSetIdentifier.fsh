@@ -8,6 +8,7 @@ Id: mhr-informationsetidentifier
 Title: "MHR Information Set Identifier"
 Description: "This identifier profile defines a unique business identifier for a set of related FHIR resources. It remains common across the same logical set or revision lineage, such as different representations or versions of the same clinical information." 
 
+* ^purpose = "The purpose of this profile is to define a unique identifier for each set of related FHIR resources within the MHR, ensuring that all resources belonging to the same logical set or revision lineage can be distinctly referenced and retrieved."
 * ^status = #draft
 * ^experimental = false
 * . ^short = "MHR Information Set Identifier"

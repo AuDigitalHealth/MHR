@@ -11,6 +11,7 @@ Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway.
 * name = "MHR_FHIR_Client"
 * status = #draft
 * description = "Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway."
+* purpose = "The purpose of this CapabilityStatement is to define the requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway."
 * kind = #requirements
 * fhirVersion = #4.0.1
 // Only application/fhir+json is produced and accepted by the gateway; other media types return HTTP 415
