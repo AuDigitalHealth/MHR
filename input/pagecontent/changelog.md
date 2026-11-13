@@ -15,7 +15,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Linked the parent first-class retrieval page to the new resource-specific search parameter sections for both resources
 - Updated the CapabilityStatement artefacts (`mhr-api-gateway`, `mhr-client`) to document the `authoredon`/`whenhandedover` validation rule (date format, permitted prefixes, max occurrences)
 - Clarified across discovery pages that only `gt`, `lt`, `ge`, `le` prefixes are permitted for `authoredon`/`whenhandedover`
-- Refactored Identifier profiles to be renamed 'Information Set Identifier' and 'Information Instance Identifier' and updated all relevant documentation and examples accordingly
+- Refactored Identifier profiles to be renamed 'Information Set Identifier' and 'Information Instance Identifier' and updated all relevant documentation and examples accordingly; removed constraints on Identifier.type pending community consultations
 
 ### Release 26.0.0-alpha.3
 
