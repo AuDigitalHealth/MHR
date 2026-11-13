@@ -16,7 +16,7 @@ This page describes retrieval of a MedicationDispense (dispense) first-class res
 
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
 
 Authorization: Bearer <JWT-token>
 Content-Type: application/fhir+json
@@ -45,7 +45,7 @@ An example usage bounding the handed-over date between 1 January 2026 and 1 June
 
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
                         &whenhandedover=ge2026-01-01
                         &whenhandedover=lt2026-06-01
 ```
@@ -54,7 +54,7 @@ An example usage retrieving MedicationDispense resources handed over on or after
 
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
                         &whenhandedover=ge2026-01-01
 ```
 
@@ -62,7 +62,7 @@ An example usage retrieving MedicationDispense resources handed over before 1 Ju
 
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
                         &whenhandedover=lt2026-06-01
 ```
 
@@ -87,7 +87,7 @@ The following is a potential response with most of the content removed to focus 
   "link": [
     {
       "relation": "self",
-      "url": "http://<baseUrl>/MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456&whenhandedover=ge2026-01-01&whenhandedover=lt2026-06-01"
+      "url": "http://<baseUrl>/MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1&whenhandedover=ge2026-01-01&whenhandedover=lt2026-06-01"
     }
   ],
   "entry": [
@@ -130,7 +130,7 @@ When a MedicationDispense matching the specified patient identifier and document
   "link": [
     {
       "relation": "self",
-      "url": "http://<baseUrl>/MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456&whenhandedover=ge2026-01-01&whenhandedover=lt2026-06-01"
+      "url": "http://<baseUrl>/MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1&whenhandedover=ge2026-01-01&whenhandedover=lt2026-06-01"
     }
   ]
 }

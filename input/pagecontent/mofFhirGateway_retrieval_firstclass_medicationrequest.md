@@ -18,7 +18,7 @@ The `identifier` parameter value is the Information Instance Identifier (system 
 
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.123367005984557655564743516
 
 Authorization: Bearer <JWT-token>
 Content-Type: application/fhir+json
@@ -47,7 +47,7 @@ An example usage bounding the authored date between 1 January 2026 and 1 June 20
 
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081
                         &authoredon=ge2026-01-01
                         &authoredon=lt2026-06-01
 ```
@@ -56,7 +56,7 @@ An example usage retrieving MedicationRequest resources authored on or after 1 J
 
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081
                         &authoredon=ge2026-01-01
 ```
 
@@ -64,7 +64,7 @@ An example usage retrieving MedicationRequest resources authored before 1 June 2
 
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081
                         &authoredon=lt2026-06-01
 ```
 
@@ -86,7 +86,7 @@ When a MedicationRequest matching the specified patient identifier and document 
   "link": [
     {
       "relation": "self",
-      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
+      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
     }
   ],
   "entry": [
@@ -98,7 +98,7 @@ When a MedicationRequest matching the specified patient identifier and document 
         "identifier": [
           {
             "system": "http://ns.electronichealth.net.au/id/information-instance-identifier",
-            "value": "1.2.36.1.2001.1005.52.20260112.1"
+            "value": "2.25.211093360279117420001397522837800873081"
           }
         ],
         <___ TRUNCATED FOR BREVITY ___>
@@ -129,7 +129,7 @@ When a MedicationRequest matching the specified patient identifier and document 
   "link": [
     {
       "relation": "self",
-      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
+      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
     }
   ]
 }
