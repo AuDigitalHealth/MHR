@@ -1,4 +1,4 @@
-// MHR Set Identifier
+// MHR Information Set Identifier
 // Reusable Identifier profile fixing the system used to identify the lineage
 // (set of revisions) a document instance belongs to.
 
