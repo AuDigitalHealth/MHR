@@ -14,8 +14,9 @@ Description: "This identifier profile defines a unique business identifier for a
 * ^experimental = false
 * . ^short = "MHR Information Instance Identifier"
 
-* type.coding 1..1
-* type.coding = $v2-0203-au#III
+// Commented out as of Nov 2026 as the below made-up type coding will need to be created in consultation with the AU FHIR community.
+// * type.coding 1..1
+// * type.coding = $v2-0203-au#III
 
 * system 1..1
 * system = $MHRInformationInstanceIdentifierSystem (exactly)

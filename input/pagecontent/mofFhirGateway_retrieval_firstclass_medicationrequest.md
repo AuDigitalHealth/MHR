@@ -97,15 +97,6 @@ When a MedicationRequest matching the specified patient identifier and document 
         "id": "451245",
         "identifier": [
           {
-            "type": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
-                  "code": "III",
-                  "display": "Information Instance Identifier"
-                }
-              ]
-            },
             "system": "http://ns.electronichealth.net.au/id/information-instance-identifier",
             "value": "1.2.36.1.2001.1005.52.20260112.1"
           }

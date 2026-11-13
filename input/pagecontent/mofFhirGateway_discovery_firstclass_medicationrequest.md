@@ -66,28 +66,10 @@ When one or more MedicationRequest resources matching the specified patient iden
         "id": "447784",
         "identifier": [
           {
-            "type": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
-                  "code": "III",
-                  "display": "Information Instance Identifier"
-                }
-              ]
-            },
             "system": "http://ns.electronichealth.net.au/id/information-instance-identifier",
             "value": "2.25.654167167191398137697"
           },
           {
-            "type": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
-                  "code": "ISI",
-                  "display": "Information Set Identifier"
-                }
-              ]
-            },
             "system": "http://ns.electronichealth.net.au/id/information-set-identifier",
             "value": "2.25.654167167191398137698"
           }
@@ -105,28 +87,10 @@ When one or more MedicationRequest resources matching the specified patient iden
         "id": "447789",
         "identifier": [
           {
-            "type": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
-                  "code": "III",
-                  "display": "Information Instance Identifier"
-                }
-              ]
-            },
             "system": "http://ns.electronichealth.net.au/id/information-instance-identifier",
             "value": "2.25.12336700598455765556474351659180321001"
           },
           {
-            "type": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
-                  "code": "ISI",
-                  "display": "Information Set Identifier"
-                }
-              ]
-            },
             "system": "http://ns.electronichealth.net.au/id/information-set-identifier",
             "value": "2.25.12336700598455765556474351659180321002"
           }
