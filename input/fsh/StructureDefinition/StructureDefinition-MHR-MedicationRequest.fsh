@@ -39,7 +39,10 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 * identifier ^slicing.discriminator.path = "$this"
 * identifier ^slicing.rules = #open
 
-* identifier contains AULocalPrescriptionIdentifier 0..1 and MHR_Information_Instance_Identifier 1..1 and MHR_Information_Set_Identifier 0..1
+* identifier contains 
+    AULocalPrescriptionIdentifier 0..1 and 
+    MHR_Information_Instance_Identifier 1..1 and 
+    MHR_Information_Set_Identifier 0..1
 
 * identifier[AULocalPrescriptionIdentifier] only $AULocalPrescriptionIdentifier
 * identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
