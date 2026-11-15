@@ -29,7 +29,7 @@ MHR-Client-Id-Type: HPIO
 MHR-Client-Username: Dr. John Smith
 ```
 
-### Resource specific Search Parameters
+#### Resource specific Search Parameters
 
 In addition to the common search parameters described on the [MHR FHIR API Gateway - Get first-class resource](mofFhirGateway_retrieval_firstclass.html) page, MedicationRequest retrieval supports the following resource-specific parameter:
 
