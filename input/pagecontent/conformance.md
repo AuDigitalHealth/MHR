@@ -1,1 +1,50 @@
-TODO - add content
+This page records the conformance expectations for the following two actors:
+
+- [MHR FHIR API Gateway Requester](CapabilityStatement-mhr-fhir-gateway-requester-cs.html)
+- [MHR FHIR API Gateway Responder](CapabilityStatement-mhr-fhir-gateway-responder-cs.html)
+
+### FHIR conformance
+
+As a healthcare provider-focused implementation guide, conformance requirements are centred on client systems' ability to parse, validate, and consume FHIR resources that conform to the HC profile specifications. Implementations SHALL demonstrate profile conformance by respecting the data structures defined in profiles and adhering to the structural definitions, cardinality constraints, invariants, and terminology bindings specified within the MHR profiles when processing resources retrieved from the MHR FHIR API Gateway.
+
+#### Profiles and data structure conformance
+
+Client systems claiming conformance as a **MHR FHIR API Gateway Requester** SHALL be able to correctly interpret and process resources conforming to the following target profiles, respecting their defined data structures:
+
+- [MHR MedicationDispense](StructureDefinition-mhr-medicationdispense.html) — medication dispense data structure conformance for upload, discovery and reads
+- [MHR MedicationRequest](StructureDefinition-mhr-medicationrequest.html) — medication request data structure conformance for discovery and reads
+- [MHR Medication](StructureDefinition-mhr-medication.html) — medication data structure conformance for discovery and reads
+
+For the profiles above, MHR FHIR API Gateway Requester actors **SHOULD** support upload, discovery and retrieval operations (for example `search` and `read`) while ensuring they can correctly parse and utilise the structured data according to profile specifications. See the FHIR HTTP operations documentation ([FHIR HTTP operations](https://hl7.org/fhir/R4/http.html)) and the AU Core general requirements ([AU Core general requirements](https://hl7.org.au/fhir/core/2.0.0-ballot/general-requirements.html)) for full details. MHR FHIR API Gateway Requester actors **SHOULD** consult the target Server's `CapabilityStatement` to determine the exact set of supported interactions.
+
+#### Search parameters and terminology
+
+Where a SearchParameter is of type token, the MHR FHIR API Gateway Requester Actor **SHOULD** supply `system|code` or `system|value` using the code systems and value sets referenced by the IG. If a system is not available, then a value alone may be supplied. However, implementers must have in place mechanisms that clearly identify or mark matching values belonging to different systems. The published IG and the target server's `CapabilityStatement` should be consulted for the authoritative list of recommended SearchParameters and the expected token ValueSets. Although some value sets may be `preferred` rather than `required`, Requesters are strongly recommended to adopt those value sets where appropriate to maximise interoperability and minimise integration effort.
+
+#### Error handling
+
+MHR FHIR API Gateway Requesters **SHALL** correctly handle OperationOutcome responses and non-2xx HTTP responses returned by servers.
+
+#### Conformance testing
+
+Conformance tests SHOULD verify that Requester implementations can:
+
+- Perform `upload`, `search` and `read` interactions against MedicationDispense, MedicationRequest as applicable (noting that Medication resource are contained with the aforementioned resources)
+- Handle multiple-result searches and pagination
+- Respect server-declared search parameters and handle unsupported parameters gracefully
+- Properly process OperationOutcome responses and error conditions
+
+This document is intentionally narrow in scope for the Requester actor.
+
+#### Missing data
+
+It is an expectation that [MHR FHIR API Gateway Requester Actor](CapabilityStatement-mhr-fhir-gateway-requester-cs.html) implementers **SHALL** be able to handle cases where missing data exists. Where mandatory elements are missing, this will be indicated by the established convention in FHIR, i.e. supplying the extension [`DataAbsentReason`](https://hl7.org/fhir/R4/extension-data-absent-reason.html).
+
+
+### Software conformance profile
+
+A risk-based MHR FHIR API Gateway conformance profile will be developed for connecting systems to mitigate the identified risks and describe desired software behaviours. The software developer must ensure their system behaves in accordance with the desired behaviours outlined in the conformance profile and associated artefacts.
+
+#### Software conformance assessment
+
+The conformance assessment approach and the associated test specification will be developed for connecting systems. The software developer must demonstrate conformance to the relevant Conformance Profile in addition to meeting the FHIR conformance requirements in section above for the MHR FHIR API Gateway.
