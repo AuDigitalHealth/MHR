@@ -1,14 +1,14 @@
-Instance: mhr-cs-gateway
+Instance: mhr-fhir-gateway-responder-cs
 InstanceOf: CapabilityStatement
 Usage: #definition
-Title: "MHR FHIR API Gateway CapabilityStatement"
+Title: "MHR FHIR API Gateway Responder CapabilityStatement"
 Description: """
 API interactions exposed by the MHR FHIR API Gateway.
 """
 
 * version = "26.0.0"
 * date = "2026-10-23"
-* name = "MHR_FHIR_API_Gateway"
+* name = "MHR_FHIR_API_Gateway_Responder"
 * status = #draft
 * description = "API interactions exposed by the MHR FHIR API Gateway."
 * purpose = "The purpose of this CapabilityStatement is to define the API interactions exposed by the MHR FHIR API Gateway."

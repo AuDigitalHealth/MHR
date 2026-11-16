@@ -1,17 +1,17 @@
-Instance: mhr-cs-client
+Instance: mhr-fhir-gateway-requester-cs
 InstanceOf: CapabilityStatement
 Usage: #definition
-Title: "MHR FHIR Client CapabilityStatement"
+Title: "MHR FHIR API Gateway Requester CapabilityStatement"
 Description: """
-Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway.
+Requirements for an MHR FHIR API Gateway Requester to interact with the MHR FHIR API Gateway.
 """
 
 * version = "26.0.0"
 * date = "2026-10-23"
-* name = "MHR_FHIR_Client"
+* name = "MHR_FHIR_API_Gateway_Requester"
 * status = #draft
-* description = "Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway."
-* purpose = "The purpose of this CapabilityStatement is to define the requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway."
+* description = "Requirements for a MHR FHIR API Gateway Requester to interact with the MHR FHIR API Gateway."
+* purpose = "The purpose of this CapabilityStatement is to define the requirements for a MHR FHIR API Gateway Requester to interact with the MHR FHIR API Gateway."
 * kind = #requirements
 * fhirVersion = #4.0.1
 // Only application/fhir+json is produced and accepted by the gateway; other media types return HTTP 415
@@ -22,16 +22,16 @@ Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway.
 * rest.mode = #client
 
 * rest.documentation = """
-Requirements for an MHR FHIR Client to interact with the MHR FHIR API Gateway. 
+Requirements for an MHR FHIR API Gateway Requester to interact with the MHR FHIR API Gateway. 
 
-The client **SHALL** use `application/fhir+json`; other media types are rejected with HTTP 415
+The requester **SHALL** use `application/fhir+json`; other media types are rejected with HTTP 415
 
 For full details about HTTP header requirements refer to the [HTTP header requirements](header-requirements.html) page.
 
-The client **SHALL** process error responses returned as an OperationOutcome
+The requester **SHALL** process error responses returned as an OperationOutcome
 """
 
-* rest.security.description = "The client SHALL authenticate using a bearer token (JWT) supplied in the HTTP `Authorization` header as `Bearer` &lt;token&gt;."
+* rest.security.description = "The requester SHALL authenticate using a bearer token (JWT) supplied in the HTTP `Authorization` header as `Bearer` &lt;token&gt;."
 * rest.security.service = http://terminology.hl7.org/CodeSystem/restful-security-service#OAuth "OAuth"
 * rest.security.extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.security.extension[0].valueCode = #SHALL
