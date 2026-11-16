@@ -12,7 +12,7 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 * ^experimental = false
 
 * . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
-* . ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* . ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * contained 1..1
 * contained ^slicing.discriminator[0].type = #type
@@ -30,13 +30,13 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 * dispenseRequest.quantity.extension[quantityDescription] ^short = "Quantity description"
 * dispenseRequest.quantity.extension[quantityDescription] ^definition = "Human-readable quantity description (e.g. '30 tablets (1 month supply)') mapped from CDA entryRelationship act with SNOMED CT code 246205007 (Quantity)."
 * dispenseRequest.quantity.extension[quantityDescription] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* dispenseRequest.quantity.extension[quantityDescription] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* dispenseRequest.quantity.extension[quantityDescription] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * dispenseRequest.quantity.extension[quantityDescription] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* dispenseRequest.quantity.extension[quantityDescription] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* dispenseRequest.quantity.extension[quantityDescription] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 
-* identifier ^slicing.discriminator.type = #profile
-* identifier ^slicing.discriminator.path = "$this"
+* identifier ^slicing.discriminator[0].type = #profile
+* identifier ^slicing.discriminator[0].path = "$this"
 * identifier ^slicing.rules = #open
 
 * identifier contains 
@@ -46,21 +46,21 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 
 * identifier[AULocalPrescriptionIdentifier] only $AULocalPrescriptionIdentifier
 * identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* identifier[AULocalPrescriptionIdentifier] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * identifier[MHR_Information_Instance_Identifier] only MHR_Information_Instance_Identifier
 * identifier[MHR_Information_Instance_Identifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
-* identifier[MHR_Information_Instance_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* identifier[MHR_Information_Instance_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * identifier[MHR_Information_Instance_Identifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* identifier[MHR_Information_Instance_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* identifier[MHR_Information_Instance_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * identifier[MHR_Information_Set_Identifier] only MHR_Information_Set_Identifier
 * identifier[MHR_Information_Set_Identifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* identifier[MHR_Information_Set_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* identifier[MHR_Information_Set_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * identifier[MHR_Information_Set_Identifier] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* identifier[MHR_Information_Set_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* identifier[MHR_Information_Set_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * medication[x] only Reference(MHR_Medication)
 * medicationReference 1..
@@ -68,68 +68,68 @@ Description: "This profile defines the MHR MedicationRequest structure for ADHA 
 * medicationReference ^type[0].aggregation[+] = #contained
 
 * medicationReference ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* medicationReference ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* medicationReference ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * medicationReference ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* medicationReference ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* medicationReference ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
-* subject ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* subject ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* subject ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* subject ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * status ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* status ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* status ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * status ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* status ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* status ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * reasonCode.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* reasonCode.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* reasonCode.text ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * reasonCode.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* reasonCode.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* reasonCode.text ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * note.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* note.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* note.text ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * note.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* note.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* note.text ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * dosageInstruction.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* dosageInstruction.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* dosageInstruction.text ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * dosageInstruction.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* dosageInstruction.text ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* dosageInstruction.text ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * dosageInstruction.route ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* dosageInstruction.route ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* dosageInstruction.route ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * dosageInstruction.route ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* dosageInstruction.route ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* dosageInstruction.route ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * dispenseRequest.numberOfRepeatsAllowed ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* dispenseRequest.numberOfRepeatsAllowed ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* dispenseRequest.numberOfRepeatsAllowed ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * dispenseRequest.numberOfRepeatsAllowed ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* dispenseRequest.numberOfRepeatsAllowed ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* dispenseRequest.numberOfRepeatsAllowed ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * dispenseRequest.dispenseInterval ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* dispenseRequest.dispenseInterval ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* dispenseRequest.dispenseInterval ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * dispenseRequest.dispenseInterval ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* dispenseRequest.dispenseInterval ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* dispenseRequest.dispenseInterval ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * dispenseRequest.validityPeriod 1..1
 * dispenseRequest.validityPeriod.end 1..1
 * dispenseRequest.validityPeriod.end ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* dispenseRequest.validityPeriod.end ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* dispenseRequest.validityPeriod.end ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * dispenseRequest.validityPeriod.end ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* dispenseRequest.validityPeriod.end ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* dispenseRequest.validityPeriod.end ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * substitution.allowed[x] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* substitution.allowed[x] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* substitution.allowed[x] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * substitution.allowed[x] ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* substitution.allowed[x] ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* substitution.allowed[x] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * authoredOn ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* authoredOn ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* authoredOn ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * authoredOn ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* authoredOn ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* authoredOn ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * requester ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* requester ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_Client
+* requester ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * requester ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
-* requester ^extension[$obligation][=].extension[actor].valueCanonical = $MHR_FHIR_API_Gateway
+* requester ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
