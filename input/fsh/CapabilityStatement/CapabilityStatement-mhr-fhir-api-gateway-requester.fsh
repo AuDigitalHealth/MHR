@@ -50,7 +50,7 @@ The requester **SHALL** process error responses returned as an OperationOutcome
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].documentation = "Search and upload interactions for MedicationRequest resources."
+* rest.resource[=].documentation = "Only the search parameters listed in the following table are supported."
 
 // Conditional create/update are not supported by the gateway
 * rest.resource[=].conditionalCreate = false
@@ -65,14 +65,14 @@ The requester **SHALL** process error responses returned as an OperationOutcome
 
 * rest.resource[=].searchParam[0].name = "patient.identifier"
 * rest.resource[=].searchParam[=].type = #token
-* rest.resource[=].searchParam[=].documentation = "Patient IHI in system|value form. Required for MedicationRequest retrieval."
+* rest.resource[=].searchParam[=].documentation = "Patient IHI in system|value form required for MedicationRequest retrieval. The system value must be the IHI namespace `http://ns.electronichealth.net.au/id/hi/ihi/1.0`."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 
 * rest.resource[=].searchParam[+].name = "identifier"
 * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/clinical-identifier"
 * rest.resource[=].searchParam[=].type = #token
-* rest.resource[=].searchParam[=].documentation = "Business identifier of the MedicationRequest in system|value form."
+* rest.resource[=].searchParam[=].documentation = "Business identifier of the MedicationRequest in system|value form required for MedicationRequest retrieval. The system value **SHALL** be the namespace for the Information Instance Identifier `http://ns.electronichealth.net.au/id/information-instance-identifier`."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 
@@ -119,7 +119,7 @@ The requester **SHALL** process error responses returned as an OperationOutcome
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].documentation = "Search and upload interactions for MedicationDispense resources."
+* rest.resource[=].documentation = "Only the search parameters listed in the following table are supported."
 
 // Conditional create/update are not supported by the gateway
 * rest.resource[=].conditionalCreate = false
@@ -134,14 +134,14 @@ The requester **SHALL** process error responses returned as an OperationOutcome
 
 * rest.resource[=].searchParam[0].name = "patient.identifier"
 * rest.resource[=].searchParam[=].type = #token
-* rest.resource[=].searchParam[=].documentation = "Patient IHI in system|value form. Required for MedicationDispense retrieval."
+* rest.resource[=].searchParam[=].documentation = "Patient IHI in system|value form required for MedicationDispense retrieval. The system value must be the IHI namespace `http://ns.electronichealth.net.au/id/hi/ihi/1.0`."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 
 * rest.resource[=].searchParam[+].name = "identifier"
 * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/clinical-identifier"
 * rest.resource[=].searchParam[=].type = #token
-* rest.resource[=].searchParam[=].documentation = "Business identifier of the MedicationDispense in system|value form. Required for retrieval."
+* rest.resource[=].searchParam[=].documentation = "Business identifier of the MedicationDispense in system|value form required for retrieval. The system value **SHALL** be the namespace for the Information Instance Identifier `http://ns.electronichealth.net.au/id/information-instance-identifier`."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 
