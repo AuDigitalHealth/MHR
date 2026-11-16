@@ -50,7 +50,23 @@ The requester **SHALL** process error responses returned as an OperationOutcome
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].documentation = "Only the search parameters listed in the following table are supported."
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medication"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-informationinstanceidentifier"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-informationsetidentifier"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].documentation = """
+Only the search parameters listed in the following table are supported.
+
+Medication resources **SHALL** be contained within the MedicationRequest resources and are not directly uploaded nor are searchable. However as contained resources they **SHALL** conform to the [MHR Medication](StructureDefinition-mhr-medication.html) profile.
+"""
 
 // Conditional create/update are not supported by the gateway
 * rest.resource[=].conditionalCreate = false
@@ -119,7 +135,23 @@ The requester **SHALL** process error responses returned as an OperationOutcome
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].documentation = "Only the search parameters listed in the following table are supported."
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medication"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-informationinstanceidentifier"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-informationsetidentifier"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].documentation = """
+Only the search parameters listed in the following table are supported.
+
+Medication resources **SHALL** be contained within the MedicationDispense resources and are not directly uploaded nor are searchable. However as contained resources they **SHALL** conform to the [MHR Medication](StructureDefinition-mhr-medication.html) profile.
+"""
 
 // Conditional create/update are not supported by the gateway
 * rest.resource[=].conditionalCreate = false
