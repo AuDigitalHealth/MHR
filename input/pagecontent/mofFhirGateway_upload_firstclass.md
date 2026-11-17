@@ -93,12 +93,104 @@ Location: https://<base>/<resourceType>/<id>/_history/<versionId>
 
 On validation or persistence failure, the API Gateway **SHALL** return an appropriate HTTP error status and an `OperationOutcome`. The status-code mapping and failure behavior are to be confirmed. The response **SHALL** describe the issue without exposing internal diagnostics or sensitive information.
 
+### Updating (superseding) an existing resource
+
+A client revises a previously uploaded first-class resource by **superseding** it rather than submitting a new, unrelated resource. Superseding creates a new version of the resource in the MHR NRS; the prior version is retained as `_history` for audit purposes.
+
+#### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Client as FHIR Client
+  participant Gateway as MHR API Gateway
+  participant Processor as Internal processing layer
+  participant NRS as MHR NRS
+
+  Client->>Gateway: PUT /<<resource>>?identifier=<system>|<value>
+  Gateway->>Processor: Send for processing
+  Processor->>Processor: Resolve identifier to the existing resource being superseded
+  alt Exactly one existing resource matches
+    Processor->>Processor: Validate submitted resource
+    alt Validation succeeds
+      Processor->>NRS: Forward resource for persistence as a new version
+      NRS->>NRS: Persist new version, retain prior version as history
+      NRS-->>Gateway: Persistence result
+      Gateway-->>Client: Success response 200 OK back to client
+    else Validation fails
+      Gateway-->>Client: Error response with OperationOutcome
+    end
+  else No match, or more than one resource matches
+    Gateway-->>Client: Error response with OperationOutcome
+  end
+```
+
+##### Overview of steps
+
+1. The FHIR Client sends a `PUT` request to the MHR API Gateway for the resource type being superseded, addressed by the business identifier of the resource being replaced, for example, `/MedicationRequest?identifier=<system>|<value>`.
+2. The MHR API Gateway sends the request for internal processing.
+3. The internal processing layer resolves the identifier search to the single existing resource being superseded.
+4. When exactly one resource matches, the internal processing layer instigates validation of the submitted resource against the profile applicable to that resource type, in the same way as for creation.
+5. When validation succeeds, the internal processing layer forwards the resource to the MHR NRS for persistence as a new version.
+6. The MHR NRS persists the new version and retains the prior version as `_history`.
+7. The MHR NRS returns the persistence result to the MHR API Gateway.
+8. The MHR API Gateway returns a 200 OK response code and the persistence result to the client when the resource is successfully superseded.
+9. The alternate paths: when no resource matches the identifier, or more than one resource matches, or validation fails, the MHR API Gateway returns an error response to the submitting client with an `OperationOutcome`.
+
+#### Inputs
+
+The uploading client **SHALL** send a single, complete FHIR resource instance representing the new revision in the request body, in the same way as for a create request, and **SHALL** include the HTTP headers required by the interface.
+
+##### HTTP Method
+
+The uploading client **SHALL** use a conditional `PUT` to supersede an existing resource, addressing it by its current business identifier rather than its server-assigned id:
+
+```
+PUT <external-base-url>/<resource type>?identifier=<system>|<value>
+```
+
+`<value>` **SHALL** be the identifier value currently held by the resource being superseded. Resource-specific upload pages identify which business identifier is used for this purpose.
+
+##### Request body identifiers
+
+To establish the revision lineage, the submitted resource **SHALL**:
+
+- Include a new Information Instance Identifier value that is different from the one used to address the request and from every prior revision's Information Instance Identifier.
+- Carry the same Information Set Identifier as the resource being superseded, unchanged across all revisions in the lineage.
+
+Resource-specific upload pages identify the specific identifier slices this rule applies to and provide a worked example.
+
+#### Processing
+
+The MHR FHIR API Gateway instigates the same validation of the submitted resource as for a create request, including terminology requirements.
+
+In addition, the API Gateway resolves the identifier search parameter to the resource being superseded. The following conflict conditions are provisional and to be confirmed, including their exact HTTP status codes:
+
+- No existing resource matches the supplied identifier.
+- More than one existing resource matches the supplied identifier.
+- The submitted Information Instance Identifier has not actually changed from the resource being superseded.
+- The submitted Information Set Identifier does not match the resource being superseded.
+
+The MHR FHIR API Gateway's transaction Bundle, persistence process, and storage-provider response are internal implementation details.
+
+#### Outputs
+
+To be confirmed:
+
+On successful supersession, the API Gateway **SHALL** return `200 OK` and a `Location` header for the new version of the resource.
+
+```HTTP
+Location: https://<base>/<resourceType>/<id>/_history/<versionId>
+```
+
+On a conflict (no match, ambiguous match, or an identifier rule violation) or a validation failure, the API Gateway **SHALL** return an appropriate HTTP error status and an `OperationOutcome`. The status-code mapping and failure behavior are to be confirmed. The response **SHALL** describe the issue without exposing internal diagnostics or sensitive information.
+
 ### Example
 
 #### Success
 
-See the resource-specific upload page for a complete request and response example.
+See the resource-specific upload page for a complete request and response example, covering both resource creation and supersession.
 
 #### Failure
 
-See the resource-specific upload page for representative validation or persistence failure examples.
+See the resource-specific upload page for representative validation, persistence, and supersession-conflict failure examples.
