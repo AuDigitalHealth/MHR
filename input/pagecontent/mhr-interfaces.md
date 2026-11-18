@@ -2,7 +2,7 @@ This Implementation Guide provides Australian healthcare organisations with tech
 
 The supported services allow authorised clients to upload new clinical documents or individual resources to MHR, to supersede them, discover the documents and resources available for a patient, retrieve specific items, and delete content. My Health Record FHIR Gateway services include:
 
-- [Upload interfaces](mofFhirGateway_upload.html)
-- [Discovery interfaces](mofFhirGateway_discovery.html)
-- [Retrieval interfaces](mofFhirGateway_retrieval.html)
-- [Deletion interfaces](mofFhirGateway_deletion.html)
+- [Upload interfaces](mofFhirGateway_upload.html) - covering the submission of new clinical documents and individual resources to My Health Record as well as the superseding of existing content
+- [Discovery interfaces](mofFhirGateway_discovery.html) - covering the discovery of clinical documents and individual resources available for a patient
+- [Retrieval interfaces](mofFhirGateway_retrieval.html) - covering the retrieval of specific clinical documents and individual resources for a patient
+- [Deletion interfaces](mofFhirGateway_deletion.html) - covering the deletion of clinical documents and individual resources from My Health Record
