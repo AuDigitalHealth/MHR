@@ -16,6 +16,13 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Updated the CapabilityStatement artefacts (`mhr-api-gateway`, `mhr-client`) to document the `authoredon`/`whenhandedover` validation rule (date format, permitted prefixes, max occurrences)
 - Clarified across discovery pages that only `gt`, `lt`, `ge`, `le` prefixes are permitted for `authoredon`/`whenhandedover`
 - Refactored Identifier profiles to be renamed 'Information Set Identifier' and 'Information Instance Identifier' and updated all relevant documentation and examples accordingly; removed constraints on Identifier.type pending community consultations
+- Added repository documentation for external facing readers in GitHub, such as README, code of conduct and contributing files
+- Added contribution guidelines linked from this page
+- Improved home page content and structure for better clarity and navigation
+- Capitalised menu pages
+- Refactored actor definitions and capability statements in line with 'requester' and 'responder' terminology
+- Initial content added for conformance
+- Various other documentation updates and improvements
 
 ### Release 26.0.0-alpha.3
 
