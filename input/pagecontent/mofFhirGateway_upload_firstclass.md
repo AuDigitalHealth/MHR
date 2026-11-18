@@ -4,7 +4,7 @@
 
 ### Overview
 
-This page describes the common pattern for uploading first-class FHIR resources to the MHR FHIR API Gateway. 
+This page describes the common pattern for uploading first-class FHIR resources to the MHR FHIR API Gateway. It covers uploading new content as well as superseding existing content. Supersede is a variant of upload used when a new document or resource replaces an earlier version, and it follows the same authentication, payload, and validation model as upload
 
 Resource-specific pages identify the supported resource type, the applicable profile, any resource-specific processing, and examples This upload pattern is applied to each supported resource type with a dedicated page describing any resource-specific examples. Supported resources include:
 
