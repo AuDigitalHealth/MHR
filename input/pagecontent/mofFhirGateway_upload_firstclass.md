@@ -11,6 +11,12 @@ Resource-specific pages identify the supported resource type, the applicable pro
 1. MedicationRequest - refer to [MHR FHIR API Gateway - Upload MedicationRequest](mofFhirGateway_upload_medicationrequest.html)
 2. MedicationDispense - refer to [MHR FHIR API Gateway - Upload MedicationDispense](mofFhirGateway_upload_medicationdispense.html)
 
+### Assumptions
+
+The submitting client is assumed to have the necessary authentication and authorisation to perform the upload operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
+
+### Upload process for newly submitted first-class FHIR resources
+
 #### Sequence diagram
 
 In the following sequence diagram, the common upload interactions for first-class FHIR resources is illustrated, showing the flow from the FHIR Client to the MHR FHIR API Gateway, internal processing, and persistence in the MHR National Repository Service (NRS).
@@ -46,10 +52,6 @@ sequenceDiagram
 6. The MHR NRS returns the persistence result to the MHR API Gateway.
 7. The MHR API Gateway returns a 201 Created response code and the persistence result to the client when the resource is successfully created.
 8. The alternate path when validation fails, the MHR API Gateway returns an error response to the submitting client with an `OperationOutcome`.
-
-### Assumptions
-
-The submitting client is assumed to have the necessary authentication and authorisation to perform the upload operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
 
 ### Inputs
 
