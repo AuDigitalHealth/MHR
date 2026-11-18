@@ -71,7 +71,7 @@ pages:
   mhr-interfaces.md:
     title: MHR FHIR API Gateway Interfaces
     mofFhirGateway_upload.md:
-      title: Upload interfaces
+      title: Upload Interfaces
       mofFhirGateway_upload_document.md:
         title: Upload document interface
       mofFhirGateway_upload_firstclass.md:
@@ -81,7 +81,7 @@ pages:
         mofFhirGateway_upload_medicationdispense.md:
           title: Upload MedicationDispense
     mofFhirGateway_discovery.md:
-      title: Discovery interfaces
+      title: Discovery Interfaces
       mofFhirGateway_discovery_document.md:
         title: Get document list interface
       mofFhirGateway_discovery_firstclass.md:
@@ -91,7 +91,7 @@ pages:
         mofFhirGateway_discovery_firstclass_medicationdispense.md:
           title: Get MedicationDispense list
     mofFhirGateway_retrieval.md:
-      title: Retrieval interfaces
+      title: Retrieval Interfaces
       mofFhirGateway_retrieval_document.md:
         title: Get document bundle interface
       mofFhirGateway_retrieval_firstclass.md:
@@ -101,7 +101,7 @@ pages:
         mofFhirGateway_retrieval_firstclass_medicationdispense.md:
           title: Get MedicationDispense
     mofFhirGateway_deletion.md:
-      title: Deletion interfaces
+      title: Deletion Interfaces
     header-requirements.md:
       title: HTTP Header Requirements
   conformance.md:
