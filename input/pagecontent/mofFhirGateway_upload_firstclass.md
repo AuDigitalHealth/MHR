@@ -95,7 +95,9 @@ Location: https://<base>/<resourceType>/<id>/_history/<versionId>
 
 On validation or persistence failure, the API Gateway **SHALL** return an appropriate HTTP error status and an `OperationOutcome`. The status-code mapping and failure behavior are to be confirmed. The response **SHALL** describe the issue without exposing internal diagnostics or sensitive information.
 
-### Updating (superseding) an existing resource
+### Upload process for superseding an existing first-class FHIR resources
+
+> **The following content has not been confirmed by project architects / engineers and is subject to change.**
 
 A client revises a previously uploaded first-class resource by **superseding** it rather than submitting a new, unrelated resource. Superseding creates a new version of the resource in the MHR NRS; the prior version is retained as `_history` for audit purposes.
 
