@@ -36,13 +36,15 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * identifier[AULocalPrescriptionIdentifier].value = "PBS-LIP-20260112-001"
 * identifier[AULocalPrescriptionIdentifier].assigner.display = "Not specified"
 
-* identifier[InformationInstanceIdentifier].type.coding = $v2-0203-au#III "Information Instance Identifier"
-* identifier[InformationInstanceIdentifier].system = $MHRInformationInstanceIdentifierSystem
-* identifier[InformationInstanceIdentifier].value = "2.25.302836700598455765556474351659180321001"
+// Commented out as of Nov 2026 as the below made-up type coding will need to be created in consultation with the AU FHIR community.
+// * identifier[MHR_Information_Instance_Identifier].type.coding = $v2-0203-au#III "Information Instance Identifier"
+* identifier[MHR_Information_Instance_Identifier].system = $MHRInformationInstanceIdentifierSystem
+* identifier[MHR_Information_Instance_Identifier].value = "2.25.302836700598455765556474351659180321001"
 
-* identifier[InformationSetIdentifier].type.coding = $v2-0203-au#ISI "Information Set Identifier"
-* identifier[InformationSetIdentifier].system = $MHRInformationSetIdentifierSystem
-* identifier[InformationSetIdentifier].value = "2.25.12336700598455765556474351659180321001"
+// Commented out as of Nov 2026 as the below made-up type coding will need to be created in consultation with the AU FHIR community.
+// * identifier[MHR_Information_Set_Identifier].type.coding = $v2-0203-au#ISI "Information Set Identifier"
+* identifier[MHR_Information_Set_Identifier].system = $MHRInformationSetIdentifierSystem
+* identifier[MHR_Information_Set_Identifier].value = "2.25.12336700598455765556474351659180321001"
 
 * meta.profile[0] = Canonical(MHR_MedicationRequest)
 * status = #active
@@ -59,14 +61,78 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * authoredOn = "2026-01-12"
 
 * requester.identifier.system = "http://ns.electronichealth.net.au/id/hi/hpii/1.0"
-* requester.identifier.value = "8003619900041243"
-* requester.display = "Dr. Jane Smith"
+* requester.identifier.value = "8003618233389278"
+* requester.display = "Dr. Frank Devine"
 
 * reasonCode.text = "Hyperlipidaemia"
 
 * note.text = "PBS authority prescription for management of hyperlipidaemia. Long-term therapy anticipated."
 
 * dosageInstruction[0].text = "Take 1 tablet once daily at the same time each day"
+* dosageInstruction[0].route.coding[0].system = "http://snomed.info/sct"
+* dosageInstruction[0].route.coding[0].code = #"26643006"
+* dosageInstruction[0].route.coding[0].display = "Oral route"
+
+* dispenseRequest.numberOfRepeatsAllowed = 5
+* dispenseRequest.dispenseInterval = 28 'd'
+* dispenseRequest.validityPeriod.start = "2026-01-12"
+* dispenseRequest.validityPeriod.end = "2027-01-12"
+* dispenseRequest.quantity.value = 30
+* dispenseRequest.quantity.unit = "tablet"
+* dispenseRequest.quantity.extension[quantityDescription].valueString = "30 tablets (1 month supply)"
+
+* substitution.allowedCodeableConcept.coding[0].system = "http://terminology.hl7.org/CodeSystem/v3-substanceAdminSubstitution"
+* substitution.allowedCodeableConcept.coding[0].code = #"TE"
+* substitution.allowedCodeableConcept.coding[0].display = "therapeutic alternative"
+
+// ---------------------------------------------------------------------------
+
+Instance: medicationrequest-lipitor-example-2
+InstanceOf: MHR_MedicationRequest
+Usage: #example
+Title: "MedicationRequest Example - Lipitor Atorvastatin 20mg (superseding revision)"
+Description: "Revision of medicationrequest-lipitor-example-1 that supersedes it, for example correcting the dosage instruction. The Information Instance Identifier has changed to a new value while the Information Set Identifier is unchanged, linking this revision to the same revision lineage as the superseded resource."
+
+* contained[medication] = med-lipitor-request-inline-1
+
+* identifier[AULocalPrescriptionIdentifier].type.coding = $v2-0203-au#LPN "Local Prescription Number"
+* identifier[AULocalPrescriptionIdentifier].system = "urn:oid:1.2.36.1.2001.1005.52"
+* identifier[AULocalPrescriptionIdentifier].value = "PBS-LIP-20260112-001"
+* identifier[AULocalPrescriptionIdentifier].assigner.display = "Not specified"
+
+// Commented out as of Nov 2026 as the below made-up type coding will need to be created in consultation with the AU FHIR community.
+// * identifier[MHR_Information_Instance_Identifier].type.coding = $v2-0203-au#III "Information Instance Identifier"
+* identifier[MHR_Information_Instance_Identifier].system = $MHRInformationInstanceIdentifierSystem
+* identifier[MHR_Information_Instance_Identifier].value = "2.25.302836700598455765556474351659180321002"
+
+// Commented out as of Nov 2026 as the below made-up type coding will need to be created in consultation with the AU FHIR community.
+// * identifier[MHR_Information_Set_Identifier].type.coding = $v2-0203-au#ISI "Information Set Identifier"
+* identifier[MHR_Information_Set_Identifier].system = $MHRInformationSetIdentifierSystem
+* identifier[MHR_Information_Set_Identifier].value = "2.25.12336700598455765556474351659180321001"
+
+* meta.profile[0] = Canonical(MHR_MedicationRequest)
+* status = #active
+* intent = #plan
+
+* medicationReference = Reference(med-lipitor-request-inline-1)
+
+* subject.identifier.type.coding[0].system = "http://terminology.hl7.org/CodeSystem/v2-0203"
+* subject.identifier.type.coding[0].code = #"NI"
+* subject.identifier.system = $IHIsystem
+* subject.identifier.value = "8003608833357361"
+* subject.display = "Example Patient"
+
+* authoredOn = "2026-01-12"
+
+* requester.identifier.system = "http://ns.electronichealth.net.au/id/hi/hpii/1.0"
+* requester.identifier.value = "8003618233389278"
+* requester.display = "Dr. Frank Devine"
+
+* reasonCode.text = "Hyperlipidaemia"
+
+* note.text = "PBS authority prescription for management of hyperlipidaemia. Long-term therapy anticipated. Revision: dosage instruction corrected to twice daily."
+
+* dosageInstruction[0].text = "Take 1 tablet twice daily, morning and evening"
 * dosageInstruction[0].route.coding[0].system = "http://snomed.info/sct"
 * dosageInstruction[0].route.coding[0].code = #"26643006"
 * dosageInstruction[0].route.coding[0].display = "Oral route"

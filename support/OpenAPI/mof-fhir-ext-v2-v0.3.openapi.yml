@@ -2,9 +2,10 @@ openapi: 3.1.0
 info:
   title: FHIR APIs
   version: 0.1.0
+  description: FHIR REST JSON APIs that expose the Smile CDR.
 
 servers:
-  - url: https://api.mhr.digitalhealth.gov.au
+  - url: https://api.mhr.digitalhealth.gov.au/v2/fhir
 
 tags:
   - name: MedicationRequest
@@ -15,7 +16,9 @@ paths:
       tags: [MedicationRequest]
       operationId: getMedicationRequest
       description: |
-        Retrieves a single or a bundle of Medication Requests depending on the search parameters. 
+        **API ID:** MoF_010
+
+        Retrieves a single or a bundle of Medication Requests depending on the search parameters.
       parameters:
         - $ref: "#/components/parameters/Authorization"
         - $ref: "#/components/parameters/MHRClientUserId"
@@ -47,17 +50,17 @@ paths:
                         [
                           {
                             "relation": "self",
-                            "url": "https://api.mhr.digitalhealth.gov.au/MedicationRequest",
+                            "url": "https://api.mhr.digitalhealth.gov.au/v2/fhir/MedicationRequest",
                           },
                         ],
                       "entry":
                         [
                           {
-                            "fullUrl": "https://api.mhr.digitalhealth.gov.au/MedicationRequest/medicationrequest-lipitor-example-1",
+                            "fullUrl": "https://api.mhr.digitalhealth.gov.au/v2/fhir/MedicationRequest/medicationrequest-lipitor-example-1",
                             "resource":
                               {
                                 "resourceType": "MedicationRequest",
-                                "id": "medicationrequest-lipitor-example-1",
+                                "id": "d62d9d82-3f2b-44db-b807-94159be709fb",
                                 "identifier":
                                   [
                                     {
@@ -75,7 +78,7 @@ paths:
                                   [
                                     {
                                       "resourceType": "Medication",
-                                      "id": "med-lipitor-req-inline-1",
+                                      "id": "d62d9d56-3f2b-44db-b807-94159be709fb",
                                       "extension":
                                         [
                                           {
@@ -346,6 +349,8 @@ paths:
                         { "reference": "#medication-inline-1" },
                       "authoredOn": "2026-05-15",
                     }
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -354,6 +359,8 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/TooManyRequests"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
         default:
           $ref: "#/components/responses/OperationOutcomeError"
 
@@ -361,7 +368,9 @@ paths:
       tags: [MedicationRequest]
       operationId: createMedicationRequest
       description: |
-        Creates a new MedicationRequest
+        **API ID:** MoF_009
+
+        Creates a new Medication Request.
       parameters:
         - $ref: "#/components/parameters/Authorization"
         - $ref: "#/components/parameters/MHRClientUserId"
@@ -695,6 +704,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "429":
           $ref: "#/components/responses/TooManyRequests"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
         default:
           $ref: "#/components/responses/OperationOutcomeError"
 
@@ -705,14 +716,14 @@ paths:
       deprecated: true
       x-implementation-status: future
       description: |
-        **FUTURE IMPLEMENTATION** \\
-        
-        Retrieves a specific Medication Request by its FHIR server generated ID.
+        **Future implementation**
+
+        Retrieves a Medication Request by its FHIR server generated unique ID.
       parameters:
         - name: id
           in: path
           required: true
-          description: The logical ID of the MedicationRequest resource
+          description: The logical ID of the MedicationRequest resource.
           schema:
             type: string
         - $ref: "#/components/parameters/Authorization"
@@ -917,6 +928,8 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/TooManyRequests"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
         default:
           $ref: "#/components/responses/OperationOutcomeError"
 
@@ -926,7 +939,7 @@ components:
       name: Authorization
       in: header
       required: true
-      description: Bearer token for API authentication
+      description: Bearer token for API authentication.
       schema:
         type: string
         example: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
@@ -934,27 +947,27 @@ components:
       name: MHR-Client-User-Id
       in: header
       required: true
-      description: User identifier for the client performing the request.
+      description: User identifier of the client.
       schema:
         type: string
-        example: "user-12345"
+        example: "8003619900015147"
     MHRClientIdType:
       name: MHR-Client-Id-Type
       in: header
       required: true
-      description: Type of the client user identifier
+      description: Type of the client user identifier. One of HPII, PortalUserIdentifier or LocalSystemIdentifier.
       schema:
         type: string
-        example: "HPIO"
+        enum: [HPII, PortalUserIdentifier, LocalSystemIdentifier]
+        example: "HPII"
     MHRClientUsername:
       name: MHR-Client-Username
       in: header
       required: true
-      description: Username or display name of the client user.
+      description: Username of the client user.
       schema:
         type: string
-        example: "Dr. John Smith"
-
+        example: "Dr. Roger Adams"
     PatientIdentifier:
       name: patient.identifier
       in: query
@@ -966,14 +979,14 @@ components:
     Identifier:
       name: identifier
       in: query
-      description: Business identifier for the MedicationRequest (e.g., Prescription Document Identifier) in system|value form. If client supplies other identifiers which are not in RLS, the request is still valid but it will not return the document as it is not indexed in RLS.
+      description: Business identifier for the Medication Request in system|value form. Only identifiers indexed in RLS return a document.
       schema:
         type: string
         example: "http://hospital.example.org/documents|DOC-2026-00123"
     AuthoredOn:
       name: authoredon
       in: query
-      description: Date search bound. Repeat this parameter for a lower and upper bound. Only to be used in retrieving a list of Medication Requests. Only `gt`, `lt`, `ge`, or `le` prefixes are permitted.
+      description: Date search bound. Repeat this parameter for a lower and upper bound. Only to be used in retrieving a list of Medication Requests.
       style: form
       explode: true
       schema:
@@ -996,7 +1009,7 @@ components:
     Offset:
       name: _offset
       in: query
-      description: Zero-based index of the first result in a set of query results
+      description: Zero-based index of the first result in a set of query results.
       schema:
         type: integer
         minimum: 0
@@ -1014,7 +1027,7 @@ components:
       name: Content-Type
       in: header
       required: true
-      description: Request body media type. Only application/fhir+json is accepted; anything else returns 415.
+      description: Request body media type.
       schema:
         type: string
         enum: [application/fhir+json]
@@ -1027,28 +1040,48 @@ components:
       schema:
         type: string
         minLength: 1
-        maxLength: 128
+        maxLength: 36
         pattern: "^[A-Za-z0-9._-]+$"
         example: "c2f1a7e4-5b0d-4f3e-8a6b-9d2e7c1f0a34"
+
   responses:
     BadRequest:
-      description: Malformed request, invalid search or FHIR validation failure.
+      description: Invalid parameter, header or payload.
       content:
         application/fhir+json:
           schema:
             $ref: "#/components/schemas/OperationOutcome"
-          example:
-            {
-              "resourceType": "OperationOutcome",
-              "issue":
-                [
-                  {
-                    "severity": "error",
-                    "code": "MHR_ERROR_001",
-                    "details": { "text": "Request payload is malformed" },
-                  },
-                ],
-            }
+          examples:
+            InvalidParameter:
+              value:
+                resourceType: OperationOutcome
+                issue:
+                  - severity: error
+                    code: invalid
+                    details:
+                      coding:
+                        - code: MHR_ERROR_011
+                      text: Invalid request parameter
+            InvalidMhrHeader:
+              value:
+                resourceType: OperationOutcome
+                issue:
+                  - severity: error
+                    code: invalid
+                    details:
+                      coding:
+                        - code: MHR_ERROR_014
+                      text: Missing or invalid MHR header
+            MalformedJson:
+              value:
+                resourceType: OperationOutcome
+                issue:
+                  - severity: error
+                    code: invalid
+                    details:
+                      coding:
+                        - code: MHR_ERROR_012
+                      text: Invalid JSON payload
     Unauthorized:
       description: Authentication is required
       content:
@@ -1062,8 +1095,17 @@ components:
                 [
                   {
                     "severity": "error",
-                    "code": "MHR_ERROR_002",
-                    "details": { "text": "Authentication is required" },
+                    "code": "security",
+                    "details":
+                      {
+                        "coding":
+                          [
+                            {
+                              "code": "MHR_ERROR_002",
+                            },
+                          ],
+                        "text": "Authentication is required",
+                      },
                   },
                 ],
             }
@@ -1080,8 +1122,17 @@ components:
                 [
                   {
                     "severity": "error",
-                    "code": "MHR_ERROR_003",
-                    "details": { "text": "Not authorised for requested data" },
+                    "code": "security",
+                    "details":
+                      {
+                        "coding":
+                          [
+                            {
+                              "code": "MHR_ERROR_003",
+                            },
+                          ],
+                        "text": "Not authorised",
+                      },
                   },
                 ],
             }
@@ -1098,8 +1149,17 @@ components:
                 [
                   {
                     "severity": "error",
-                    "code": "MHR_ERROR_004",
-                    "details": { "text": "Resource not found" },
+                    "code": "not-found",
+                    "details":
+                      {
+                        "coding":
+                          [
+                            {
+                              "code": "MHR_ERROR_004",
+                            },
+                          ],
+                        "text": "Resource not found",
+                      },
                   },
                 ],
             }
@@ -1121,11 +1181,35 @@ components:
                 [
                   {
                     "severity": "error",
-                    "code": "MHR_ERROR_XXX",
-                    "details": { "text": "Error occured" },
+                    "code": "transient",
+                    "details":
+                      {
+                        "coding":
+                          [
+                            {
+                              "code": "MHR_ERROR_007",
+                            },
+                          ],
+                        "text": "Rate limit exceeded",
+                      },
                   },
                 ],
             }
+    ServiceUnavailable:
+      description: Service temporarily unavailable
+      content:
+        application/fhir+json:
+          schema:
+            $ref: "#/components/schemas/OperationOutcome"
+          example:
+            resourceType: OperationOutcome
+            issue:
+              - severity: error
+                code: transient
+                details:
+                  coding:
+                    - code: MHR_ERROR_009
+                  text: Service temporarily unavailable
     OperationOutcomeError:
       description: Default
       content:
@@ -1138,9 +1222,18 @@ components:
               "issue":
                 [
                   {
-                    "severity": "error",
-                    "code": "MHR_ERROR_XXX",
-                    "details": { "text": "Error occured" },
+                    "severity": "fatal",
+                    "code": "exception",
+                    "details":
+                      {
+                        "coding":
+                          [
+                            {
+                              "code": "MHR_ERROR_010",
+                            },
+                          ],
+                        "text": "Unexpected error",
+                      },
                   },
                 ],
             }
@@ -1158,9 +1251,7 @@ components:
       allOf:
         - $ref: "#/components/schemas/Resource"
         - type: object
-          description: |
-            FHIR R4 MedicationRequest. Full cardinality, terminology and
-            invariant validation is performed by the selected FHIR profile validator.
+          
           required: [resourceType, status, intent, subject]
           properties:
             resourceType:
@@ -1311,6 +1402,8 @@ components:
                 enum: [fatal, error, warning, information]
               code:
                 type: string
+                enum:
+                  [invalid, security, not-found, transient, processing, exception]
               details:
                 $ref: "#/components/schemas/CodeableConcept"
               diagnostics:

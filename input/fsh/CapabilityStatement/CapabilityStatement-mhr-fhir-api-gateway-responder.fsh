@@ -1,15 +1,17 @@
-Instance: mhr-cs-gateway
+Instance: mhr-fhir-gateway-responder-cs
 InstanceOf: CapabilityStatement
 Usage: #definition
-Title: "MHR FHIR API Gateway CapabilityStatement"
+Title: "MHR FHIR API Gateway Responder CapabilityStatement"
 Description: """
 API interactions exposed by the MHR FHIR API Gateway.
 """
+
 * version = "26.0.0"
 * date = "2026-10-23"
-* name = "MHR_FHIR_API_Gateway"
+* name = "MHR_FHIR_API_Gateway_Responder"
 * status = #draft
 * description = "API interactions exposed by the MHR FHIR API Gateway."
+* purpose = "The purpose of this CapabilityStatement is to define the API interactions exposed by the MHR FHIR API Gateway."
 * kind = #capability
 * software.name = "MHR FHIR API Gateway"
 * fhirVersion = #4.0.1
@@ -58,7 +60,23 @@ All errors are returned as an OperationOutcome.
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].documentation = "Search and upload interactions for MedicationRequest resources."
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medication"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-informationinstanceidentifier"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-informationsetidentifier"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].documentation = """
+Only the search parameters listed in the following table are supported.
+
+Medication resources **SHALL** be contained within the MedicationRequest resources and are not directly uploaded nor are searchable. However as contained resources they **SHALL** conform to the [MHR Medication](StructureDefinition-mhr-medication.html) profile.
+"""
 
 // Conditional create/update are not currently supported
 * rest.resource[=].conditionalCreate = false
@@ -92,14 +110,14 @@ All errors are returned as an OperationOutcome.
 
 * rest.resource[=].searchParam[0].name = "patient.identifier"
 * rest.resource[=].searchParam[=].type = #token
-* rest.resource[=].searchParam[=].documentation = "Patient IHI in system|value form. Required for MedicationRequest retrieval."
+* rest.resource[=].searchParam[=].documentation = "Patient IHI in system|value form required for MedicationRequest retrieval. The system value **SHALL** be the IHI namespace `http://ns.electronichealth.net.au/id/hi/ihi/1.0`."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 
 * rest.resource[=].searchParam[+].name = "identifier"
 * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/clinical-identifier"
 * rest.resource[=].searchParam[=].type = #token
-* rest.resource[=].searchParam[=].documentation = "Business identifier of the MedicationRequest in system|value form."
+* rest.resource[=].searchParam[=].documentation = "Business identifier of the MedicationRequest in system|value form required for MedicationRequest retrieval. The system value **SHALL** be the namespace for the Information Instance Identifier `http://ns.electronichealth.net.au/id/information-instance-identifier`."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 
@@ -242,7 +260,23 @@ All errors are returned as an OperationOutcome.
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].documentation = "Search and upload interactions for MedicationDispense resources."
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medication"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-informationinstanceidentifier"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-informationsetidentifier"
+* rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
+
+* rest.resource[=].documentation = """
+Only the search parameters listed in the following table are supported.
+
+Medication resources **SHALL** be contained within the MedicationDispense resources and are not directly uploaded nor are searchable. However as contained resources they **SHALL** conform to the [MHR Medication](StructureDefinition-mhr-medication.html) profile.
+"""
 
 // Conditional create/update are not currently supported
 * rest.resource[=].conditionalCreate = false
@@ -264,14 +298,14 @@ All errors are returned as an OperationOutcome.
 
 * rest.resource[=].searchParam[0].name = "patient.identifier"
 * rest.resource[=].searchParam[=].type = #token
-* rest.resource[=].searchParam[=].documentation = "Patient IHI in system|value form. Required for MedicationDispense retrieval."
+* rest.resource[=].searchParam[=].documentation = "Patient IHI in system|value form required for MedicationDispense retrieval. The system value must be the IHI namespace `http://ns.electronichealth.net.au/id/hi/ihi/1.0`."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 
 * rest.resource[=].searchParam[+].name = "identifier"
 * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/clinical-identifier"
 * rest.resource[=].searchParam[=].type = #token
-* rest.resource[=].searchParam[=].documentation = "Business identifier of the MedicationDispense in system|value form. Required for retrieval."
+* rest.resource[=].searchParam[=].documentation = "Business identifier of the MedicationDispense in system|value form required for retrieval. The system value **SHALL** be the namespace for the Information Instance Identifier `http://ns.electronichealth.net.au/id/information-instance-identifier`."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHALL
 

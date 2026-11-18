@@ -16,18 +16,18 @@ This page describes retrieval of a MedicationDispense (dispense) first-class res
 
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
 
 Authorization: Bearer <JWT-token>
 Content-Type: application/fhir+json
 Accept: application/fhir+json
 X-Request-Id: c2f1a7e4-5b0d-4f3e-8a6b-9d2e7c1f0a34
-MHR-Client-User-Id: user-12345
+MHR-Client-User-Id: 8003618233389278
 MHR-Client-Id-Type: HPIO
-MHR-Client-Username: Dr. John Smith
+MHR-Client-Username: Dr. Frank Devine
 ```
 
-### Resource specific Search Parameters
+#### Resource specific Search Parameters
 
 In addition to the common search parameters described on the [MHR FHIR API Gateway - Get first-class resource](mofFhirGateway_retrieval_firstclass.html) page, MedicationDispense retrieval supports the following resource-specific parameter:
 
@@ -45,7 +45,7 @@ An example usage bounding the handed-over date between 1 January 2026 and 1 June
 
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
                         &whenhandedover=ge2026-01-01
                         &whenhandedover=lt2026-06-01
 ```
@@ -54,7 +54,7 @@ An example usage retrieving MedicationDispense resources handed over on or after
 
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
                         &whenhandedover=ge2026-01-01
 ```
 
@@ -62,7 +62,7 @@ An example usage retrieving MedicationDispense resources handed over before 1 Ju
 
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
                         &whenhandedover=lt2026-06-01
 ```
 
@@ -87,7 +87,7 @@ The following is a potential response with most of the content removed to focus 
   "link": [
     {
       "relation": "self",
-      "url": "http://<baseUrl>/MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456&whenhandedover=ge2026-01-01&whenhandedover=lt2026-06-01"
+      "url": "http://<baseUrl>/MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1&whenhandedover=ge2026-01-01&whenhandedover=lt2026-06-01"
     }
   ],
   "entry": [
@@ -98,15 +98,6 @@ The following is a potential response with most of the content removed to focus 
         "id": "530852",
         "identifier": [
           {
-            "type": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
-                  "code": "III",
-                  "display": "Information Instance Identifier"
-                }
-              ]
-            },
             "system": "http://ns.electronichealth.net.au/id/information-instance-identifier",
             "value": "1.2.36.1.2001.1005.52.20260112.1"
           }
@@ -139,7 +130,7 @@ When a MedicationDispense matching the specified patient identifier and document
   "link": [
     {
       "relation": "self",
-      "url": "http://<baseUrl>/MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123456&whenhandedover=ge2026-01-01&whenhandedover=lt2026-06-01"
+      "url": "http://<baseUrl>/MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1&whenhandedover=ge2026-01-01&whenhandedover=lt2026-06-01"
     }
   ]
 }

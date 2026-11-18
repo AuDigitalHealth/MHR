@@ -1,0 +1,1336 @@
+openapi: 3.1.0
+info:
+  title: FHIR APIs
+  version: 0.1.0
+
+servers:
+  - url: https://api.mhr.digitalhealth.gov.au
+
+tags:
+  - name: MedicationRequest
+
+paths:
+  /MedicationRequest:
+    get:
+      tags: [MedicationRequest]
+      operationId: getMedicationRequest
+      description: |
+        Retrieves a single or a bundle of Medication Requests depending on the search parameters. 
+      parameters:
+        - $ref: "#/components/parameters/Authorization"
+        - $ref: "#/components/parameters/MHRClientUserId"
+        - $ref: "#/components/parameters/MHRClientIdType"
+        - $ref: "#/components/parameters/MHRClientUsername"
+        - $ref: "#/components/parameters/PatientIdentifier"
+        - $ref: "#/components/parameters/Identifier"
+        - $ref: "#/components/parameters/AuthoredOn"
+        - $ref: "#/components/parameters/Count"
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Accept"
+        - $ref: "#/components/parameters/XRequestId"
+      responses:
+        "200":
+          description: Search completed, including when no resources match
+          content:
+            application/fhir+json:
+              schema:
+                $ref: "#/components/schemas/MedicationRequest"
+              examples:
+                BundleResult:
+                  summary: Bundle result with multiple resources.
+                  value:
+                    {
+                      "resourceType": "Bundle",
+                      "type": "searchset",
+                      "total": 1,
+                      "link":
+                        [
+                          {
+                            "relation": "self",
+                            "url": "https://api.mhr.digitalhealth.gov.au/MedicationRequest",
+                          },
+                        ],
+                      "entry":
+                        [
+                          {
+                            "fullUrl": "https://api.mhr.digitalhealth.gov.au/MedicationRequest/medicationrequest-lipitor-example-1",
+                            "resource":
+                              {
+                                "resourceType": "MedicationRequest",
+                                "id": "medicationrequest-lipitor-example-1",
+                                "identifier":
+                                  [
+                                    {
+                                      "type": { "text": "Document Identifier" },
+                                      "system": "http://hospital.example.org/documents",
+                                      "value": "DOC-2026-00124",
+                                    },
+                                    {
+                                      "type": { "text": "Set Identifier" },
+                                      "system": "http://hospital.example.org/medication-set",
+                                      "value": "SET-2026-45679",
+                                    },
+                                  ],
+                                "contained":
+                                  [
+                                    {
+                                      "resourceType": "Medication",
+                                      "id": "med-lipitor-req-inline-1",
+                                      "extension":
+                                        [
+                                          {
+                                            "url": "http://hl7.org.au/fhir/StructureDefinition/medication-generic-name",
+                                            "valueString": "atorvastatin",
+                                          },
+                                          {
+                                            "url": "http://hl7.org.au/fhir/StructureDefinition/medication-strength",
+                                            "valueString": "20 mg",
+                                          },
+                                        ],
+                                      "code":
+                                        {
+                                          "coding":
+                                            [
+                                              {
+                                                "system": "http://snomed.info/sct",
+                                                "code": "27437011000036101",
+                                                "display": "Atorvastatin 20 mg tablet, 30",
+                                              },
+                                              {
+                                                "system": "http://pbs.gov.au/code/item",
+                                                "code": "8214H",
+                                                "display": "LIPITOR atorvastatin 20 mg tablet, 30",
+                                              },
+                                            ],
+                                          "text": "Lipitor 20 mg tablet, 30",
+                                        },
+                                      "manufacturer":
+                                        {
+                                          "identifier":
+                                            {
+                                              "system": "http://pbs.gov.au/code/manufacturer",
+                                              "value": "AS",
+                                            },
+                                          "display": "Aspen Pharmacare Australia Pty Limited",
+                                        },
+                                      "form":
+                                        {
+                                          "coding":
+                                            [
+                                              {
+                                                "system": "http://snomed.info/sct",
+                                                "code": "421026006",
+                                                "display": "Tablet",
+                                              },
+                                            ],
+                                        },
+                                      "status": "active",
+                                    },
+                                  ],
+                                "subject":
+                                  {
+                                    "identifier":
+                                      {
+                                        "type":
+                                          {
+                                            "coding":
+                                              [
+                                                {
+                                                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                                                  "code": "NI",
+                                                },
+                                              ],
+                                          },
+                                        "system": "http://ns.electronichealth.net.au/id/hi/ihi/1.0",
+                                        "value": "8003608833357361",
+                                      },
+                                    "display": "Example Patient",
+                                  },
+                                "requester":
+                                  {
+                                    "identifier":
+                                      {
+                                        "system": "http://ns.electronichealth.net.au/id/hi/hpii/1.0",
+                                        "value": "8003619900041243",
+                                      },
+                                    "display": "Dr. Jane Smith",
+                                  },
+                                "reasonCode": [{ "text": "Hyperlipidaemia" }],
+                                "dosageInstruction":
+                                  [
+                                    {
+                                      "text": "Take 1 tablet once daily at the same time each day",
+                                    },
+                                  ],
+                                "dispenseRequest":
+                                  {
+                                    "quantity":
+                                      { "value": 30, "unit": "tablet" },
+                                    "numberOfRepeatsAllowed": 5,
+                                  },
+                                "substitution": { "allowedBoolean": true },
+                                "status": "active",
+                                "intent": "order",
+                                "medicationReference":
+                                  { "reference": "#med-lipitor-req-inline-1" },
+                                "authoredOn": "2026-06-04",
+                              },
+                            "search": { "mode": "match" },
+                          },
+                        ],
+                    }
+                SingleResult:
+                  summary: Single MedicationRequest resource (direct match via identifier)
+                  value:
+                    {
+                      "resourceType": "MedicationRequest",
+                      "id": "d62d9d82-3f2b-44db-b807-04159be709fb",
+                      "contained":
+                        [
+                          {
+                            "resourceType": "Medication",
+                            "id": "medication-inline-1",
+                            "identifier":
+                              [
+                                {
+                                  "type":
+                                    {
+                                      "coding":
+                                        [
+                                          {
+                                            "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+                                            "code": "LPN",
+                                            "display": "Local Prescription Number",
+                                          },
+                                        ],
+                                    },
+                                  "assigner": { "display": "Not specified" },
+                                  "system": "urn:oid:1.2.36.1.2001.1005.52",
+                                  "value": "RX2024041501",
+                                },
+                                {
+                                  "type": { "text": "Document Identifier" },
+                                  "system": "http://hospital.example.org/documents",
+                                  "value": "DOC-2026-00123",
+                                },
+                                {
+                                  "type": { "text": "Set Identifier" },
+                                  "system": "http://hospital.example.org/medication-set",
+                                  "value": "SET-2026-45678",
+                                },
+                              ],
+                            "extension":
+                              [
+                                {
+                                  "url": "http://hl7.org.au/fhir/StructureDefinition/medication-generic-name",
+                                  "valueString": "Hydrocortisone",
+                                },
+                                {
+                                  "url": "http://hl7.org.au/fhir/StructureDefinition/medication-strength",
+                                  "valueString": "2.5%",
+                                },
+                                {
+                                  "url": "http://digitalhealth.gov.au/fhir/cc/StructureDefinition/medication-formula-string",
+                                  "valueString": "Hydrocortisone 2.5% in aqueous cream base, 100g",
+                                },
+                                {
+                                  "url": "http://digitalhealth.gov.au/fhir/cc/StructureDefinition/medication-additional-therapeutic-good-detail-string",
+                                  "valueString": "White, unscented cream supplied in a 100g squeeze tube",
+                                },
+                              ],
+                            "manufacturer":
+                              {
+                                "identifier":
+                                  {
+                                    "system": "http://pbs.gov.au/code/manufacturer",
+                                    "value": "AB",
+                                  },
+                              },
+                            "form":
+                              {
+                                "coding":
+                                  [
+                                    {
+                                      "system": "http://snomed.info/sct",
+                                      "code": "421628006",
+                                      "display": "Cream",
+                                    },
+                                  ],
+                              },
+                          },
+                        ],
+
+                      "subject":
+                        {
+                          "identifier":
+                            {
+                              "type":
+                                {
+                                  "coding":
+                                    [
+                                      {
+                                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                                        "code": "NI",
+                                      },
+                                    ],
+                                },
+                              "system": "http://ns.electronichealth.net.au/id/hi/ihi/1.0",
+                              "value": "8003608833357361",
+                            },
+                          "display": "Example Patient",
+                        },
+                      "requester":
+                        {
+                          "identifier":
+                            {
+                              "system": "http://ns.electronichealth.net.au/id/hi/hpii/1.0",
+                              "value": "8003619900015717",
+                            },
+                          "display": "Dr. Example Prescriber",
+                        },
+                      "reasonCode":
+                        [
+                          {
+                            "text": "Eczema - localised inflammatory skin condition",
+                          },
+                        ],
+                      "note":
+                        [
+                          {
+                            "text": "Extemporaneous preparation required. No commercially available equivalent.",
+                          },
+                        ],
+                      "dosageInstruction":
+                        [
+                          {
+                            "route":
+                              {
+                                "coding":
+                                  [
+                                    {
+                                      "system": "http://snomed.info/sct",
+                                      "code": "6064005",
+                                      "display": "Topical route",
+                                    },
+                                  ],
+                              },
+                            "text": "Apply a thin layer to the affected area twice daily",
+                          },
+                        ],
+                      "dispenseRequest":
+                        {
+                          "validityPeriod":
+                            { "start": "2026-05-15", "end": "2027-05-15" },
+                          "quantity":
+                            {
+                              "extension":
+                                [
+                                  {
+                                    "url": "http://digitalhealth.gov.au/fhir/cc/StructureDefinition/medicationdispense-quantity-description",
+                                    "valueString": "100g tube (1 month supply)",
+                                  },
+                                ],
+                            },
+                          "numberOfRepeatsAllowed": 5,
+                          "dispenseInterval":
+                            {
+                              "value": 1,
+                              "code": "mo",
+                              "system": "http://unitsofmeasure.org",
+                            },
+                        },
+                      "substitution": { "allowedBoolean": false },
+                      "status": "active",
+                      "intent": "plan",
+                      "medicationReference":
+                        { "reference": "#medication-inline-1" },
+                      "authoredOn": "2026-05-15",
+                    }
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        default:
+          $ref: "#/components/responses/OperationOutcomeError"
+
+    post:
+      tags: [MedicationRequest]
+      operationId: createMedicationRequest
+      description: |
+        Creates a new MedicationRequest
+      parameters:
+        - $ref: "#/components/parameters/Authorization"
+        - $ref: "#/components/parameters/MHRClientUserId"
+        - $ref: "#/components/parameters/MHRClientIdType"
+        - $ref: "#/components/parameters/MHRClientUsername"
+      requestBody:
+        required: true
+        content:
+          application/fhir+json:
+            schema:
+              $ref: "#/components/schemas/MedicationRequest"
+            examples:
+              Hydrocortisone:
+                summary: Hydrocortisone 2.5% cream medication request
+                value:
+                  {
+                    "resourceType": "MedicationRequest",
+                    "id": "d62d9d82-3f2b-44db-b807-04159be709fb",
+                    "contained":
+                      [
+                        {
+                          "resourceType": "Medication",
+                          "id": "medication-inline-1",
+                          "code":
+                            {
+                              "coding":
+                                [
+                                  {
+                                    "system": "http://snomed.info/sct",
+                                    "code": "1162481000168104",
+                                    "display": "Hydrocortisone (Apohealth)",
+                                  },
+                                ],
+                              "text": "Hydrocortisone 2.5% Cream (Apohealth)",
+                            },
+                          "extension":
+                            [
+                              {
+                                "url": "http://hl7.org.au/fhir/StructureDefinition/medication-generic-name",
+                                "valueString": "Hydrocortisone",
+                              },
+                              {
+                                "url": "http://hl7.org.au/fhir/StructureDefinition/medication-strength",
+                                "valueString": "2.5%",
+                              },
+                              {
+                                "url": "http://digitalhealth.gov.au/fhir/cc/StructureDefinition/medication-formula-string",
+                                "valueString": "Hydrocortisone 2.5% in aqueous cream base, 100g",
+                              },
+                              {
+                                "url": "http://digitalhealth.gov.au/fhir/cc/StructureDefinition/medication-additional-therapeutic-good-detail-string",
+                                "valueString": "White, unscented cream supplied in a 100g squeeze tube",
+                              },
+                            ],
+                          "manufacturer":
+                            {
+                              "identifier":
+                                {
+                                  "system": "http://pbs.gov.au/code/manufacturer",
+                                  "value": "AB",
+                                },
+                            },
+                          "form":
+                            {
+                              "coding":
+                                [
+                                  {
+                                    "system": "http://snomed.info/sct",
+                                    "code": "421628006",
+                                    "display": "Cream",
+                                  },
+                                ],
+                            },
+                        },
+                      ],
+                    "identifier":
+                      [
+                        {
+                          "type":
+                            {
+                              "coding":
+                                [
+                                  {
+                                    "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+                                    "code": "LPN",
+                                    "display": "Local Prescription Number",
+                                  },
+                                ],
+                            },
+                          "assigner": { "display": "Not specified" },
+                          "system": "urn:oid:1.2.36.1.2001.1005.52",
+                          "value": "RX2024041501",
+                        },
+                        {
+                          "type": { "text": "Document Identifier" },
+                          "system": "http://hospital.example.org/documents",
+                          "value": "DOC-2026-00123",
+                        },
+                        {
+                          "type": { "text": "Set Identifier" },
+                          "system": "http://hospital.example.org/medication-set",
+                          "value": "SET-2026-45678",
+                        },
+                      ],
+                    "subject":
+                      {
+                        "identifier":
+                          {
+                            "type":
+                              {
+                                "coding":
+                                  [
+                                    {
+                                      "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                                      "code": "NI",
+                                    },
+                                  ],
+                              },
+                            "system": "http://ns.electronichealth.net.au/id/hi/ihi/1.0",
+                            "value": "8003608833357361",
+                          },
+                        "display": "Example Patient",
+                      },
+                    "requester":
+                      {
+                        "identifier":
+                          {
+                            "system": "http://ns.electronichealth.net.au/id/hi/hpii/1.0",
+                            "value": "8003619900015717",
+                          },
+                        "display": "Dr. Example Prescriber",
+                      },
+                    "reasonCode":
+                      [
+                        {
+                          "text": "Eczema - localised inflammatory skin condition",
+                        },
+                      ],
+                    "note":
+                      [
+                        {
+                          "text": "Extemporaneous preparation required. No commercially available equivalent.",
+                        },
+                      ],
+                    "dosageInstruction":
+                      [
+                        {
+                          "route":
+                            {
+                              "coding":
+                                [
+                                  {
+                                    "system": "http://snomed.info/sct",
+                                    "code": "6064005",
+                                    "display": "Topical route",
+                                  },
+                                ],
+                            },
+                          "text": "Apply a thin layer to the affected area twice daily",
+                        },
+                      ],
+                    "dispenseRequest":
+                      {
+                        "validityPeriod":
+                          { "start": "2026-05-15", "end": "2027-05-15" },
+                        "quantity":
+                          {
+                            "extension":
+                              [
+                                {
+                                  "url": "http://digitalhealth.gov.au/fhir/cc/StructureDefinition/medicationdispense-quantity-description",
+                                  "valueString": "100g tube (1 month supply)",
+                                },
+                              ],
+                          },
+                        "numberOfRepeatsAllowed": 5,
+                        "dispenseInterval":
+                          {
+                            "value": 1,
+                            "code": "mo",
+                            "system": "http://unitsofmeasure.org",
+                          },
+                      },
+                    "substitution": { "allowedBoolean": false },
+                    "status": "active",
+                    "intent": "plan",
+                    "medicationReference":
+                      { "reference": "#medication-inline-1" },
+                    "authoredOn": "2026-05-15",
+                  }
+              Lipitor:
+                summary: Lipitor 20mg medication request
+                value:
+                  {
+                    "resourceType": "MedicationRequest",
+                    "id": "medicationrequest-lipitor-example-1",
+                    "contained":
+                      [
+                        {
+                          "resourceType": "Medication",
+                          "id": "med-lipitor-req-inline-1",
+                          "extension":
+                            [
+                              {
+                                "url": "http://hl7.org.au/fhir/StructureDefinition/medication-generic-name",
+                                "valueString": "atorvastatin",
+                              },
+                              {
+                                "url": "http://hl7.org.au/fhir/StructureDefinition/medication-strength",
+                                "valueString": "20 mg",
+                              },
+                            ],
+                          "code":
+                            {
+                              "coding":
+                                [
+                                  {
+                                    "system": "http://snomed.info/sct",
+                                    "code": "27437011000036101",
+                                    "display": "Atorvastatin 20 mg tablet, 30",
+                                  },
+                                  {
+                                    "system": "http://pbs.gov.au/code/item",
+                                    "code": "8214H",
+                                    "display": "LIPITOR atorvastatin 20 mg tablet, 30",
+                                  },
+                                ],
+                              "text": "Lipitor 20 mg tablet, 30",
+                            },
+                          "manufacturer":
+                            {
+                              "identifier":
+                                {
+                                  "system": "http://pbs.gov.au/code/manufacturer",
+                                  "value": "AS",
+                                },
+                              "display": "Aspen Pharmacare Australia Pty Limited",
+                            },
+                          "form":
+                            {
+                              "coding":
+                                [
+                                  {
+                                    "system": "http://snomed.info/sct",
+                                    "code": "421026006",
+                                    "display": "Tablet",
+                                  },
+                                ],
+                            },
+                          "status": "active",
+                        },
+                      ],
+                    "identifier":
+                      [
+                        {
+                          "type":
+                            {
+                              "text": "Document Identifier",
+                            },
+                          "system": "http://hospital.example.org/documents",
+                          "value": "DOC-2026-00123",
+                        },
+                        {
+                          "type":
+                            {
+                              "text": "Set Identifier",
+                            },
+                          "system": "http://hospital.example.org/medication-set",
+                          "value": "SET-2026-45678",
+                        },
+                      ],
+                    "subject":
+                      {
+                        "identifier":
+                          {
+                            "type":
+                              {
+                                "coding":
+                                  [
+                                    {
+                                      "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                                      "code": "NI",
+                                    },
+                                  ],
+                              },
+                            "system": "http://ns.electronichealth.net.au/id/hi/ihi/1.0",
+                            "value": "8003608833357361",
+                          },
+                        "display": "Example Patient",
+                      },
+                    "requester":
+                      {
+                        "identifier":
+                          {
+                            "system": "http://ns.electronichealth.net.au/id/hi/hpii/1.0",
+                            "value": "8003619900041243",
+                          },
+                        "display": "Dr. Jane Smith",
+                      },
+                    "reasonCode": [{ "text": "Hyperlipidaemia" }],
+                    "dosageInstruction":
+                      [
+                        {
+                          "text": "Take 1 tablet once daily at the same time each day",
+                        },
+                      ],
+                    "dispenseRequest":
+                      {
+                        "quantity": { "value": 30, "unit": "tablet" },
+                        "numberOfRepeatsAllowed": 5,
+                      },
+                    "substitution": { "allowedBoolean": true },
+                    "status": "active",
+                    "intent": "order",
+                    "medicationReference":
+                      { "reference": "#med-lipitor-req-inline-1" },
+                    "authoredOn": "2026-06-04",
+                  }
+      responses:
+        "201":
+          description: MedicationRequest created successfully
+          content:
+            application/fhir+json:
+              schema:
+                $ref: "#/components/schemas/MedicationRequest"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        default:
+          $ref: "#/components/responses/OperationOutcomeError"
+
+  /MedicationRequest/{id}:
+    get:
+      tags: [MedicationRequest]
+      operationId: getMedicationRequestById
+      deprecated: true
+      x-implementation-status: future
+      description: |
+        **FUTURE IMPLEMENTATION** \\
+        
+        Retrieves a specific Medication Request by its FHIR server generated ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The logical ID of the MedicationRequest resource
+          schema:
+            type: string
+        - $ref: "#/components/parameters/Authorization"
+        - $ref: "#/components/parameters/MHRClientUserId"
+        - $ref: "#/components/parameters/MHRClientIdType"
+        - $ref: "#/components/parameters/MHRClientUsername"
+        - $ref: "#/components/parameters/Accept"
+        - $ref: "#/components/parameters/XRequestId"
+      responses:
+        "200":
+          description: MedicationRequest successfully retrieved
+          content:
+            application/fhir+json:
+              schema:
+                $ref: "#/components/schemas/MedicationRequest"
+              examples:
+                MedicationRequestById:
+                  summary: Single MedicationRequest resource retrieved by ID
+                  value:
+                    {
+                      "resourceType": "MedicationRequest",
+                      "id": "d62d9d82-3f2b-44db-b807-04159be709fb",
+                      "contained":
+                        [
+                          {
+                            "resourceType": "Medication",
+                            "id": "medication-inline-1",
+                            "code":
+                              {
+                                "coding":
+                                  [
+                                    {
+                                      "system": "http://snomed.info/sct",
+                                      "code": "1162481000168104",
+                                      "display": "Hydrocortisone (Apohealth)",
+                                    },
+                                  ],
+                                "text": "Hydrocortisone 2.5% Cream (Apohealth)",
+                              },
+                            "extension":
+                              [
+                                {
+                                  "url": "http://hl7.org.au/fhir/StructureDefinition/medication-generic-name",
+                                  "valueString": "Hydrocortisone",
+                                },
+                                {
+                                  "url": "http://hl7.org.au/fhir/StructureDefinition/medication-strength",
+                                  "valueString": "2.5%",
+                                },
+                                {
+                                  "url": "http://digitalhealth.gov.au/fhir/cc/StructureDefinition/medication-formula-string",
+                                  "valueString": "Hydrocortisone 2.5% in aqueous cream base, 100g",
+                                },
+                                {
+                                  "url": "http://digitalhealth.gov.au/fhir/cc/StructureDefinition/medication-additional-therapeutic-good-detail-string",
+                                  "valueString": "White, unscented cream supplied in a 100g squeeze tube",
+                                },
+                              ],
+                            "manufacturer":
+                              {
+                                "identifier":
+                                  {
+                                    "system": "http://pbs.gov.au/code/manufacturer",
+                                    "value": "AB",
+                                  },
+                              },
+                            "form":
+                              {
+                                "coding":
+                                  [
+                                    {
+                                      "system": "http://snomed.info/sct",
+                                      "code": "421628006",
+                                      "display": "Cream",
+                                    },
+                                  ],
+                              },
+                          },
+                        ],
+                      "identifier":
+                        [
+                          {
+                            "type":
+                              {
+                                "coding":
+                                  [
+                                    {
+                                      "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+                                      "code": "LPN",
+                                      "display": "Local Prescription Number",
+                                    },
+                                  ],
+                              },
+                            "assigner": { "display": "Not specified" },
+                            "system": "urn:oid:1.2.36.1.2001.1005.52",
+                            "value": "RX2024041501",
+                          },
+                          {
+                            "type": { "text": "Document Identifier" },
+                            "system": "http://hospital.example.org/documents",
+                            "value": "DOC-2026-00123",
+                          },
+                          {
+                            "type": { "text": "Set Identifier" },
+                            "system": "http://hospital.example.org/medication-set",
+                            "value": "SET-2026-45678",
+                          },
+                        ],
+                      "subject":
+                        {
+                          "identifier":
+                            {
+                              "type":
+                                {
+                                  "coding":
+                                    [
+                                      {
+                                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                                        "code": "NI",
+                                      },
+                                    ],
+                                },
+                              "system": "http://ns.electronichealth.net.au/id/hi/ihi/1.0",
+                              "value": "8003608833357361",
+                            },
+                          "display": "Example Patient",
+                        },
+                      "requester":
+                        {
+                          "identifier":
+                            {
+                              "system": "http://ns.electronichealth.net.au/id/hi/hpii/1.0",
+                              "value": "8003619900015717",
+                            },
+                          "display": "Dr. Example Prescriber",
+                        },
+                      "reasonCode":
+                        [
+                          {
+                            "text": "Eczema - localised inflammatory skin condition",
+                          },
+                        ],
+                      "note":
+                        [
+                          {
+                            "text": "Extemporaneous preparation required. No commercially available equivalent.",
+                          },
+                        ],
+                      "dosageInstruction":
+                        [
+                          {
+                            "route":
+                              {
+                                "coding":
+                                  [
+                                    {
+                                      "system": "http://snomed.info/sct",
+                                      "code": "6064005",
+                                      "display": "Topical route",
+                                    },
+                                  ],
+                              },
+                            "text": "Apply a thin layer to the affected area twice daily",
+                          },
+                        ],
+                      "dispenseRequest":
+                        {
+                          "validityPeriod":
+                            { "start": "2026-05-15", "end": "2027-05-15" },
+                          "quantity":
+                            {
+                              "extension":
+                                [
+                                  {
+                                    "url": "http://digitalhealth.gov.au/fhir/cc/StructureDefinition/medicationdispense-quantity-description",
+                                    "valueString": "100g tube (1 month supply)",
+                                  },
+                                ],
+                            },
+                          "numberOfRepeatsAllowed": 5,
+                          "dispenseInterval":
+                            {
+                              "value": 1,
+                              "code": "mo",
+                              "system": "http://unitsofmeasure.org",
+                            },
+                        },
+                      "substitution": { "allowedBoolean": false },
+                      "status": "active",
+                      "intent": "plan",
+                      "medicationReference":
+                        { "reference": "#medication-inline-1" },
+                      "authoredOn": "2026-05-15",
+                    }
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        default:
+          $ref: "#/components/responses/OperationOutcomeError"
+
+components:
+  parameters:
+    Authorization:
+      name: Authorization
+      in: header
+      required: true
+      description: Bearer token for API authentication
+      schema:
+        type: string
+        example: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    MHRClientUserId:
+      name: MHR-Client-User-Id
+      in: header
+      required: true
+      description: User identifier for the client performing the request.
+      schema:
+        type: string
+        example: "user-12345"
+    MHRClientIdType:
+      name: MHR-Client-Id-Type
+      in: header
+      required: true
+      description: Type of the client user identifier
+      schema:
+        type: string
+        example: "HPIO"
+    MHRClientUsername:
+      name: MHR-Client-Username
+      in: header
+      required: true
+      description: Username or display name of the client user.
+      schema:
+        type: string
+        example: "Dr. John Smith"
+
+    PatientIdentifier:
+      name: patient.identifier
+      in: query
+      required: true
+      description: Patient IHI in system|value form. If patient.identifier is the only value produced, that will result in a list of Medication Requests.
+      schema:
+        type: string
+        example: "http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068"
+    Identifier:
+      name: identifier
+      in: query
+      description: Business identifier for the MedicationRequest (e.g., Prescription Document Identifier) in system|value form. If client supplies other identifiers which are not in RLS, the request is still valid but it will not return the document as it is not indexed in RLS.
+      schema:
+        type: string
+        example: "http://hospital.example.org/documents|DOC-2026-00123"
+    AuthoredOn:
+      name: authoredon
+      in: query
+      description: Date search bound. Repeat this parameter for a lower and upper bound. Only to be used in retrieving a list of Medication Requests
+      style: form
+      explode: true
+      schema:
+        type: array
+        minItems: 1
+        maxItems: 2
+        example: [ge2026-01-01, lt2026-06-01]
+        items:
+          type: string
+          pattern: "^(gt|lt|ge|le)?[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    Count:
+      name: _count
+      in: query
+      description: Requested page size for paginated results. When specified with _offset, enables pagination of search results. Default is 20, maximum is 100.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Offset:
+      name: _offset
+      in: query
+      description: Zero-based index of the first result in a set of query results
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    Accept:
+      name: Accept
+      in: header
+      required: false
+      description: Optional. Only application/fhir+json is produced.
+      schema:
+        type: string
+        enum: [application/fhir+json]
+        default: application/fhir+json
+    ContentType:
+      name: Content-Type
+      in: header
+      required: true
+      description: Request body media type. Only application/fhir+json is accepted; anything else returns 415.
+      schema:
+        type: string
+        enum: [application/fhir+json]
+        default: application/fhir+json
+    XRequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      description: Optional client-generated correlation id. The server echoes it in the X-Request-Id response header, or generates one if absent, and logs it for tracing and support.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 128
+        pattern: "^[A-Za-z0-9._-]+$"
+        example: "c2f1a7e4-5b0d-4f3e-8a6b-9d2e7c1f0a34"
+  responses:
+    BadRequest:
+      description: Malformed request, invalid search or FHIR validation failure.
+      content:
+        application/fhir+json:
+          schema:
+            $ref: "#/components/schemas/OperationOutcome"
+          example:
+            {
+              "resourceType": "OperationOutcome",
+              "issue":
+                [
+                  {
+                    "severity": "error",
+                    "code": "MHR_ERROR_001",
+                    "details": { "text": "Request payload is malformed" },
+                  },
+                ],
+            }
+    Unauthorized:
+      description: Authentication is required
+      content:
+        application/fhir+json:
+          schema:
+            $ref: "#/components/schemas/OperationOutcome"
+          example:
+            {
+              "resourceType": "OperationOutcome",
+              "issue":
+                [
+                  {
+                    "severity": "error",
+                    "code": "MHR_ERROR_002",
+                    "details": { "text": "Authentication is required" },
+                  },
+                ],
+            }
+    Forbidden:
+      description: Authenticated caller is not authorised for the requested data
+      content:
+        application/fhir+json:
+          schema:
+            $ref: "#/components/schemas/OperationOutcome"
+          example:
+            {
+              "resourceType": "OperationOutcome",
+              "issue":
+                [
+                  {
+                    "severity": "error",
+                    "code": "MHR_ERROR_003",
+                    "details": { "text": "Not authorised for requested data" },
+                  },
+                ],
+            }
+    NotFound:
+      description: Resource or endpoint not found
+      content:
+        application/fhir+json:
+          schema:
+            $ref: "#/components/schemas/OperationOutcome"
+          example:
+            {
+              "resourceType": "OperationOutcome",
+              "issue":
+                [
+                  {
+                    "severity": "error",
+                    "code": "MHR_ERROR_004",
+                    "details": { "text": "Resource not found" },
+                  },
+                ],
+            }
+    TooManyRequests:
+      description: Rate limit exceeded
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            minimum: 0
+      content:
+        application/fhir+json:
+          schema:
+            $ref: "#/components/schemas/OperationOutcome"
+          example:
+            {
+              "resourceType": "OperationOutcome",
+              "issue":
+                [
+                  {
+                    "severity": "error",
+                    "code": "MHR_ERROR_XXX",
+                    "details": { "text": "Error occured" },
+                  },
+                ],
+            }
+    OperationOutcomeError:
+      description: Default
+      content:
+        application/fhir+json:
+          schema:
+            $ref: "#/components/schemas/OperationOutcome"
+          example:
+            {
+              "resourceType": "OperationOutcome",
+              "issue":
+                [
+                  {
+                    "severity": "error",
+                    "code": "MHR_ERROR_XXX",
+                    "details": { "text": "Error occured" },
+                  },
+                ],
+            }
+
+  schemas:
+    Resource:
+      type: object
+      required: [resourceType]
+      properties:
+        resourceType:
+          type: string
+      additionalProperties: true
+
+    MedicationRequest:
+      allOf:
+        - $ref: "#/components/schemas/Resource"
+        - type: object
+          description: |
+            FHIR R4 MedicationRequest. Full cardinality, terminology and
+            invariant validation is performed by the selected FHIR profile validator.
+          required: [resourceType, status, intent, subject]
+          properties:
+            resourceType:
+              const: MedicationRequest
+            contained:
+              type: array
+              items:
+                $ref: "#/components/schemas/Resource"
+            identifier:
+              type: array
+              items:
+                $ref: "#/components/schemas/Identifier"
+            status:
+              type: string
+              enum:
+                [
+                  active,
+                  on-hold,
+                  cancelled,
+                  completed,
+                  entered-in-error,
+                  stopped,
+                  draft,
+                  unknown,
+                ]
+            intent:
+              type: string
+              enum:
+                [
+                  proposal,
+                  plan,
+                  order,
+                  original-order,
+                  reflex-order,
+                  filler-order,
+                  instance-order,
+                  option,
+                ]
+            medicationCodeableConcept:
+              $ref: "#/components/schemas/CodeableConcept"
+            medicationReference:
+              $ref: "#/components/schemas/Reference"
+            subject:
+              $ref: "#/components/schemas/Reference"
+            authoredOn:
+              oneOf:
+                - type: string
+                  format: date
+                - type: string
+                  format: date-time
+            requester:
+              $ref: "#/components/schemas/Reference"
+            reasonCode:
+              type: array
+              items:
+                $ref: "#/components/schemas/CodeableConcept"
+            reasonReference:
+              type: array
+              items:
+                $ref: "#/components/schemas/Reference"
+            note:
+              type: array
+              items:
+                type: object
+                properties:
+                  text:
+                    type: string
+                required: [text]
+                additionalProperties: true
+            dosageInstruction:
+              type: array
+              items:
+                type: object
+                additionalProperties: true
+            dispenseRequest:
+              type: object
+              additionalProperties: true
+            substitution:
+              type: object
+              additionalProperties: true
+          additionalProperties: true
+
+    Identifier:
+      type: object
+      properties:
+        system:
+          type: string
+          format: uri
+        value:
+          type: string
+        type:
+          $ref: "#/components/schemas/CodeableConcept"
+      additionalProperties: true
+
+    Reference:
+      type: object
+      properties:
+        reference:
+          type: string
+        type:
+          type: string
+        identifier:
+          $ref: "#/components/schemas/Identifier"
+        display:
+          type: string
+      additionalProperties: true
+
+    Coding:
+      type: object
+      properties:
+        system:
+          type: string
+          format: uri
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+      additionalProperties: true
+
+    CodeableConcept:
+      type: object
+      properties:
+        coding:
+          type: array
+          items:
+            $ref: "#/components/schemas/Coding"
+        text:
+          type: string
+      additionalProperties: true
+
+    OperationOutcome:
+      type: object
+      required: [resourceType, issue]
+      properties:
+        resourceType:
+          const: OperationOutcome
+        issue:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [severity, code]
+            properties:
+              severity:
+                type: string
+                enum: [fatal, error, warning, information]
+              code:
+                type: string
+              details:
+                $ref: "#/components/schemas/CodeableConcept"
+              diagnostics:
+                type: string
+              location:
+                type: array
+                items:
+                  type: string
+              expression:
+                type: array
+                items:
+                  type: string
+            additionalProperties: true
+      additionalProperties: false
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []

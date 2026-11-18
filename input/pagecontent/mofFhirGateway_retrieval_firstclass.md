@@ -99,7 +99,7 @@ This **SHALL** take the form of `<system>|<value>` where:
 An example usage is:
 
 ```HTTP
-GET /<ResourceType>?identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|DOC-2026-00123
+GET /<ResourceType>?identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081
 ```
 
 ##### Parameter: `_count`
