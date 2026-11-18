@@ -61,8 +61,8 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * authoredOn = "2026-01-12"
 
 * requester.identifier.system = "http://ns.electronichealth.net.au/id/hi/hpii/1.0"
-* requester.identifier.value = "8003619900041243"
-* requester.display = "Dr. Jane Smith"
+* requester.identifier.value = "8003618233389278"
+* requester.display = "Dr. Frank Devine"
 
 * reasonCode.text = "Hyperlipidaemia"
 
@@ -125,8 +125,8 @@ Description: "Revision of medicationrequest-lipitor-example-1 that supersedes it
 * authoredOn = "2026-01-12"
 
 * requester.identifier.system = "http://ns.electronichealth.net.au/id/hi/hpii/1.0"
-* requester.identifier.value = "8003619900041243"
-* requester.display = "Dr. Jane Smith"
+* requester.identifier.value = "8003618233389278"
+* requester.display = "Dr. Frank Devine"
 
 * reasonCode.text = "Hyperlipidaemia"
 

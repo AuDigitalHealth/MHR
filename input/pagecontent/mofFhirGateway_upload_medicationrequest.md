@@ -18,9 +18,9 @@ Authorization: Bearer <JWT-token>
 Content-Type: application/fhir+json
 Accept: application/fhir+json
 X-Request-Id: c2f1a7e4-5b0d-4f3e-8a6b-9d2e7c1f0a34
-MHR-Client-User-Id: 8003619900015147
+MHR-Client-User-Id: 8003618233389278
 MHR-Client-Id-Type: HPIO
-MHR-Client-Username: Dr. John Smith
+MHR-Client-Username: Dr. Frank Devine
 ```
 
 {% fragment MedicationRequest/medicationrequest-lipitor-example-1 JSON %}
@@ -76,9 +76,9 @@ Authorization: Bearer <JWT-token>
 Content-Type: application/fhir+json
 Accept: application/fhir+json
 X-Request-Id: 7a9d2c1e-4f6b-4a0d-9c3e-1b8f5e2d6a90
-MHR-Client-User-Id: 8003619900015147
+MHR-Client-User-Id: 8003618233389278
 MHR-Client-Id-Type: HPIO
-MHR-Client-Username: Dr. John Smith
+MHR-Client-Username: Dr. Frank Devine
 ```
 
 {% fragment MedicationRequest/medicationrequest-lipitor-example-2 JSON %}
