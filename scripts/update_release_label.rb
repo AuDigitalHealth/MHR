@@ -12,14 +12,15 @@ commit_hash = `git -C "#{ROOT_DIR}" rev-parse --short HEAD`.strip
 abort('Failed to determine the current git commit hash.') if commit_hash.empty?
 
 config_contents = CONFIG_PATH.read
+
+unless config_contents.match?(/^releaseLabel:.*$/)
+  abort("Could not find a 'releaseLabel:' line in #{CONFIG_PATH}.")
+end
+
 updated_contents = config_contents.sub(
   /^releaseLabel:.*$/,
   "releaseLabel: ci-build (#{commit_hash})"
 )
-
-if updated_contents == config_contents
-  abort("Could not find a 'releaseLabel:' line in #{CONFIG_PATH}.")
-end
 
 CONFIG_PATH.write(updated_contents)
 puts "Updated releaseLabel to ci-build (#{commit_hash}) in #{CONFIG_PATH}"
