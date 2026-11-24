@@ -30,7 +30,7 @@ This guide is divided into several pages which are listed at the top of each pag
   - [Deletion Interfaces](mofFhirGateway_deletion.html): This page provides details on the deletion interfaces for the MHR FHIR services.
 - [Conformance](conformance.html): This page describes the set of rules to claim conformance to this guide including capability statements and actor definitions.
 - [Guidance](guidance.html): This page provides implementation guidance and best practices for using the MHR FHIR IG.
-- [Security and Privacy](security-and-privacy.html): This page provides Security requirements including TLS encryption standards, FHIR communications security, and privacy obligations for MHR implementations.
+- [Security and Privacy](security-and-privacy.html): This page provides security requirements including TLS encryption standards, FHIR communications security, and privacy obligations for MHR implementations.
 - [FHIR Artefacts](artifacts.html): These pages provide detailed descriptions and formal definitions for all the FHIR artefacts defined in this guide.
   - [Artifacts Summary](artifacts.html): This page provides a comprehensive summary of all FHIR artifacts defined in this implementation guide including profiles, extensions, terminology, and other conformance resources.
   - [Actors](actors.html): This page defines the MHR actors.
@@ -51,7 +51,7 @@ The primary aim of this implementation guide is to support implementers integrat
 
 This document describes specific system behaviours such as obligations, API HTTP response codes, and search parameters. Other system behavioural requirements such as the presentation of information and user experience are managed separately and must be met before systems can be assessed for conformance and granted access to MHR FHIR APIs.
 
-Reference has been made to International and Australian Standards, and to Standards from HL7. The following standards are referred to in the text in such a way that some or all of its content constitutes requirements for the purposes of this specification:
+Reference has been made to international and Australian Standards, and to Standards from HL7. The following standards are referred to in the text in such a way that some or all of its content constitutes requirements for the purposes of this specification:
 
 * [FHIR, Release 4 (v{{ site.data.fhir.version }}) [HL7FHIR4]](#HL7FHIR4)
 * [Australian Base Profiles Implementation Guide [HL7AUBIG]](#HL7AUBIG)
