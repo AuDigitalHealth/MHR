@@ -66,7 +66,7 @@ Content-Type: application/fhir+json
 
 ### Updating (superseding) a MedicationRequest
 
-A client revises a previously uploaded MedicationRequest using the common supersede pattern described in [Upload first-class resource interface](mofFhirGateway_upload_firstclass.html#updating-superseding-an-existing-resource). The request is addressed to the MedicationRequest being superseded using its current `identifier[InformationInstanceIdentifier]`, and the submitted body carries a new `identifier[InformationInstanceIdentifier]` value while keeping the same `identifier[InformationSetIdentifier]`.
+A client revises a previously uploaded MedicationRequest using the common supersede pattern described in [Upload first-class resource interface](mofFhirGateway_upload_firstclass.html#upload-process-for-superseding-an-existing-first-class-fhir-resources). The request is addressed to the MedicationRequest being superseded using its current `identifier[InformationInstanceIdentifier]`, and the submitted body carries a new `identifier[InformationInstanceIdentifier]` value while keeping the same `identifier[InformationSetIdentifier]`.
 
 For example, the following request supersedes the MedicationRequest created in the example above:
 
