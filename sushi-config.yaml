@@ -7,11 +7,11 @@ title: My Health Record FHIR Implementation Guide
 description: An Implementation Guide that describes the new FHIR capabilities added to the My Health Record system by the MHRonFHIR project. It also provides a detailed guidance for systems wanting to connect to the My Health Record system using the newly introduced FHIR APIs.
 
 status: draft # draft | active | retired | unknown
-releaseLabel: ci-build (54adaa8)
+releaseLabel: ci-build (c435ccc)
 experimental: false
 
-version: 26.0.0-alpha.4
-date: 2024-11-23
+version: 26.0.0-alpha.5
+date: 2024-12-07
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 language: en
 
