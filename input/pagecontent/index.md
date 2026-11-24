@@ -37,17 +37,17 @@ This guide is divided into several pages which are listed at the top of each pag
   - [Capability Statements](capability-statements.html): This page defines the expected FHIR capabilities of MHR actors.
   - [Profiles and Extensions](profiles-and-extensions.html): This page lists the FHIR profiles and extensions that are defined in this guide.
   - [Search Parameters](search-parameters.html): This page lists the FHIR search parameters that are defined in this guide.
-  - [Terminology](terminology.html): This page lists the FHIR terminology that are defined in this guide.
+  - [Terminology](terminology.html): This page lists the FHIR terminology artefacts that are defined in this guide.
 - [Examples](examples.html): This page lists the sample instances of FHIR resources conforming to the FHIR profiles defined in this guide.
 - Support: This section provides support resources for implementers.
   - [Known Issues](known-issues.html): This page lists known issues with this specification at the time of publishing along with their descriptions.
-  - [Downloads](downloads.html): This page provides links to downloadable artefacts including the Agency FHIR NPM package.
+  - [Downloads](downloads.html): This page provides links to downloadable artefacts including the FHIR NPM package.
 - [Change Log](changelog.html): This page documents the version history and changes made to this implementation guide across different releases.
 - [License and Legal](legal.html): This page lists the licensing, copyright, and disclaimers under which this guide is issued.
 
 ### Document purpose and scope
 
-The primary aim of this implementation guide is to support implementers integrating with the MHR services using F[FHIR, Release 4 (v{{ site.data.fhir.version }}) [HL7FHIR4]](#HL7FHIR4). It provides the technical specifications, FHIR profiles, and terminology definitions required for healthcare provider data exchange through MHR FHIR APIs.
+The primary aim of this implementation guide is to support implementers integrating with the MHR services using [FHIR, Release 4 (v{{ site.data.fhir.version }}) [HL7FHIR4]](#HL7FHIR4). It provides the technical specifications, FHIR profiles, and terminology definitions required for healthcare provider data exchange through MHR FHIR APIs.
 
 This document describes specific system behaviours such as obligations, API HTTP response codes, and search parameters. Other system behavioural requirements such as the presentation of information and user experience are managed separately and must be met before systems can be assessed for conformance and granted access to MHR FHIR APIs.
 
