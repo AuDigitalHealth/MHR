@@ -34,9 +34,13 @@ The resource StructureDefinition/mhr-medicationrequest could usefully have an OI
 The resource StructureDefinition/mhr-medication could usefully have an OID assigned%
 The resource ActorDefinition/mhr-fhir-client could usefully have an OID assigned%
 The resource ActorDefinition/mhr-fhir-apigateway could usefully have an OID assigned%
-The resource CapabilityStatement/mhr-cs-client could usefully have an OID assigned%
-The resource CapabilityStatement/mhr-cs-gateway could usefully have an OID assigned%
+The resource CapabilityStatement/mhr-fhir-gateway-requester-cs could usefully have an OID assigned%
+The resource CapabilityStatement/mhr-fhir-gateway-responder-cs could usefully have an OID assigned%
 The resource StructureDefinition/mhr-medication could usefully have an OID assigned%
+The resource ActorDefinition/mhr-fhir-gateway-requester could usefully have an OID assigned%
+The resource ActorDefinition/mhr-fhir-gateway-responder could usefully have an OID assigned%
+The resource StructureDefinition/mhr-informationinstanceidentifier could usefully have an OID assigned%
+The resource StructureDefinition/mhr-informationsetidentifier could usefully have an OID assigned%
 
 # Inherited from FHIR standard
 Reference to deprecated ValueSet http://hl7.org/fhir/5.0/ValueSet/jurisdiction|5.0.0
