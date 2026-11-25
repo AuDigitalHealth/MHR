@@ -4,7 +4,7 @@
 
 **~~ Under development ~~**
 
-This Implementation Guide (IG) defines how a My Health Record (MHR) FHIR Client interacts with an MHR FHIR API Gateway, specifying the expected behaviours for each.
+This Implementation Guide (IG) defines how a My Health Record (MHR) FHIR Client interacts with the MHR FHIR API Gateway, specifying the expected behaviours for each.
 
 The capability statements in this IG set out the minimum operations and behaviours that conformant implementations must support.
 
@@ -27,7 +27,7 @@ This guide is divided into several pages which are listed at the top of each pag
   - [Upload Interfaces](mofFhirGateway_upload.html): This page provides details on the upload interfaces for the MHR FHIR services.
   - [Discovery Interfaces](mofFhirGateway_discovery.html): This page provides details on the discovery interfaces for the MHR FHIR services.
   - [Retrieval Interfaces](mofFhirGateway_retrieval.html): This page provides details on the retrieval interfaces for the MHR FHIR services.
-  - [Deletion Interfaces](mofFhirGateway_deletion.html): This page provides details on the deletion interfaces for the MHR FHIR services.
+  - [Removal Interfaces](mofFhirGateway_deletion.html): This page provides details on the logical removal interfaces for MHR content and clarifies that CRUD deletion is not part of the supported API surface.
 - [Conformance](conformance.html): This page describes the set of rules to claim conformance to this guide including capability statements and actor definitions.
 - [Guidance](guidance.html): This page provides implementation guidance and best practices for using the MHR FHIR IG.
 - [Security and Privacy](security-and-privacy.html): This page provides security requirements including TLS encryption standards, FHIR communications security, and privacy obligations for MHR implementations.
