@@ -28,7 +28,7 @@ Additional search parameters for MedicationDispense include:
 The following below illustrates an example of a GET request to retrieve a list of all available MedicationDispense resources for a specific patient.
 
 ```HTTP
-GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068
+GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361
 ```
 
 > **TBD** What should happen if a date range is not provided? Return all matching resources, or default to the past 'n' months.
@@ -38,7 +38,7 @@ GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/
 The following below illustrates an example of a GET request to retrieve a list of MedicationDispense resources for the same patient, that were handed over between the date range of 1 January 2026 and 1 June 2026.
 
 ```HTTP
-GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
+GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
                         &whenhandedover=ge2026-01-01
                         &whenhandedover=lt2026-06-01
 ```
@@ -48,7 +48,7 @@ GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/
 The client can also request the matching MedicationRequest resources that authorised each returned MedicationDispense, using the `_include=MedicationDispense:prescription` search parameter.
 
 ```HTTP
-GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
+GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
                         &whenhandedover=ge2026-01-01
                         &whenhandedover=lt2026-06-01
                         &_include=MedicationDispense:prescription

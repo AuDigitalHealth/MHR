@@ -95,7 +95,7 @@ This **SHALL** take the form of `<system>|<value>` where:
 An example usage is: 
 
 ```HTTP
-GET /<ResourceType>?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608333647261
+GET /<ResourceType>?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361
 ```
 
 ##### Parameter: `_include`

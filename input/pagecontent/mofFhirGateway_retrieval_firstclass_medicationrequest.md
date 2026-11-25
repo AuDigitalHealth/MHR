@@ -17,7 +17,7 @@ This page describes retrieval of a MedicationRequest first-class resource by its
 The `identifier` parameter value is the Information Instance Identifier (system `http://ns.electronichealth.net.au/id/information-instance-identifier`) of the MedicationRequest to retrieve, as defined by the [MHR_MedicationRequest](StructureDefinition-mhr-medicationrequest.html) profile.
 
 ```HTTP
-GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
+GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
                         &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.123367005984557655564743516
 
 Authorization: Bearer <JWT-token>
@@ -46,7 +46,7 @@ The `authoredon` parameter **MAY** be repeated, up to a maximum of two occurrenc
 An example usage bounding the authored date between 1 January 2026 and 1 June 2026 is:
 
 ```HTTP
-GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
+GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
                         &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081
                         &authoredon=ge2026-01-01
                         &authoredon=lt2026-06-01
@@ -55,7 +55,7 @@ GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/h
 An example usage retrieving MedicationRequest resources authored on or after 1 January 2026 (lower bound only) is:
 
 ```HTTP
-GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
+GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
                         &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081
                         &authoredon=ge2026-01-01
 ```
@@ -63,7 +63,7 @@ GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/h
 An example usage retrieving MedicationRequest resources authored before 1 June 2026 (upper bound only) is:
 
 ```HTTP
-GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
+GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
                         &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081
                         &authoredon=lt2026-06-01
 ```
@@ -86,7 +86,7 @@ When a MedicationRequest matching the specified patient identifier and document 
   "link": [
     {
       "relation": "self",
-      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
+      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
     }
   ],
   "entry": [
@@ -129,7 +129,7 @@ When a MedicationRequest matching the specified patient identifier and document 
   "link": [
     {
       "relation": "self",
-      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
+      "url": "http://<baseUrl>/MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361&identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081&authoredon=ge2026-01-01&authoredon=lt2026-06-01"
     }
   ]
 }

@@ -28,7 +28,7 @@ Additional search parameters for MedicationRequest include:
 The following below illustrates an example of a GET request to retrieve a list of all available MedicationRequest resources for a specific patient.
 
 ```HTTP
-GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
+GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
 ```
 
 > **TBD** What should happen if a date range is not provided? Return all matching resources, or default to the past 'n' months.
@@ -38,7 +38,7 @@ GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/h
 The following below illustrates an example of a GET request to retrieve a list of MedicationRequest resources for the same patient, that were authored between the date range of 1 January 2026 and 1 June 2026.
 
 ```HTTP
-GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003609900420068 
+GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
                         &authoredon=ge2026-01-01
                         &authoredon=lt2026-06-01
 ```
