@@ -4,3 +4,6 @@
 Multiple profiles present on element Patient.identifier. Base element type will be used instead of any profiles.
 Multiple profiles present on element Patient.address. Base element type will be used instead of any profiles.
 Multiple profiles present on element MedicationRequest.identifier. Base element type will be used instead of any profiles.
+
+# === Information about the use of standard CapabilityStatementExpectation extension in additional contexts to fully express intended capabilities; see FHIR-12419. ===
+This element does not match any known slice defined in the profile http://hl7.org/fhir/StructureDefinition/capabilitystatement-search-parameter-combination|5.4.0 (this may not be a problem, but you should check that it's not intended to match a slice)
