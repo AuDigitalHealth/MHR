@@ -3,7 +3,8 @@ InstanceOf: OperationDefinition
 Title: "Remove Document"
 Usage: #definition
 
-* name = "Remove_Document"
+* url = "http://digitalhealth.gov.au/fhir/mhr/OperationDefinition/remove-document"
+* name = "remove-document"
 * title = "Remove Document"
 * status = #draft
 * kind = #operation

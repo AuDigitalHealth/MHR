@@ -100,8 +100,8 @@ pages:
           title: Get MedicationRequest
         mofFhirGateway_retrieval_firstclass_medicationdispense.md:
           title: Get MedicationDispense
-    mofFhirGateway_deletion.md:
-      title: Deletion Interfaces
+    mofFhirGateway_removal.md:
+      title: Logical Removal Interfaces
     header-requirements.md:
       title: HTTP Header Requirements
   conformance.md:
@@ -192,7 +192,7 @@ menu:
     Upload Interfaces: mofFhirGateway_upload.html
     Discovery Interfaces: mofFhirGateway_discovery.html
     Retrieval Interfaces: mofFhirGateway_retrieval.html
-    Deletion Interfaces: mofFhirGateway_deletion.html
+    Logical Removal Interfaces: mofFhirGateway_removal.html
   Conformance: conformance.html
   Guidance: guidance.html
   Security and Privacy: security-and-privacy.html

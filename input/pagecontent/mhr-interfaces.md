@@ -5,4 +5,4 @@ The supported services allow authorised clients to upload new clinical documents
 - [Upload Interfaces](mofFhirGateway_upload.html) - covering the submission of new clinical documents and individual resources to My Health Record as well as the superseding of existing content
 - [Discovery Interfaces](mofFhirGateway_discovery.html) - covering the discovery of clinical documents and individual resources available for a patient
 - [Retrieval Interfaces](mofFhirGateway_retrieval.html) - covering the retrieval of specific clinical documents and individual resources for a patient
-- [Removal Interfaces](mofFhirGateway_deletion.html) - covering patient-directed logical removal or hiding of selected content from discovery and viewing, rather than CRUD deletion of stored records
+- [Logical Removal Interfaces](mofFhirGateway_removal.html) - covering patient-directed logical removal or hiding of selected content from discovery and viewing, rather than CRUD deletion of stored records

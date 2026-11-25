@@ -46,10 +46,24 @@ All errors are returned as an OperationOutcome.
 * rest.security.extension[0].valueCode = #SHALL
 
 // =======================================================================================================================================
+// Patient resource operations
+// =======================================================================================================================================
+
+* rest.resource[0].type = #Patient
+* rest.resource[=].documentation = "The patient endpoint exposes the `remove-document` custom operation used to logically hide a specific document from ordinary discovery and viewing for the nominated patient. This is a logical removal operation; it does not perform a standard CRUD delete."
+* rest.resource[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].extension[0].valueCode = #SHALL
+* rest.resource[=].operation[0].name = "remove-document"
+* rest.resource[=].operation[=].definition = "http://digitalhealth.gov.au/fhir/mhr/OperationDefinition/remove-document"
+* rest.resource[=].operation[=].documentation = "Logically remove a document from normal discovery and viewing for the specified patient, without performing a permanent CRUD delete. Requires a Parameters resource containing the patient IHI, document identifier, and removal reason."
+* rest.resource[=].operation[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].operation[=].extension[0].valueCode = #SHALL
+
+// =======================================================================================================================================
 // MedicationRequest resource interactions
 // =======================================================================================================================================
 
-* rest.resource[0].type = #MedicationRequest
+* rest.resource[+].type = #MedicationRequest
 
 // only supports GET search interactions
 * rest.resource[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-search-mode"

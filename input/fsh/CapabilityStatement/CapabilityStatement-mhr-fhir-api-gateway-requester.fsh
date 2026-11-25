@@ -37,10 +37,24 @@ The requester **SHALL** process error responses returned as an OperationOutcome
 * rest.security.extension[0].valueCode = #SHALL
 
 // =======================================================================================================================================
+// Patient resource operations
+// =======================================================================================================================================
+
+* rest.resource[0].type = #Patient
+* rest.resource[=].documentation = "The requester is expected to support invocation of the `remove-document` custom operation on the Patient endpoint to logically hide a document from ordinary discovery and viewing for the specified patient."
+* rest.resource[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].extension[0].valueCode = #SHALL
+* rest.resource[=].operation[0].name = "remove-document"
+* rest.resource[=].operation[=].definition = "http://digitalhealth.gov.au/fhir/mhr/OperationDefinition/remove-document"
+* rest.resource[=].operation[=].documentation = "Invoke the patient-level `remove-document` operation by posting a Parameters resource with the patient IHI, document identifier, and removal reason."
+* rest.resource[=].operation[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].operation[=].extension[0].valueCode = #SHALL
+
+// =======================================================================================================================================
 // MedicationRequest resource interactions
 // =======================================================================================================================================
 
-* rest.resource[0].type = #MedicationRequest
+* rest.resource[+].type = #MedicationRequest
 
 // only uses GET search interactions
 * rest.resource[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-search-mode"

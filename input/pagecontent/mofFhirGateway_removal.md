@@ -4,7 +4,7 @@
 
 This page describes the MHR logical removal pattern for hiding an existing item from ordinary discovery and viewing rather than performing a permanent CRUD-style delete.
 
-This distinction is important: the MHR API does not presently expose a standard FHIR `DELETE` operation for stored clinical content as a general-purpose data-removal feature. Instead, "removal" is mediated by a custom FHIR operation on the Patient endpoint, using a `Parameters` resource in the request body.
+This distinction is important: the MHR API does not presently expose a standard FHIR `DELETE` operation for stored clinical content as a general-purpose data-removal feature. Instead, "removal" is mediated by a custom FHIR operation on the Patient endpoint, using a `Parameters` resource in the request body. This is a logical removal / concealment capability and is not to be interpreted as CRUD delete semantics.
 
 ### Scope and out-of-scope behaviour
 
@@ -13,6 +13,8 @@ The supported removal feature is intentionally narrow and is limited to a logica
 ### Operation pattern
 
 The current MHR operation pattern is a custom operation named `$remove-document`, invoked on the Patient endpoint. The operation is not a standard FHIR resource-level `DELETE`; it is a patient-scoped action that identifies the target document or resource to be hidden from normal discovery and display.
+
+This capability is exposed in the MHR API Gateway CapabilityStatement as a Patient resource operation, with the canonical definition URL `http://digitalhealth.gov.au/fhir/mhr/OperationDefinition/remove-document`.
 
 Refer to the [Remove Document OperationDefinition](OperationDefinition-remove-document.html) for full details of the operation's parameters, constraints, and expected behaviour.
 
