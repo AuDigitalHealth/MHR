@@ -177,6 +177,8 @@ parameters:
   - http://digitalhealth.gov.au/fhir/cc/StructureDefinition/dob-calc-from-age
   - https://healthterminologies.gov.au/fhir/CodeSystem/composition-section-codes
   - https://healthterminologies.gov.au/fhir/ValueSet/composition-section-codes
+  - http://digitalhealth.gov.au/fhir/cc/CodeSystem/documentreference-removal-reason-cs
+  - http://digitalhealth.gov.au/fhir/cc/ValueSet/documentreference-removal-reason-vs
 #
 # ╭────────────────────────────────────────────menu.xml────────────────────────────────────────────╮
 # │ The menu property will be used to generate the input/menu.xml file. The menu is represented    │
