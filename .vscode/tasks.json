@@ -40,7 +40,7 @@
     {
       "type": "shell",
       "label": "Run _genonce.sh with builtin sushi support",
-      "command": "export PATH=\"$(npm config get prefix)/bin:$(npm config get prefix):$PATH\" && bash _genonce.sh",
+      "command": "export PATH=\"$(npm config get prefix)/bin:$(npm config get prefix):$PATH\" && bash ../ig-publisher-scripts/_genonce.sh",
       "group": "build",
       "problemMatcher": []
     },
