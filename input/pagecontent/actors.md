@@ -1,6 +1,6 @@
-This page defines the system actors involved in the initial MHR FHIR API Gatewayinteractions.
+This page defines the system actors involved in the initial MHR FHIR API Gateway interactions.
 
-### MMHR FHIR API Gateway Requester
+### MHR FHIR API Gateway Requester
 
 An external client system that initiates authorised requests to discover, retrieve, or submit clinical content through the MHR FHIR API Gateway.
 
