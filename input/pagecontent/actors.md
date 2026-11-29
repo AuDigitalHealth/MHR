@@ -4,11 +4,11 @@ This page defines the system actors involved in the initial MHR FHIR API Gateway
 
 An external client system that initiates authorised requests to discover, retrieve, or submit clinical content through the MHR FHIR API Gateway.
 
-See the [MHR FHIR API Gateway RequesterActorDefinition](ActorDefinition-mhr-fhir-gateway-requester.html).
+See the [MHR FHIR API Gateway Requester ActorDefinition](ActorDefinition-mhr-fhir-gateway-requester.html).
 
 ### MHR FHIR API Gateway Responder
 
-My Health Record's (MHR) external-facing API that accepts client requests, applies the API's validation and authorisation requirements, and coordinates processing with internal services.
+My Health Record's (MHR) external-facing API system that accepts client requests, applies the API's validation and authorisation requirements, and coordinates processing with internal services.
 
 See the [MHR FHIR API Gateway Responder ActorDefinition](ActorDefinition-mhr-fhir-gateway-responder.html).
 
