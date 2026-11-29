@@ -6,8 +6,8 @@ Profile: MHR_MedicationRequest
 Parent: http://hl7.org.au/fhir/core/StructureDefinition/au-core-medicationrequest
 Id: mhr-medicationrequest
 Title: "MHR MedicationRequest"
-Description: "This profile defines the MHR MedicationRequest structure for ADHA mapping use cases. Derived from AU Core MedicationRequest with shared structural constraints and extension bindings for CDA-to-FHIR transformations."
-* ^purpose = "The purpose of this profile is to provide a reusable MedicationRequest profile layer for ADHA mappings, isolating common structural constraints from use-case-specific obligations and mandatory rules."
+Description: "This profile defines a preliminary MHR MedicationRequest structure and is derived from AU Core MedicationRequest. It supports native FHIR vendor systems as well as medication prescription data originating from CDA documents."
+* ^purpose = "This profile constrains AU Core MedicationRequest for exchange of prescription content as a first-class resource with the My Health Record FHIR API Gateway, so that MedicationRequest data from native FHIR systems and from CDA-sourced prescriptions can be represented consistently."
 * ^status = #draft
 * ^experimental = false
 
