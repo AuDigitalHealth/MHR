@@ -18,7 +18,7 @@
 // first-class resources) has not yet been decided and is intentionally out of
 // scope of this profile.
 
-Profile: MHR_DocumentBundle
+Profile: MHR_Document_Bundle
 Parent: $ClinicalDocumentBundle
 Id: mhr-documentbundle
 Title: "MHR Document Bundle"

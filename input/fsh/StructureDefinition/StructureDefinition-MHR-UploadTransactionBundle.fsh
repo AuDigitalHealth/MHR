@@ -1,6 +1,6 @@
 
 
-Profile: MHR_UploadTransactionBundle
+Profile: MHR_Upload_Transaction_Bundle
 Parent: Bundle
 Id: mhr-uploadtransactionbundle
 Title: "MHR Upload Transaction Bundle"
@@ -25,7 +25,7 @@ Description: "This profile constrains the HL7 International FHIR Bundle resource
     documentReference 1..1 MS and
     clinicalDocument 1..1 MS
 
-* entry[clinicalDocument].resource only MHR_DocumentBundle
+* entry[clinicalDocument].resource only MHR_Document_Bundle
 * entry[clinicalDocument].resource ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * entry[clinicalDocument].resource ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester
 * entry[clinicalDocument].resource ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
