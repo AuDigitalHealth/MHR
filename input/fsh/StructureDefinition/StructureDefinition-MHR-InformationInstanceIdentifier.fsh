@@ -23,9 +23,9 @@ Description: "This identifier profile defines a unique business identifier for a
 
 * value 1..1
 * value ^short = "Globally unique Information Instance Identifier as an OID"
-* value ^example[0].label = "ARC-based OID"
-* value ^example[0].valueString = "1.2.36.1.2001.1005.52.20260112.1"
-* value ^example[1].label = "UUID-converted OID"
-* value ^example[1].valueString = "2.25.12336700598455765556474351659180321001"
+* value ^example[+].label = "ARC-based OID"
+* value ^example[=].valueString = "1.2.36.1.2001.1005.52.20260112.1"
+* value ^example[+].label = "UUID-converted OID"
+* value ^example[=].valueString = "2.25.12336700598455765556474351659180321001"
 
 * value obeys mhr-oid-format
