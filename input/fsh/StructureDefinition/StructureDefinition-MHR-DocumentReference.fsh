@@ -41,7 +41,7 @@ Id: mhr-documentreference
 Title: "MHR DocumentReference"
 Description: "This profile defines the MHR DocumentReference structure used as the discovery registry entry for document-style content and is derived from AU Core DocumentReference. It is submitted by the uploading client alongside the [MHR Document Bundle](StructureDefinition-mhr-documentbundle.html) it indexes, and is used to discover and locate that document."
 
-* ^purpose = "This profile constrains AU Core DocumentReference so that document-style clinical content held by the My Health Record FHIR API Gateway can be discovered and located consistently, independently of retrieving the full document Bundle."
+* ^purpose = "The purpose of this profile is to allow document-style clinical content held by the My Health Record FHIR API Gateway to be discovered and located consistently, independently of retrieving the full document Bundle. This profile constrains AU Core DocumentReference so that document-style clinical content held by the My Health Record FHIR API Gateway can be discovered and located consistently, independently of retrieving the full document Bundle."
 * ^status = #draft
 * ^experimental = true
 

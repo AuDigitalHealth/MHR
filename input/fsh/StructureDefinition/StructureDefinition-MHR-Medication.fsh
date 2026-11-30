@@ -7,7 +7,7 @@ Parent: http://hl7.org.au/fhir/core/StructureDefinition/au-core-medication
 Id: mhr-medication
 Title: "MHR Medication"
 Description: "This profile defines a preliminary MHR Medication structure and is derived from AU Core Medication. It supports native FHIR vendor systems as well as medication data originating from CDA documents."
-* ^purpose = "This profile constrains AU Core Medication for exchange of medication content as a first-class resource with the My Health Record FHIR API Gateway, so that medication data from native FHIR systems and from CDA-sourced prescriptions can be represented consistently."
+* ^purpose = "The purpose of this profile is to allow exchange of medication content as a first-class resource with the My Health Record FHIR API Gateway."
 * ^status = #draft
 * ^experimental = true
 

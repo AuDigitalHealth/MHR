@@ -24,7 +24,7 @@ Id: mhr-documentbundle
 Title: "MHR Document Bundle"
 Description: "This profile constrains the HL7 International FHIR Clinical Document Bundle profile to represent a complete, immutable clinical document submitted to, discovered from, or retrieved from the My Health Record FHIR API Gateway. Its first entry is a Composition conforming to the [MHR Composition](StructureDefinition-mhr-composition.html) profile that indexes the clinical content carried by the remaining entries."
 
-* ^purpose = "This profile constrains the HL7 International FHIR Clinical Document Bundle profile so that document-style clinical content can be exchanged with the My Health Record FHIR API Gateway as a single, self-contained, immutable artefact."
+* ^purpose = "The purpose of this profile is to allow document-style clinical content to be exchanged with the My Health Record FHIR API Gateway as a single, self-contained, immutable artefact."
 * ^status = #draft
 * ^experimental = true
 

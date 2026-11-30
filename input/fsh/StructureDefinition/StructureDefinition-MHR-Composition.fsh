@@ -24,7 +24,7 @@ Id: mhr-composition
 Title: "MHR Composition"
 Description: "This profile constrains the HL7 International FHIR Clinical Document Composition profile to provide the header metadata and section index for a document Bundle submitted to, discovered from, or retrieved from the My Health Record FHIR API Gateway. It is always used as the first entry of a [MHR Document Bundle](StructureDefinition-mhr-documentbundle.html)."
 
-* ^purpose = "This profile constrains the HL7 International FHIR Clinical Document Composition profile so that the header metadata and section structure of a clinical document can be represented consistently within an MHR Document Bundle."
+* ^purpose = "The purpose of this profile is to allow header metadata and section structure of a clinical document to be represented consistently within an MHR Document Bundle."
 * ^status = #draft
 * ^experimental = true
 

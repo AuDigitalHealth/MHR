@@ -6,7 +6,7 @@ Id: mhr-uploadtransactionbundle
 Title: "MHR Upload Transaction Bundle"
 Description: "This profile constrains the HL7 International FHIR Bundle resource to represent an upload transaction bundle containing a clinical document and DocumentReference."
 
-* ^purpose = "This profile constrains the HL7 International FHIR Bundle resource so that document-style clinical content can be exchanged with the My Health Record FHIR API Gateway as a single, self-contained, immutable artefact."
+* ^purpose = "The purpose of this profile is to allow document-style clinical content to be exchanged with the My Health Record FHIR API Gateway as a single, self-contained, immutable artefact."
 * ^status = #draft
 * ^experimental = true
 
