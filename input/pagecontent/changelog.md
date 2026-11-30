@@ -16,6 +16,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Updates to CapabilityStatement artefacts to reflect `soft-deletion` support
 - Remove root level HL7 scripts, in line with heightened HL7 security requirements
 - Add text clarifying intent of the term 'first-class resource'
+- Add preliminary documentation for Bundle of type `document` interactions
 
 ### Release 26.0.0-alpha.4
 
