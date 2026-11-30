@@ -26,7 +26,7 @@ Description: "This profile constrains the HL7 International FHIR Clinical Docume
 
 * ^purpose = "This profile constrains the HL7 International FHIR Clinical Document Composition profile so that the header metadata and section structure of a clinical document can be represented consistently within an MHR Document Bundle."
 * ^status = #draft
-* ^experimental = false
+* ^experimental = true
 
 * . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
 * . ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder

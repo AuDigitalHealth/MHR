@@ -43,7 +43,7 @@ Description: "This profile defines the MHR DocumentReference structure used as t
 
 * ^purpose = "This profile constrains AU Core DocumentReference so that document-style clinical content held by the My Health Record FHIR API Gateway can be discovered and located consistently, independently of retrieving the full document Bundle."
 * ^status = #draft
-* ^experimental = false
+* ^experimental = true
 
 * . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
 * . ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder

@@ -9,7 +9,7 @@ Title: "MHR MedicationRequest"
 Description: "This profile defines a preliminary MHR MedicationRequest structure and is derived from AU Core MedicationRequest. It supports native FHIR vendor systems as well as medication prescription data originating from CDA documents."
 * ^purpose = "This profile constrains AU Core MedicationRequest for exchange of prescription content as a first-class resource with the My Health Record FHIR API Gateway, so that MedicationRequest data from native FHIR systems and from CDA-sourced prescriptions can be represented consistently."
 * ^status = #draft
-* ^experimental = false
+* ^experimental = true
 
 * . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
 * . ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder

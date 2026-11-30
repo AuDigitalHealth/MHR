@@ -8,7 +8,7 @@ Description: "This profile constrains the HL7 International FHIR Bundle resource
 
 * ^purpose = "This profile constrains the HL7 International FHIR Bundle resource so that document-style clinical content can be exchanged with the My Health Record FHIR API Gateway as a single, self-contained, immutable artefact."
 * ^status = #draft
-* ^experimental = false
+* ^experimental = true
 
 // Bundle must be a transaction
 * type = #transaction (exactly)

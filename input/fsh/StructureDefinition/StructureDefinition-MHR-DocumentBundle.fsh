@@ -26,7 +26,7 @@ Description: "This profile constrains the HL7 International FHIR Clinical Docume
 
 * ^purpose = "This profile constrains the HL7 International FHIR Clinical Document Bundle profile so that document-style clinical content can be exchanged with the My Health Record FHIR API Gateway as a single, self-contained, immutable artefact."
 * ^status = #draft
-* ^experimental = false
+* ^experimental = true
 
 * . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
 * . ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
