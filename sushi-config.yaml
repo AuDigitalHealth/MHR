@@ -7,7 +7,7 @@ title: My Health Record FHIR Implementation Guide
 description: An Implementation Guide that describes the new FHIR capabilities added to the My Health Record system by the MHRonFHIR project. It also provides a detailed guidance for systems wanting to connect to the My Health Record system using the newly introduced FHIR APIs.
 
 status: draft # draft | active | retired | unknown
-releaseLabel: ci-build (c435ccc)
+releaseLabel: ci-build (6fbcbeb)
 experimental: false
 
 version: 26.0.0-alpha.5
@@ -18,6 +18,8 @@ language: en
 copyrightYear: 2026+
 copyright: This content is licensed under a Creative Commons Attribution 4.0 International License. See [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/)
 license: CC-BY-4.0 # https://www.hl7.org/fhir/valueset-spdx-license.html
+
+jurisdiction: urn:iso:std:iso:3166#AU "Australia"
 
 publisher:
     name: Australian Digital Health Agency
