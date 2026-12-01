@@ -74,8 +74,6 @@ Description: "Example MHR MedicationDispense for Lipitor (atorvastatin 20 mg tab
 * subject.identifier.value = "8003608833357361"
 * subject.display = "Example Patient"
 
-* performer.actor.identifier.type.coding[0].system = "http://terminology.hl7.org/CodeSystem/v2-0203"
-* performer.actor.identifier.type.coding[0].code = #HPII
 * performer.actor.identifier.system = "http://ns.electronichealth.net.au/id/hi/hpii/1.0"
 * performer.actor.identifier.value = "8003613233384668"
 * performer.actor.display = "Dean Ford"
