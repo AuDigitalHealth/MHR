@@ -129,6 +129,8 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * authoredOn ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
 * authoredOn ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* requester.identifier 1..1
+* requester.identifier only $HPIIprofile
 * requester ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * requester ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * requester ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle

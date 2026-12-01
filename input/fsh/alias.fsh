@@ -1,10 +1,9 @@
 Alias: $obligation = http://hl7.org/fhir/StructureDefinition/obligation
 
-// IHI (Individual Healthcare Identifier) system
+// Identifier profiles
 
 Alias: $IHIprofile = http://hl7.org.au/fhir/StructureDefinition/au-ihi
-
-
+Alias: $HPIIprofile = http://hl7.org.au/fhir/StructureDefinition/au-hpii
 Alias: $HPIOprofile = http://hl7.org.au/fhir/StructureDefinition/au-hpio
 
 
