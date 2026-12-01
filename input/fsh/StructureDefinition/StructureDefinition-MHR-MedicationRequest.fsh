@@ -72,6 +72,8 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * medicationReference ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
 * medicationReference ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* subject.identifier 1..1
+* subject.identifier only $IHIprofile
 * subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * subject ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
