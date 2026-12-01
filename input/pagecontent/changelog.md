@@ -11,12 +11,13 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 #### Summary of substantive changes
 
 - Various documentation updates, improvements and typo fixes
-- Align use of IHI values to those approved for test/documentation usage
+- Align use of IHI and HPI-I values to those approved for test/documentation usage
 - Add documentation for `soft-deletion` support, including OperationDefinition, complex extension and supporting terminologies, whilst also clarifying that an actual deletion is not supported
 - Updates to CapabilityStatement artefacts to reflect `soft-deletion` support
 - Remove root level HL7 scripts, in line with heightened HL7 security requirements
 - Add text clarifying intent of the term 'first-class resource'
 - Add preliminary documentation for Bundle of type `document` interactions
+- Mandate HPI-I identifier for MedicationDispense performer actor and MedicationRequest requester
 
 ### Release 26.0.0-alpha.4
 
