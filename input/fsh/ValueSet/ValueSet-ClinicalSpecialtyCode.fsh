@@ -1,0 +1,10 @@
+ValueSet: MHR_Clinical_Specialty_Code_VS
+Id: mhr-clinical-specialty-code-vs
+Title: "MHR Clinical Specialty Code ValueSet"
+Description: "The Clinical Specialty value set includes codes used to classify the clinical specialty of healthcare providers participating in the My Health Record (MHR) system."
+* ^url = "http://digitalhealth.gov.au/fhir/mhr/ValueSet/mhr-clinical-specialty-code-vs"
+* ^status = #draft
+* ^experimental = true
+* ^purpose = "To classify the clinical specialty of healthcare providers participating in the My Health Record (MHR) system and is used to populate the MHR XDS.b metadata field Clinical Specialty Code"
+
+* include codes from system http://digitalhealth.gov.au/fhir/mhr/CodeSystem/mhr-clinical-specialty-code-cs
