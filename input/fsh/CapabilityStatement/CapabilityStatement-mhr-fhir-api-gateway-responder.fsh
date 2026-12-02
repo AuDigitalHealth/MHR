@@ -50,11 +50,11 @@ All errors are returned as an OperationOutcome.
 // =======================================================================================================================================
 
 * rest.resource[0].type = #Patient
-* rest.resource[=].documentation = "The patient endpoint exposes the `remove-document` custom operation used to logically hide a specific document from ordinary discovery and viewing for the nominated patient. This is a logical removal operation; it does not perform a standard CRUD delete."
+* rest.resource[=].documentation = "The patient endpoint exposes the `MHR_Remove_Document` custom operation used to logically hide a specific document from ordinary discovery and viewing for the nominated patient. This is a logical removal operation; it does not perform a standard CRUD delete."
 * rest.resource[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].extension[0].valueCode = #SHALL
-* rest.resource[=].operation[0].name = "remove-document"
-* rest.resource[=].operation[=].definition = "http://digitalhealth.gov.au/fhir/mhr/OperationDefinition/remove-document"
+* rest.resource[=].operation[0].name = "MHR_Remove_Document"
+* rest.resource[=].operation[=].definition = "http://digitalhealth.gov.au/fhir/mhr/OperationDefinition/mhr-remove-document"
 * rest.resource[=].operation[=].documentation = "Logically remove a document from normal discovery and viewing for the specified patient, without performing a permanent CRUD delete. Requires a Parameters resource containing the patient IHI, document identifier, and removal reason."
 * rest.resource[=].operation[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].operation[=].extension[0].valueCode = #SHALL
