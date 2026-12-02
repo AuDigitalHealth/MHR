@@ -7,9 +7,6 @@ Id: mhr-clinical-specialty-code-cs
 Title: "MHR Clinical Specialty Code CodeSystem"
 Description: "The Clinical Specialty Code code system defines concepts used to classify the clinical specialty of healthcare providers participating in the My Health Record (MHR) system. These codes and display names have been taken verbatim from the [My Health Record B2B Gateway Services - Document Exchange Service Logical Service Specification v1.5](https://implementer.digitalhealth.gov.au/resources/my-health-record-b2b-gateway-services-document-exchange-service-logical-service-specification-v1-5) and originally were adapted from the Australian and New Zealand Standard Industrial Classification (ANZSIC)."
 
-
-
-adapted from the Australian and New Zealand Standard Industrial Classification (ANZSIC)."
 * ^purpose = "To classify the clinical specialty of healthcare providers participating in the My Health Record (MHR) system and is used to populate the MHR XDS.b metadata field Clinical Specialty Code"
 * ^url = "http://digitalhealth.gov.au/fhir/mhr/CodeSystem/mhr-clinical-specialty-code-cs"
 * ^status = #draft
