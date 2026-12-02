@@ -36,6 +36,32 @@ Usage: #inline
 * form.coding[0].code = #421026006
 * form.coding[0].display = "Tablet"
 
+// Contained Encounter
+Instance: encounter-inline-example-2
+InstanceOf: MHR_EncounterXDSb
+Usage: #inline
+
+* meta.profile[0] = Canonical(MHR_EncounterXDSb)
+* status = #finished
+* class = $v3-ActCode#IMP "inpatient encounter"
+* serviceType = $mhrClinicalSpecialtyCodeCS#8512-12 "Psychiatry service"
+* subject.identifier.type.coding[0].system = "http://terminology.hl7.org/CodeSystem/v2-0203"
+* subject.identifier.type.coding[0].code = #"NI"
+* subject.identifier.system = $IHIsystem
+* subject.identifier.value = "8003608833357361"
+* subject.display = "Example Patient"
+* serviceProvider = Reference(organization-inline-example-2)
+
+// Contained Organization
+Instance: organization-inline-example-2
+InstanceOf: MHR_OrganizationXDSb
+Usage: #inline
+
+* meta.profile[0] = Canonical(MHR_OrganizationXDSb)
+* type = $mhrHealthcareFacilityTypeCodeCS#8402 "Mental Health Hospitals"
+* name = "Example Organization"
+
+
 // ---------------------------------------------------------------------------
 // MHR MedicationDispense — Lipitor 20mg (text-based representation)
 // Dispense quantity is represented using the Medication Dispense Quantity
@@ -49,6 +75,8 @@ Title: "MHR MedicationDispense Example - Lipitor 20mg"
 Description: "Example MHR MedicationDispense for Lipitor (atorvastatin 20 mg tablet, 30),  SNOMED CT code 27437011000036101. Demonstrates text-based quantity representation using the ADHA Medication Dispense Quantity Description extension in place of structured quantity data."
 
 * contained[medication] = med-lipitor-disp-inline-1
+* contained[encounter] = encounter-inline-example-2
+* contained[organization] = organization-inline-example-2
 
 * extension[sourceCDADocumentId].valueIdentifier.type = $ADHAIdentifierTypeCS#CDII "CDA Instance Identifier"
 * extension[sourceCDADocumentId].valueIdentifier.system = "urn:ietf:rfc:3986"
@@ -73,6 +101,8 @@ Description: "Example MHR MedicationDispense for Lipitor (atorvastatin 20 mg tab
 * subject.identifier.system = $IHIsystem
 * subject.identifier.value = "8003608833357361"
 * subject.display = "Example Patient"
+
+* context = Reference(encounter-inline-example-2)
 
 * performer.actor.identifier.system = "http://ns.electronichealth.net.au/id/hi/hpii/1.0"
 * performer.actor.identifier.value = "8003613233384668"

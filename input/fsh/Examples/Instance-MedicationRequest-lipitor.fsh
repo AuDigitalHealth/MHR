@@ -4,6 +4,7 @@ InstanceOf: MHR_Medication
 Usage: #inline
 
 * meta.profile[0] = Canonical(MHR_Medication)
+
 * code.coding[0].system = "http://snomed.info/sct"
 * code.coding[0].code = #"27437011000036101"
 * code.coding[0].display = "Atorvastatin 20 mg tablet, 30"
@@ -23,6 +24,31 @@ Usage: #inline
 * form.coding[0].code = #"421026006"
 * form.coding[0].display = "Tablet"
 
+// Contained Encounter
+Instance: encounter-inline-example-1
+InstanceOf: MHR_EncounterXDSb
+Usage: #inline
+
+* meta.profile[0] = Canonical(MHR_EncounterXDSb)
+* status = #finished
+* class = $v3-ActCode#AMB "ambulatory"
+* serviceType = $mhrClinicalSpecialtyCodeCS#8539-11 "Midwifery service"
+* subject.identifier.type.coding[0].system = "http://terminology.hl7.org/CodeSystem/v2-0203"
+* subject.identifier.type.coding[0].code = #"NI"
+* subject.identifier.system = $IHIsystem
+* subject.identifier.value = "8003608833357361"
+* subject.display = "Example Patient"
+* serviceProvider = Reference(organization-inline-example-1)
+
+// Contained Organization
+Instance: organization-inline-example-1
+InstanceOf: MHR_OrganizationXDSb
+Usage: #inline
+
+* meta.profile[0] = Canonical(MHR_OrganizationXDSb)
+* type = $mhrHealthcareFacilityTypeCodeCS#8511 "General Practice"
+* name = "Example Organization"
+
 // ---------------------------------------------------------------------------
 
 Instance: medicationrequest-lipitor-example-1
@@ -32,6 +58,8 @@ Title: "MedicationRequest Example - Lipitor Atorvastatin 20mg"
 Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 30) with 5 repeats allowed and a 7-month validity period. Represents a PBS-subsidised prescription for hyperlipidaemia with a 28-day dispense interval, generating 6 dispense events from 2026-01-12 to 2026-06-01."
 
 * contained[medication] = med-lipitor-request-inline-1
+* contained[encounter] = encounter-inline-example-1
+* contained[organization] = organization-inline-example-1
 
 * identifier[AULocalPrescriptionIdentifier].type.coding = $v2-0203-au#LPN "Local Prescription Number"
 * identifier[AULocalPrescriptionIdentifier].system = "urn:oid:1.2.36.1.2001.1005.52"
@@ -59,6 +87,8 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * subject.identifier.system = $IHIsystem
 * subject.identifier.value = "8003608833357361"
 * subject.display = "Example Patient"
+
+* encounter = Reference(encounter-inline-example-1)
 
 * authoredOn = "2026-01-12"
 
@@ -96,6 +126,8 @@ Title: "MedicationRequest Example - Lipitor Atorvastatin 20mg (superseding revis
 Description: "Revision of medicationrequest-lipitor-example-1 that supersedes it, for example correcting the dosage instruction. The Information Instance Identifier has changed to a new value while the Information Set Identifier is unchanged, linking this revision to the same revision lineage as the superseded resource."
 
 * contained[medication] = med-lipitor-request-inline-1
+* contained[encounter] = encounter-inline-example-1
+* contained[organization] = organization-inline-example-1
 
 * identifier[AULocalPrescriptionIdentifier].type.coding = $v2-0203-au#LPN "Local Prescription Number"
 * identifier[AULocalPrescriptionIdentifier].system = "urn:oid:1.2.36.1.2001.1005.52"
@@ -123,6 +155,8 @@ Description: "Revision of medicationrequest-lipitor-example-1 that supersedes it
 * subject.identifier.system = $IHIsystem
 * subject.identifier.value = "8003608833357361"
 * subject.display = "Example Patient"
+
+* encounter = Reference(encounter-inline-example-1)
 
 * authoredOn = "2026-01-12"
 
