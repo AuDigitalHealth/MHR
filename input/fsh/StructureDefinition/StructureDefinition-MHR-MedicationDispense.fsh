@@ -57,7 +57,7 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 
 * performer 1..*
 * performer.actor.identifier 1..1
-* performer.actor.identifier only $HPIIprofile
+// * performer.actor.identifier only $HPIIprofile
 * performer.actor ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * performer.actor ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * performer.actor ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
