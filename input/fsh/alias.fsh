@@ -21,4 +21,10 @@ Alias: $SourceCDADocumentIdentifier = http://digitalhealth.gov.au/fhir/cc/Struct
 Alias: $ClinicalDocumentBundle = http://hl7.org/fhir/uv/fhir-clinical-document/StructureDefinition/clinical-document-bundle
 Alias: $ClinicalDocumentComposition = http://hl7.org/fhir/uv/fhir-clinical-document/StructureDefinition/clinical-document-composition
 
+// AU Base profiles
+Alias: $AUBaseEncounter = http://hl7.org.au/fhir/StructureDefinition/au-encounter
+Alias: $AUBaseOrganization = http://hl7.org.au/fhir/StructureDefinition/au-organization
 
+// AU Core profiles
+Alias: $AUCoreEncounter = http://hl7.org.au/fhir/core/StructureDefinition/au-core-encounter
+Alias: $AUCoreOrganization = http://hl7.org.au/fhir/core/StructureDefinition/au-core-organization
