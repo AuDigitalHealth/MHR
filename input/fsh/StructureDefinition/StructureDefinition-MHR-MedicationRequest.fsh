@@ -14,12 +14,19 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
 * . ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-* contained 1..1
+* contained 3..3
 * contained ^slicing.discriminator[0].type = #type
 * contained ^slicing.discriminator[=].path = "$this"
 * contained ^slicing.rules = #closed
-* contained contains medication 1..1
+
+* contained contains medication 1..1 and
+    encounter 1..1 and
+    organization 1..1
+
 * contained[medication] only MHR_Medication
+* contained[encounter] ^short = "Encounter used to populate MHR XDS.b metadata fields"
+* contained[organization] only MHR_OrganizationXDSb
+* contained[organization] ^short = "Organization used to populate MHR XDS.b metadata fields"
 
 * extension contains
     Source_CDA_Document_Identifier named sourceCDADocumentId 0..1
@@ -78,6 +85,15 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * subject ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
 * subject ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
+
+* encounter 1..1
+* encounter only Reference(MHR_EncounterXDSb)
+* encounter ^type[0].aggregation[+] = #contained
+
+* encounter ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* encounter ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+* encounter ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* encounter ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * status ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * status ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 

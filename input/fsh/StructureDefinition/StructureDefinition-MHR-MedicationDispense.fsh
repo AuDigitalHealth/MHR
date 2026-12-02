@@ -14,11 +14,20 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
 * . ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* contained 3..3
 * contained ^slicing.discriminator[0].type = #type
 * contained ^slicing.discriminator[=].path = "$this"
 * contained ^slicing.rules = #closed
-* contained contains medication 0..1
+
+* contained contains medication 1..1 and
+    encounter 1..1 and
+    organization 1..1
+
 * contained[medication] only MHR_Medication
+* contained[encounter] only MHR_EncounterXDSb
+* contained[encounter] ^short = "Encounter used to populate MHR XDS.b metadata fields"
+* contained[organization] only MHR_OrganizationXDSb
+* contained[organization] ^short = "Organization used to populate MHR XDS.b metadata fields"
 
 * extension contains
     Medication_Dispense_Unique_Prescription_Number_String named uniquePrescriptionNumber 0..1 and
@@ -54,6 +63,15 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * subject ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
 * subject ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
+
+* context 1..1
+* context only Reference(MHR_EncounterXDSb)
+* context ^type[0].aggregation[+] = #contained
+
+* context ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* context ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+* context ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* context ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * performer 1..*
 * performer.actor.identifier 1..1
