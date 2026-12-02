@@ -20,9 +20,9 @@ Usage: #inline
 * code.coding[0].code = #27437011000036101
 * code.coding[0].display = "Atorvastatin 20 mg tablet, 30"
 
-* code.coding[1].system = "http://pbs.gov.au/code/item"
-* code.coding[1].code = #8214H
-* code.coding[1].display = "LIPITOR atorvastatin 20 mg tablet, 30"
+// * code.coding[1].system = "http://pbs.gov.au/code/item"
+// * code.coding[1].code = #8214H
+// * code.coding[1].display = "LIPITOR atorvastatin 20 mg tablet, 30"
 
 * code.text = "Lipitor 20 mg tablet, 30"
 
@@ -46,7 +46,7 @@ Instance: medicationdispense-lipitor-example-1
 InstanceOf: MHR_MedicationDispense
 Usage: #example
 Title: "MHR MedicationDispense Example - Lipitor 20mg"
-Description: "Example MHR MedicationDispense for Lipitor (atorvastatin 20 mg tablet, 30), PBS item 8214H, SNOMED CT code 27437011000036101. Demonstrates text-based quantity representation using the ADHA Medication Dispense Quantity Description extension in place of structured quantity data."
+Description: "Example MHR MedicationDispense for Lipitor (atorvastatin 20 mg tablet, 30),  SNOMED CT code 27437011000036101. Demonstrates text-based quantity representation using the ADHA Medication Dispense Quantity Description extension in place of structured quantity data."
 
 * contained[medication] = med-lipitor-disp-inline-1
 

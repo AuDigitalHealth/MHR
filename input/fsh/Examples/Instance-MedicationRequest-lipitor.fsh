@@ -7,9 +7,11 @@ Usage: #inline
 * code.coding[0].system = "http://snomed.info/sct"
 * code.coding[0].code = #"27437011000036101"
 * code.coding[0].display = "Atorvastatin 20 mg tablet, 30"
-* code.coding[1].system = "http://pbs.gov.au/code/item"
-* code.coding[1].code = #"8214H"
-* code.coding[1].display = "LIPITOR atorvastatin 20 mg tablet, 30"
+
+// * code.coding[1].system = "http://pbs.gov.au/code/item"
+// * code.coding[1].code = #"8214H"
+// * code.coding[1].display = "LIPITOR atorvastatin 20 mg tablet, 30"
+
 * code.text = "Lipitor 20 mg tablet, 30"
 * extension[genericName].valueString = "atorvastatin"
 * extension[strength].valueString = "20 mg"
