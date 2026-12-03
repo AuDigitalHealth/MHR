@@ -16,9 +16,9 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Updates to CapabilityStatement artefacts to reflect `soft-deletion` support
 - Remove root level HL7 scripts, in line with heightened HL7 security requirements
 - Add text clarifying intent of the term 'first-class resource'
-- Add preliminary documentation for Bundle of type `document` interactions
-- Mandate HPI-I identifier for MedicationDispense performer actor and MedicationRequest requester
-
+- Add preliminary documentation for Bundle of type `document` interactions - for upload, discovery and retrieval
+- Mandate identifier for MedicationDispense performer actor and MedicationRequest requester
+- Implement XDS.b requirements for submitted FHIR resources, via a mandated Encounter reference, as contained, that includes 2 mandatory requirements for XDS.b compliance
 ### Release 26.0.0-alpha.4
 
 - Publication date: 2024-11-23 (git tag `v26.0.0-alpha.4`)
