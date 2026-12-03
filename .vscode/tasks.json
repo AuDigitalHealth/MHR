@@ -24,7 +24,7 @@
       "label": "Download latest IG Publisher",
       "type": "shell",
       "command": "/bin/bash",
-      "args": ["_updatePublisher.sh"],
+      "args": ["../ig-publisher-scripts/_updatePublisher.sh"],
       "group": {
         "kind": "build"
       }
@@ -62,7 +62,7 @@
       "label": "Update releaseLabel with git commit hash",
       "type": "shell",
       "command": "ruby",
-      "args": ["scripts/update_release_label.rb"],
+      "args": ["../IG-support-tools/update_release_label.rb", "."],
       "group": "build",
       "presentation": {
         "echo": true,

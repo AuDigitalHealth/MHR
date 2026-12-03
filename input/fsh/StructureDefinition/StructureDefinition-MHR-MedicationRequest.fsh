@@ -24,6 +24,7 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
     organization 1..1
 
 * contained[medication] only MHR_Medication
+* contained[encounter] only MHR_EncounterXDSb
 * contained[encounter] ^short = "Encounter used to populate MHR XDS.b metadata fields"
 * contained[organization] only MHR_OrganizationXDSb
 * contained[organization] ^short = "Organization used to populate MHR XDS.b metadata fields"
