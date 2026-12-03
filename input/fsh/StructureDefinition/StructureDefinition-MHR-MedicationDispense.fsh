@@ -93,6 +93,7 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * authorizingPrescription ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
 * authorizingPrescription ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* whenHandedOver 1..1
 * whenHandedOver ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * whenHandedOver ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * whenHandedOver ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
