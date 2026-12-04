@@ -108,10 +108,9 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * medication[x] MS
 
 * medicationReference 1..
+* medicationReference MS
 * medicationReference only Reference(MHR_Medication)
 * medicationReference ^type[0].aggregation[+] = #contained
-
-* medicationReference MS
 
 * subject.identifier 1..1
 * subject.identifier only $IHIprofile
