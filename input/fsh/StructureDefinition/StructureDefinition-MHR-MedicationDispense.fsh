@@ -1,3 +1,11 @@
+
+Invariant: const-1-whenhandedover-value-precision
+Description: "The whenHandedOver date SHALL be precise to at least the day"
+Severity: #error
+Expression: "$this.hasValue() implies $this.toString().length() >= 10"
+* requirements = "The whenHandedOver date precision is required in order to satisfy the population into the MHR RLS fields"
+
+
 // MHR MedicationDispense Profile
 // Derived from AU Core MedicationDispense, provides common constraints intended
 // for broader reuse across ADHA medication dispense mappings.
@@ -144,6 +152,7 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * whenHandedOver ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * whenHandedOver ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * whenHandedOver ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
+* whenHandedOver obeys const-1-whenhandedover-value-precision
 
 * note.text MS
 * note.text ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known

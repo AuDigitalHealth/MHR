@@ -1,3 +1,10 @@
+
+Invariant: const-1-authoredOn-value-precision
+Description: "The authoredOn date SHALL be precise to at least the day"
+Severity: #error
+Expression: "$this.hasValue() implies $this.toString().length() >= 10"
+* requirements = "The authoredOn date precision is required in order to satisfy the population into the MHR RLS fields"
+
 // MHR MedicationRequest Profile
 // Derived from AU Core MedicationRequest, provides common constraints intended
 // for broader reuse across ADHA medication request mappings.
@@ -177,6 +184,11 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * substitution.allowed[x] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * authoredOn MS
+* authoredOn ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* authoredOn ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+* authoredOn ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
+* authoredOn ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
+* authoredOn obeys const-1-authoredOn-value-precision
 
 * requester.identifier 1..1
 // * requester.identifier only $HPIIprofile
