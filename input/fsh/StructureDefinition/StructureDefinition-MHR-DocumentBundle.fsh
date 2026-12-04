@@ -28,22 +28,21 @@ Description: "This profile constrains the HL7 International FHIR Clinical Docume
 * ^status = #draft
 * ^experimental = true
 
-* . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
-* . ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
-
+* identifier MS
 * identifier ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * identifier ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester
-* identifier ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* identifier ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * identifier ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* timestamp MS
 * timestamp ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * timestamp ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester
-* timestamp ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* timestamp ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * timestamp ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* entry[clinical-document-composition] MS
 * entry[clinical-document-composition].resource only MHR_Composition
-
 * entry[clinical-document-composition].resource ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * entry[clinical-document-composition].resource ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester
-* entry[clinical-document-composition].resource ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* entry[clinical-document-composition].resource ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * entry[clinical-document-composition].resource ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder

@@ -28,43 +28,49 @@ Description: "This profile constrains the HL7 International FHIR Clinical Docume
 * ^status = #draft
 * ^experimental = true
 
-* . ^extension[$obligation][0].extension[code].valueCode = #SHALL:persist
-* . ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
-
+* status MS
 * status ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * status ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester
-* status ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* status ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * status ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* type MS
 * type ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * type ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester
-* type ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* type ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * type ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* subject MS
 * subject only Reference(http://hl7.org.au/fhir/core/StructureDefinition/au-core-patient)
 * subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * subject ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester
-* subject ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* subject ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * subject ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* date MS
 * date ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * date ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester
-* date ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* date ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * date ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* author MS
 * author ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * author ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester
-* author ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* author ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * author ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* title MS
 * title ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * title ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester
-* title ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* title ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * title ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* section MS
 * section ^short = "Document sections indexing the Bundle's clinical content"
 * section ^definition = "Each section SHALL reference, via section.entry, one or more resources that are also present as entries in the enclosing MHR Document Bundle."
+* section.entry 1..*
+* section.entry MS
 * section.entry ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * section.entry ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester
-* section.entry ^extension[$obligation][0].extension[code].valueCode = #SHALL:handle
+* section.entry ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * section.entry ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
