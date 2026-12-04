@@ -4,9 +4,9 @@
 
 **~~ Under development ~~**
 
-This Implementation Guide (IG) defines how a My Health Record (MHR) FHIR Client interacts with the MHR FHIR API Gateway, specifying the expected behaviours for each.
+This Implementation Guide (IG) defines the interaction between two actors: the MHR FHIR API Gateway Requester, an external client system that submits requests to access or contribute MHR content, and the MHR FHIR API Gateway Responder, which exposes the MHR FHIR API and processes those requests. It specifies the expected behaviours for each.
 
-The capability statements in this IG set out the minimum operations and behaviours that conformant implementations must support.
+The capability statements in this IG set out the minimum operations and behaviours that conformant Requester and Responder implementations must support.
 
 The MHR FHIR IG is an open specification, allowing implementers to extend it for their own use cases as long as they meet its conformance requirements. Feedback from the Australian FHIR Community Process (AFCP) strongly supported keeping the specification open, enabling a wider range of provider directory implementations and simplifying connectivity between systems.
 
