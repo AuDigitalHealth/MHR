@@ -4,7 +4,7 @@
 
 ### Overview
 
-This page describes the common pattern for discovering document-style clinical content for a patient. Discovery is performed using a standard FHIR search of `DocumentReference`, the registry resource submitted by the uploading client alongside every uploaded document Bundle (see [MHR FHIR API Gateway - Upload document](mofFhirGateway_upload_document.html)), returning a `Bundle` of type `searchset` containing all matching [MHR DocumentReference](StructureDefinition-mhr-documentreference.html) instances for the patient, optionally constrained by other data points such as a date range or document type.
+This page describes the common pattern for discovering document-style clinical content for a patient. Discovery is performed using a standard FHIR search of `DocumentReference`, returning a `Bundle` of type `searchset` containing all matching DocumentReference instances for the patient, optionally constrained by other data points such as a date range or document type.
 
 Unlike document-content retrieval, which returns the full, immutable document Bundle, discovery only returns the lightweight DocumentReference metadata needed to decide which documents to retrieve - refer to [MHR FHIR API Gateway - Get document](mofFhirGateway_retrieval_document.html) for retrieval of a specific document once discovered.
 

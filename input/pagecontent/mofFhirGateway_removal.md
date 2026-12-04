@@ -63,7 +63,7 @@ When the operation is accepted, the API Gateway **SHALL** validate the request a
 
 The underlying processing may update internal visibility flags or metadata so that the item is no longer returned in ordinary discovery and display operations, without altering the underlying stored artefact in the manner of a standard delete.
 
-For document-style content, this removal state is expected to become visible on the corresponding [MHR DocumentReference](StructureDefinition-mhr-documentreference.html) registry entry, via an extension anticipated to carry the `removalReason` value defined in the [DocumentReference Removal Reason CodeSystem](CodeSystem-documentreference-removal-reason-cs.html). That extension is not yet published and is to be confirmed.
+For document-style content, this removal state is expected to become visible on the corresponding MHR DocumentReference registry entry, via an extension anticipated to carry the `removalReason` value defined in the [DocumentReference Removal Reason CodeSystem](CodeSystem-documentreference-removal-reason-cs.html). That extension is not yet published and is to be confirmed.
 
 ### Success and failure responses
 

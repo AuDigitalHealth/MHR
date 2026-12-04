@@ -9,7 +9,7 @@ This page describes the common pattern for retrieving document-style clinical co
 There are two related retrieval patterns:
 
 1. Retrieve the document Bundle directly, by the identifier of the document Bundle itself.
-2. Retrieve the [MHR DocumentReference](StructureDefinition-mhr-documentreference.html) registry entry, then follow `DocumentReference.content.attachment.url` to retrieve the document Bundle it indexes.
+2. Retrieve the MHR DocumentReference registry entry, then follow `DocumentReference.content.attachment.url` to retrieve the document Bundle it indexes.
 
 #### Sequence diagram
 
@@ -91,7 +91,7 @@ This **SHALL** take the form of `<system>|<value>` where `<value>` is the docume
 
 ### Alternative retrieval via DocumentReference
 
-Once a [MHR DocumentReference](StructureDefinition-mhr-documentreference.html) has been obtained via discovery, a client **MAY** instead retrieve the document Bundle by following its `content.attachment.url`, for example:
+Once a DocumentReference has been obtained via discovery, a client **MAY** instead retrieve the document Bundle by following its `content.attachment.url`, for example:
 
 ```HTTP
 GET /DocumentReference/{id}

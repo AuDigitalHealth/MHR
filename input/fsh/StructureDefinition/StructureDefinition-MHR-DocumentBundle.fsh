@@ -6,12 +6,6 @@
 // only the MHR-specific obligations and narrows the Composition entry to the
 // MHR Composition profile.
 //
-// This resource is submitted by the uploading client together with an
-// [MHR DocumentReference](StructureDefinition-mhr-documentreference.html)
-// registry entry, in the same upload transaction - see
-// mofFhirGateway_upload_document.md and the submission-responsibility note on
-// MHR_DocumentReference for the rationale.
-//
 // Note: the mechanism for superseding an existing document Bundle (e.g. via
 // Composition.relatesTo, already available but optional on the parent profile,
 // or via the Information Instance/Set Identifier lineage already used for
