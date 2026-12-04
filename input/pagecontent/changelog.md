@@ -19,7 +19,8 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Add preliminary documentation for Bundle of type `document` interactions - for upload, discovery and retrieval
 - Mandate identifier for MedicationDispense performer actor and MedicationRequest requester
 - Implement XDS.b requirements for submitted FHIR resources, via a mandated Encounter reference, as contained, that includes 2 mandatory requirements for XDS.b compliance
-- Mandate MedicationDispense.whenHandedOver
+- Mandate MedicationDispense.whenHandedOver and constrain to year, month and day precision
+- MedicationRequest.authoredOn constrain to year, month and day precision
 
 ### Release 26.0.0-alpha.4
 
