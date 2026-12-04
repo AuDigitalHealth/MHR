@@ -7,11 +7,11 @@ This page records the conformance expectations for the following two actors:
 
 ### FHIR conformance
 
-As a healthcare provider-focused implementation guide, conformance requirements are centred on client systems' ability to parse, validate, and consume FHIR resources that conform to the HC profile specifications. Implementations SHALL demonstrate profile conformance by respecting the data structures defined in profiles and adhering to the structural definitions, cardinality constraints, invariants, and terminology bindings specified within the MHR profiles when processing resources retrieved from the MHR FHIR API Gateway.
+Conformance requirements are centred on client systems' ability to parse, validate, and consume FHIR resources that conform to the MHR profile specifications. Implementations **SHALL** demonstrate profile conformance by respecting the data structures defined in profiles and adhering to the structural definitions, cardinality constraints, invariants, and terminology bindings specified within the MHR profiles when processing resources retrieved from the MHR FHIR API Gateway.
 
 #### Profiles and data structure conformance
 
-Client systems claiming conformance as a **MHR FHIR API Gateway Requester** SHALL be able to correctly interpret and process resources conforming to the following target profiles, respecting their defined data structures:
+Client systems claiming conformance as a **MHR FHIR API Gateway Requester** **SHALL** be able to correctly interpret and process resources conforming to the following target profiles, respecting their defined data structures:
 
 - [MHR MedicationDispense](StructureDefinition-mhr-medicationdispense.html) — medication dispense data structure conformance for upload, discovery and reads
 - [MHR MedicationRequest](StructureDefinition-mhr-medicationrequest.html) — medication request data structure conformance for discovery and reads
@@ -29,7 +29,7 @@ MHR FHIR API Gateway Requesters **SHALL** correctly handle OperationOutcome resp
 
 #### Conformance testing
 
-Conformance tests SHOULD verify that Requester implementations can:
+Conformance tests **SHOULD** verify that Requester implementations can:
 
 - Perform `upload`, `search` and `read` interactions against MedicationDispense, MedicationRequest as applicable (noting that Medication resource are contained with the aforementioned resources)
 - Handle multiple-result searches and pagination
