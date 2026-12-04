@@ -1,7 +1,1 @@
-This implementation guide describes how Australian healthcare provider software connects to My Health Record, the national electronic health record giving individuals secure, consumer-controlled access to their key health information. It sets out the technical rules such software must follow to exchange clinical information with My Health Record using standardised web-based interfaces known as FHIR APIs.
-
-These interfaces add new capabilities alongside My Health Record's existing document-based exchange. Rather than only handling whole clinical documents, healthcare systems can now submit and access individual pieces of clinical information, such as a single medication record, directly, allowing more precise, up-to-date information to be shared without a whole document being created or retrieved.
-
-The guide covers four activities: uploading new or updated clinical information, discovering what is available for a patient, retrieving specific items, and logically removing content from view at a patient's request. Removal hides information from normal access rather than permanently deleting it, respecting patient choice over what treating clinicians can see.
-
-Patients benefit from more complete, current health information being available to their clinicians, supporting safer, better-coordinated care, including in emergencies. Healthcare provider organisations benefit from a consistent, well-defined way to connect their systems to My Health Record, reducing the effort needed to build reliable, secure integrations.
+None supplied
