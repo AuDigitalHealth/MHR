@@ -1,7 +1,5 @@
 {% include status-progress.md status="wip" %}
 
-### Overview
-
 This page describes the MHR logical removal pattern for hiding an existing item from ordinary discovery and viewing rather than performing a permanent CRUD-style delete.
 
 This distinction is important: the MHR API does not presently expose a standard FHIR `DELETE` operation for stored clinical content as a general-purpose data-removal feature. Instead, "removal" is mediated by a custom FHIR operation on the Patient endpoint, using a `Parameters` resource in the request body. This is a logical removal / concealment capability and is not to be interpreted as CRUD delete semantics.
