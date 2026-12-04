@@ -5,6 +5,6 @@ Description: "The Healthcare Facility Type Codevalue set includes codes used to 
 * ^url = "http://digitalhealth.gov.au/fhir/mhr/ValueSet/mhr-healthcare-facility-type-code-vs"
 * ^status = #draft
 * ^experimental = true
-* ^purpose = "To classify the type of healthcare facility or organisation participating in the My Health Record (MHR) system and is used to populate the MHR XDS.b metadata field Healthcare Facility Type Code"
+* ^purpose = "To classify the type of healthcare facility or organisation participating in the MHR system and is used to populate the MHR XDS.b metadata field Healthcare Facility Type Code"
 
 * include codes from system http://digitalhealth.gov.au/fhir/mhr/CodeSystem/mhr-healthcare-facility-type-cs

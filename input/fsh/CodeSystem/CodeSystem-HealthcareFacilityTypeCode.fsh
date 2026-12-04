@@ -6,7 +6,7 @@ CodeSystem: MHR_Healthcare_Facility_TypeCode_CS
 Id: mhr-healthcare-facility-type-cs
 Title: "MHR Healthcare Facility Type CodeSystem"
 Description: "The Healthcare Facility Type code system defines concepts used to classify the type of healthcare facility or organisation participating in the My Health Record (MHR) system. These codes and display names have been taken verbatim from the [My Health Record B2B Gateway Services - Document Exchange Service Logical Service Specification v1.5](https://implementer.digitalhealth.gov.au/resources/my-health-record-b2b-gateway-services-document-exchange-service-logical-service-specification-v1-5) and originally were adapted from the Australian and New Zealand Standard Industrial Classification (ANZSIC)"
-* ^purpose = "To classify the type of healthcare facility or organisation participating in the My Health Record (MHR) system and is used to populate the MHR XDS.b metadata field Healthcare Facility Type Code"
+* ^purpose = "To classify the type of healthcare facility or organisation participating in the MHR system and is used to populate the MHR XDS.b metadata field Healthcare Facility Type Code"
 * ^url = "http://digitalhealth.gov.au/fhir/mhr/CodeSystem/mhr-healthcare-facility-type-cs"
 * ^status = #draft
 * ^experimental = true

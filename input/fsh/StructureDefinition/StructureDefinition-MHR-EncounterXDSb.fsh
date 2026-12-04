@@ -3,7 +3,7 @@ Parent: $AUCoreEncounter
 Id: mhr-encounter-xdsb
 Title: "MHR Encounter XDSb"
 Description: "The Encounter profile defines the structure and constraints for encounters in the My Health Record (MHR) system specifically to satisfy XDS.b requirements."
-* ^purpose = "To represent encounters in the My Health Record (MHR) system to fulfill XDS.b requirements"
+* ^purpose = "To represent encounters in the MHR system to fulfill XDS.b requirements"
 * ^status = #draft
 * ^experimental = true
 
