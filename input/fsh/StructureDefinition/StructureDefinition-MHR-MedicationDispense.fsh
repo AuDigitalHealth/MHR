@@ -46,8 +46,8 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * extension contains
     Medication_Dispense_Unique_Prescription_Number_String named uniquePrescriptionNumber 0..1 and
     Medication_Dispense_Repeat_Status_Code named repeatStatus 0..1 and
-    Medication_Dispense_Maximum_Number_Of_Repeats named maximumNumberOfRepeats 0..1 and
-    Source_CDA_Document_Identifier named sourceCDADocumentId 0..1
+    Medication_Dispense_Maximum_Number_Of_Repeats named maximumNumberOfRepeats 0..1
+    // Source_CDA_Document_Identifier named sourceCDADocumentId 0..1
 
 * extension[uniquePrescriptionNumber] MS
 * extension[uniquePrescriptionNumber] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
@@ -67,11 +67,11 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * extension[maximumNumberOfRepeats] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * extension[maximumNumberOfRepeats] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-* extension[sourceCDADocumentId] MS
-* extension[sourceCDADocumentId] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
-* extension[sourceCDADocumentId] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
-* extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
+// * extension[sourceCDADocumentId] MS
+// * extension[sourceCDADocumentId] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+// * extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+// * extension[sourceCDADocumentId] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
+// * extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * identifier ^slicing.discriminator.type = #profile
 * identifier ^slicing.discriminator.path = "$this"

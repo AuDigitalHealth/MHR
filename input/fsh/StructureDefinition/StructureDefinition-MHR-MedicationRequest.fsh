@@ -43,14 +43,14 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * contained[organization] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * contained[organization] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-* extension contains
-    Source_CDA_Document_Identifier named sourceCDADocumentId 0..1
+// * extension contains
+//     Source_CDA_Document_Identifier named sourceCDADocumentId 0..1
 
-* extension[sourceCDADocumentId] MS
-* extension[sourceCDADocumentId] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-* extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
-* extension[sourceCDADocumentId] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
-* extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
+// * extension[sourceCDADocumentId] MS
+// * extension[sourceCDADocumentId] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+// * extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+// * extension[sourceCDADocumentId] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
+// * extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * dispenseRequest.quantity.extension contains
     Medication_Dispense_Quantity_Description named quantityDescription 0..1
