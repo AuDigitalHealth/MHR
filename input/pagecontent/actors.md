@@ -8,7 +8,7 @@ See the [MHR FHIR API Gateway Requester ActorDefinition](ActorDefinition-mhr-fhi
 
 ### MHR FHIR API Gateway Responder
 
-My Health Record's (MHR) external-facing API system that accepts client requests, applies the API's validation and authorisation requirements, and coordinates processing with internal services.
+The MHR FHIR API Gateway Responder is the external-facing API system that accepts client requests, applies the API's validation and authorisation requirements, and coordinates processing with internal services.
 
 See the [MHR FHIR API Gateway Responder ActorDefinition](ActorDefinition-mhr-fhir-gateway-responder.html).
 
