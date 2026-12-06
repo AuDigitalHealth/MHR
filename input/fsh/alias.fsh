@@ -28,3 +28,4 @@ Alias: $AUBaseOrganization = http://hl7.org.au/fhir/StructureDefinition/au-organ
 // AU Core profiles
 Alias: $AUCoreEncounter = http://hl7.org.au/fhir/core/StructureDefinition/au-core-encounter
 Alias: $AUCoreOrganization = http://hl7.org.au/fhir/core/StructureDefinition/au-core-organization
+Alias: $AUCoreComposition = http://hl7.org.au/fhir/core/StructureDefinition/au-core-composition
