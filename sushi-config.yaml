@@ -89,21 +89,21 @@ pages:
       mofFhirGateway_discovery_firstclass.md:
         title: Get first-class resources list interface
         mofFhirGateway_discovery_firstclass_medicationrequest.md:
-          title: Get MedicationRequest list
+    title: Get MedicationRequest list interface
         mofFhirGateway_discovery_firstclass_medicationdispense.md:
-          title: Get MedicationDispense list
+    title: Get MedicationDispense list interface
     mofFhirGateway_retrieval.md:
       title: Retrieval Interfaces
       mofFhirGateway_retrieval_document.md:
         title: Get document bundle interface
       mofFhirGateway_retrieval_firstclass.md:
-        title: Get first-class resource
+    title: Get first-class resource interface
         mofFhirGateway_retrieval_firstclass_medicationrequest.md:
-          title: Get MedicationRequest
+    title: Get MedicationRequest interface
         mofFhirGateway_retrieval_firstclass_medicationdispense.md:
-          title: Get MedicationDispense
+    title: Get MedicationDispense interface
     mofFhirGateway_removal.md:
-      title: Logical Removal Interfaces
+    title: Logical Removal Interface
     header-requirements.md:
       title: HTTP Header Requirements
   conformance.md:
