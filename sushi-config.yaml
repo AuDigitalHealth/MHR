@@ -7,10 +7,10 @@ title: My Health Record FHIR Implementation Guide
 description: An Implementation Guide that describes the new FHIR capabilities added to the My Health Record system by the MHRonFHIR project. It also provides a detailed guidance for systems wanting to connect to the My Health Record system using the newly introduced FHIR APIs.
 
 status: draft # draft | active | retired | unknown
-releaseLabel: ci-build (6fbcbeb)
+releaseLabel: Snapshot 1
 experimental: false
 
-version: 26.0.0-alpha.5
+version: 26.0.0
 date: 2024-12-07
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 language: en
@@ -72,60 +72,60 @@ pages:
     title: Home
   mhr-interfaces.md:
     title: MHR FHIR API Gateway Interfaces
-    mofFhirGateway_upload.md:
-      title: Upload Interfaces
-      mofFhirGateway_upload_document.md:
-        title: Upload document interface
-      mofFhirGateway_upload_firstclass.md:
-        title: Upload first-class resource interface
-        mofFhirGateway_upload_medicationrequest.md:
-          title: Upload MedicationRequest
-        mofFhirGateway_upload_medicationdispense.md:
-          title: Upload MedicationDispense
-    mofFhirGateway_discovery.md:
-      title: Discovery Interfaces
-      mofFhirGateway_discovery_document.md:
-        title: Get document list interface
-      mofFhirGateway_discovery_firstclass.md:
-        title: Get first-class resources list interface
-        mofFhirGateway_discovery_firstclass_medicationrequest.md:
+  mofFhirGateway_upload.md:
+    title: Upload Interfaces
+  mofFhirGateway_upload_document.md:
+    title: Upload document interface
+  mofFhirGateway_upload_firstclass.md:
+    title: Upload first-class resource interface
+  mofFhirGateway_upload_medicationrequest.md:
+    title: Upload MedicationRequest
+  mofFhirGateway_upload_medicationdispense.md:
+    title: Upload MedicationDispense
+  mofFhirGateway_discovery.md:
+    title: Discovery Interfaces
+  mofFhirGateway_discovery_document.md:
+    title: Get document list interface
+  mofFhirGateway_discovery_firstclass.md:
+    title: Get first-class resources list interface
+  mofFhirGateway_discovery_firstclass_medicationrequest.md:
     title: Get MedicationRequest list interface
-        mofFhirGateway_discovery_firstclass_medicationdispense.md:
+  mofFhirGateway_discovery_firstclass_medicationdispense.md:
     title: Get MedicationDispense list interface
-    mofFhirGateway_retrieval.md:
-      title: Retrieval Interfaces
-      mofFhirGateway_retrieval_document.md:
-        title: Get document bundle interface
-      mofFhirGateway_retrieval_firstclass.md:
+  mofFhirGateway_retrieval.md:
+    title: Retrieval Interfaces
+  mofFhirGateway_retrieval_document.md:
+    title: Get document bundle interface
+  mofFhirGateway_retrieval_firstclass.md:
     title: Get first-class resource interface
-        mofFhirGateway_retrieval_firstclass_medicationrequest.md:
+  mofFhirGateway_retrieval_firstclass_medicationrequest.md:
     title: Get MedicationRequest interface
-        mofFhirGateway_retrieval_firstclass_medicationdispense.md:
+  mofFhirGateway_retrieval_firstclass_medicationdispense.md:
     title: Get MedicationDispense interface
-    mofFhirGateway_removal.md:
+  mofFhirGateway_removal.md:
     title: Logical Removal Interface
-    header-requirements.md:
-      title: HTTP Header Requirements
+  header-requirements.md:
+    title: HTTP Header Requirements
   conformance.md:
     title: Conformance
   guidance.md:
     title: Guidance
   security-and-privacy.md:
     title: Security and Privacy
-    OAuth-Developer-Guide.md:
-      title: OAuth Developer Guide for Organisation Access to MHR FHIR APIs
+  OAuth-Developer-Guide.md:
+    title: OAuth Developer Guide for Organisation Access to MHR FHIR APIs
   artifacts.html:
     title: FHIR Artefacts
-    actors.md:
-      title: Actor Definitions
-    capability-statements.md:
-      title: Capability Statements
-    profiles-and-extensions.md:
-      title: Profiles and Extensions
-    terminology.md:
-      title: Terminology
-    search-parameters.md:
-      title: Search Parameters
+  actors.md:
+    title: Actor Definitions
+  capability-statements.md:
+    title: Capability Statements
+  profiles-and-extensions.md:
+    title: Profiles and Extensions
+  terminology.md:
+    title: Terminology
+  search-parameters.md:
+    title: Search Parameters
   examples.md:
     title: Examples
   known-issues.md:
@@ -134,8 +134,8 @@ pages:
     title: Downloads
   changelog.md:
     title: Change Log
-    contributing.md:
-      title: Contributing
+  contributing.md:
+    title: Contributing
   legal.md:
     title: Licence and Legal 
 #
