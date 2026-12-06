@@ -1,9 +1,9 @@
 // Inline Medication contained within the MedicationRequest below
 Instance: med-lipitor-request-inline-1
-InstanceOf: MHR_Medication
+InstanceOf: MHR_Medication_Coexist
 Usage: #inline
 
-* meta.profile[0] = Canonical(MHR_Medication)
+* meta.profile[0] = Canonical(MHR_Medication_Coexist)
 
 * code.coding[0].system = "http://snomed.info/sct"
 * code.coding[0].code = #"27437011000036101"
@@ -26,10 +26,10 @@ Usage: #inline
 
 // Contained Encounter
 Instance: encounter-inline-example-1
-InstanceOf: MHR_EncounterXDSb
+InstanceOf: MHR_Encounter_Coexist
 Usage: #inline
 
-* meta.profile[0] = Canonical(MHR_EncounterXDSb)
+* meta.profile[0] = Canonical(MHR_Encounter_Coexist)
 * status = #finished
 * class = $v3-ActCode#AMB "ambulatory"
 * serviceType = $mhrClinicalSpecialtyCodeCS#8539-11 "Midwifery service"
@@ -42,17 +42,17 @@ Usage: #inline
 
 // Contained Organization
 Instance: organization-inline-example-1
-InstanceOf: MHR_OrganizationXDSb
+InstanceOf: MHR_Organization_Coexist
 Usage: #inline
 
-* meta.profile[0] = Canonical(MHR_OrganizationXDSb)
+* meta.profile[0] = Canonical(MHR_Organization_Coexist)
 * type = $mhrHealthcareFacilityTypeCodeCS#8511 "General Practice"
 * name = "Example Organization"
 
 // ---------------------------------------------------------------------------
 
 Instance: medicationrequest-lipitor-example-1
-InstanceOf: MHR_MedicationRequest
+InstanceOf: MHR_MedicationRequest_Coexist
 Usage: #example
 Title: "MedicationRequest Example - Lipitor Atorvastatin 20mg"
 Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 30) with 5 repeats allowed and a 7-month validity period. Represents a PBS-subsidised prescription for hyperlipidaemia with a 28-day dispense interval, generating 6 dispense events from 2026-01-12 to 2026-06-01."
@@ -76,7 +76,7 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * identifier[MHR_Information_Set_Identifier].system = $MHRInformationSetIdentifierSystem
 * identifier[MHR_Information_Set_Identifier].value = "2.25.12336700598455765556474351659180321001"
 
-* meta.profile[0] = Canonical(MHR_MedicationRequest)
+* meta.profile[0] = Canonical(MHR_Medication_Coexist)
 * status = #active
 * intent = #plan
 
@@ -120,7 +120,7 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 // ---------------------------------------------------------------------------
 
 Instance: medicationrequest-lipitor-example-2
-InstanceOf: MHR_MedicationRequest
+InstanceOf: MHR_MedicationRequest_Coexist
 Usage: #example
 Title: "MedicationRequest Example - Lipitor Atorvastatin 20mg (superseding revision)"
 Description: "Revision of medicationrequest-lipitor-example-1 that supersedes it, for example correcting the dosage instruction. The Information Instance Identifier has changed to a new value while the Information Set Identifier is unchanged, linking this revision to the same revision lineage as the superseded resource."
@@ -144,7 +144,7 @@ Description: "Revision of medicationrequest-lipitor-example-1 that supersedes it
 * identifier[MHR_Information_Set_Identifier].system = $MHRInformationSetIdentifierSystem
 * identifier[MHR_Information_Set_Identifier].value = "2.25.12336700598455765556474351659180321001"
 
-* meta.profile[0] = Canonical(MHR_MedicationRequest)
+* meta.profile[0] = Canonical(MHR_Medication_Coexist)
 * status = #active
 * intent = #plan
 

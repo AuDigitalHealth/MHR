@@ -1,19 +1,19 @@
 // ---------------------------------------------------------------------------
 // Inline MHR Medication — Lipitor atorvastatin 20 mg tablet, 30
 // Used by the text-based representation example below.
-// InstanceOf: MHR_Medication is required by contained[medication] constraint
-// in MHR_MedicationDispense.
+// InstanceOf: MHR_Medication_Coexist is required by contained[medication] constraint
+// in MHR_Medication_CoexistDispense.
 // ---------------------------------------------------------------------------
 
 Instance: med-lipitor-disp-inline-1
-InstanceOf: MHR_Medication
+InstanceOf: MHR_Medication_Coexist
 Usage: #inline
 
-// MHR_Medication named extension slices (AU Base extensions)
+// MHR_Medication_Coexist named extension slices (AU Base extensions)
 * extension[genericName].valueString = "atorvastatin"
 * extension[strength].valueString = "20 mg"
 
-// MHR_Medication named extension slices (ADHA extensions)
+// MHR_Medication_Coexist named extension slices (ADHA extensions)
 * extension[additionalTherapeuticGoodDetail].valueString = "White, oval, film-coated tablet engraved 'PD 156' on one side and '20' on the other"
 
 * code.coding[0].system = "http://snomed.info/sct"
@@ -38,10 +38,10 @@ Usage: #inline
 
 // Contained Encounter
 Instance: encounter-inline-example-2
-InstanceOf: MHR_EncounterXDSb
+InstanceOf: MHR_Encounter_Coexist
 Usage: #inline
 
-* meta.profile[0] = Canonical(MHR_EncounterXDSb)
+* meta.profile[0] = Canonical(MHR_Encounter_Coexist)
 * status = #finished
 * class = $v3-ActCode#IMP "inpatient encounter"
 * serviceType = $mhrClinicalSpecialtyCodeCS#8512-12 "Psychiatry service"
@@ -54,10 +54,10 @@ Usage: #inline
 
 // Contained Organization
 Instance: organization-inline-example-2
-InstanceOf: MHR_OrganizationXDSb
+InstanceOf: MHR_Organization_Coexist
 Usage: #inline
 
-* meta.profile[0] = Canonical(MHR_OrganizationXDSb)
+* meta.profile[0] = Canonical(MHR_Organization_Coexist)
 * type = $mhrHealthcareFacilityTypeCodeCS#8402 "Mental Health Hospitals"
 * name = "Example Organization"
 
@@ -69,7 +69,7 @@ Usage: #inline
 // ---------------------------------------------------------------------------
 
 Instance: medicationdispense-lipitor-example-1
-InstanceOf: MHR_MedicationDispense
+InstanceOf: MHR_MedicationDispense_Coexist
 Usage: #example
 Title: "MHR MedicationDispense Example - Lipitor 20mg"
 Description: "Example MHR MedicationDispense for Lipitor (atorvastatin 20 mg tablet, 30),  SNOMED CT code 27437011000036101. Demonstrates text-based quantity representation using the ADHA Medication Dispense Quantity Description extension in place of structured quantity data."

@@ -5,17 +5,14 @@ Severity: #error
 Expression: "$this.hasValue() implies $this.toString().length() >= 10"
 * requirements = "The whenHandedOver date precision is required in order to satisfy the population into the MHR RLS fields"
 
+//  ===============================================================================
 
-// MHR MedicationDispense Profile
-// Derived from AU Core MedicationDispense, provides common constraints intended
-// for broader reuse across ADHA medication dispense mappings.
-
-Profile: MHR_MedicationDispense
+Profile: MHR_MedicationDispense_Coexist
 Parent: http://hl7.org.au/fhir/core/StructureDefinition/au-core-medicationdispense
-Id: mhr-medicationdispense
-Title: "MHR MedicationDispense"
-Description: "This profile defines a preliminary MHR MedicationDispense structure and is derived from AU Core MedicationDispense. It supports native FHIR vendor systems as well as medication dispense data originating from CDA documents."
-* ^purpose = "The purpose of this profile is to allow exchange of dispense content as a first-class resource with the My Health Record FHIR API Gateway."
+Id: mhr-medicationdispense-coexist
+Title: "MHR MedicationDispense Coexist"
+Description: "This profile defines a preliminary MHR MedicationDispense structure and is derived from AU Core MedicationDispense. It supports coexistence of medication dispense data in both CDA and FHIR formats and ensures proper indexing and retrieval within the MHR system."
+* ^purpose = "The purpose of this profile is to represent medication dispense events in the MHR system to support indexing and retrieval mechanisms necessary for the coexistence of CDA and FHIR format artefacts."
 * ^status = #draft
 * ^experimental = true
 
@@ -28,14 +25,14 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
     encounter 1..1 and
     organization 1..1
 
-* contained[medication] only MHR_Medication
+* contained[medication] only MHR_Medication_Coexist
 * contained[medication] MS
 * contained[medication] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * contained[medication] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * contained[medication] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * contained[medication] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-* contained[encounter] only MHR_EncounterXDSb
+* contained[encounter] only MHR_Encounter_Coexist
 * contained[encounter] ^short = "Encounter used to support MHR indexing and retrieval mechanisms"
 * contained[encounter] MS
 * contained[encounter] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
@@ -43,7 +40,7 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * contained[encounter] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * contained[encounter] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-* contained[organization] only MHR_OrganizationXDSb
+* contained[organization] only MHR_Organization_Coexist
 * contained[organization] ^short = "Organization used to support MHR indexing and retrieval mechanisms"
 * contained[organization] MS
 * contained[organization] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
@@ -55,7 +52,6 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
     Medication_Dispense_Unique_Prescription_Number_String named uniquePrescriptionNumber 0..1 and
     Medication_Dispense_Repeat_Status_Code named repeatStatus 0..1 and
     Medication_Dispense_Maximum_Number_Of_Repeats named maximumNumberOfRepeats 0..1
-    // Source_CDA_Document_Identifier named sourceCDADocumentId 0..1
 
 * extension[uniquePrescriptionNumber] MS
 * extension[uniquePrescriptionNumber] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
@@ -75,12 +71,6 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * extension[maximumNumberOfRepeats] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * extension[maximumNumberOfRepeats] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-// * extension[sourceCDADocumentId] MS
-// * extension[sourceCDADocumentId] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-// * extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
-// * extension[sourceCDADocumentId] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
-// * extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
-
 * identifier ^slicing.discriminator.type = #profile
 * identifier ^slicing.discriminator.path = "$this"
 * identifier ^slicing.rules = #open
@@ -94,13 +84,10 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * identifier[localDispenseId] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * identifier[localDispenseId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-// NOTE: medication[x] already inherits an obligation pair from AU Core.
-// SUSHI cannot cleanly add a second obligation pair alongside it without
-// corrupting the output (see Medication.fsh note). Relying on inherited obligation.
-* medication[x] only Reference(MHR_Medication)
+* medication[x] only Reference(MHR_Medication_Coexist)
 * medication[x] MS
 
-* medicationReference only Reference(MHR_Medication)
+* medicationReference only Reference(MHR_Medication_Coexist)
 * medicationReference ^type[0].aggregation[+] = #contained
 
 * medicationReference MS
@@ -116,7 +103,7 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * subject MS
 
 * context 1..1
-* context only Reference(MHR_EncounterXDSb)
+* context only Reference(MHR_Encounter_Coexist)
 * context ^type[0].aggregation[+] = #contained
 
 * context MS
@@ -125,8 +112,6 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * context ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * context ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-// NOTE: performer already inherits an obligation pair from AU Core. See
-// Medication.fsh note for why a second obligation pair cannot be added cleanly.
 * performer 1..*
 * performer MS
 
@@ -142,7 +127,7 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 
 * status MS
 
-* authorizingPrescription only Reference(MHR_MedicationRequest)
+* authorizingPrescription only Reference(MHR_MedicationRequest_Coexist)
 
 * authorizingPrescription MS
 

@@ -5,16 +5,14 @@ Severity: #error
 Expression: "$this.hasValue() implies $this.toString().length() >= 10"
 * requirements = "The authoredOn date precision is required in order to satisfy the population into the MHR RLS fields"
 
-// MHR MedicationRequest Profile
-// Derived from AU Core MedicationRequest, provides common constraints intended
-// for broader reuse across ADHA medication request mappings.
+// ===============================================================================
 
-Profile: MHR_MedicationRequest
+Profile: MHR_MedicationRequest_Coexist
 Parent: http://hl7.org.au/fhir/core/StructureDefinition/au-core-medicationrequest
-Id: mhr-medicationrequest
-Title: "MHR MedicationRequest"
-Description: "This profile defines a preliminary MHR MedicationRequest structure and is derived from AU Core MedicationRequest. It supports native FHIR vendor systems as well as medication prescription data originating from CDA documents."
-* ^purpose = "The purpose of this profile is to allow exchange of prescription content as a first-class resource with the My Health Record FHIR API Gateway."
+Id: mhr-medicationrequest-coexist
+Title: "MHR MedicationRequest Coexist"
+Description: "This profile defines a preliminary MHR MedicationRequest structure and is derived from AU Core MedicationRequest. It supports coexistence of medication request data in both CDA and FHIR formats and ensures proper indexing and retrieval within the MHR system."
+* ^purpose = "The purpose of this profile is to represent medication requests in the MHR system to support indexing and retrieval mechanisms necessary for the coexistence of CDA and FHIR format artefacts."
 * ^status = #draft
 * ^experimental = true
 
@@ -27,14 +25,14 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
     encounter 1..1 and
     organization 1..1
 
-* contained[medication] only MHR_Medication
+* contained[medication] only MHR_Medication_Coexist
 * contained[medication] MS
 * contained[medication] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * contained[medication] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * contained[medication] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * contained[medication] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-* contained[encounter] only MHR_EncounterXDSb
+* contained[encounter] only MHR_Encounter_Coexist
 * contained[encounter] ^short = "Encounter used to support MHR indexing and retrieval mechanisms"
 * contained[encounter] MS
 * contained[encounter] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
@@ -42,22 +40,13 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * contained[encounter] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * contained[encounter] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-* contained[organization] only MHR_OrganizationXDSb
+* contained[organization] only MHR_Organization_Coexist
 * contained[organization] ^short = "Organization used to support MHR indexing and retrieval mechanisms"
 * contained[organization] MS
 * contained[organization] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * contained[organization] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * contained[organization] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * contained[organization] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
-
-// * extension contains
-//     Source_CDA_Document_Identifier named sourceCDADocumentId 0..1
-
-// * extension[sourceCDADocumentId] MS
-// * extension[sourceCDADocumentId] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
-// * extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
-// * extension[sourceCDADocumentId] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
-// * extension[sourceCDADocumentId] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * dispenseRequest.quantity.extension contains
     Medication_Dispense_Quantity_Description named quantityDescription 0..1
@@ -101,15 +90,12 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * identifier[MHR_Information_Set_Identifier] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * identifier[MHR_Information_Set_Identifier] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-// NOTE: medication[x] already inherits an obligation pair from AU Core.
-// SUSHI cannot cleanly add a second obligation pair alongside it without
-// corrupting the output. Relying on the inherited obligation.
-* medication[x] only Reference(MHR_Medication)
+* medication[x] only Reference(MHR_Medication_Coexist)
 * medication[x] MS
 
 * medicationReference 1..
 * medicationReference MS
-* medicationReference only Reference(MHR_Medication)
+* medicationReference only Reference(MHR_Medication_Coexist)
 * medicationReference ^type[0].aggregation[+] = #contained
 
 * subject.identifier 1..1
@@ -123,7 +109,7 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * subject MS
 
 * encounter 1..1
-* encounter only Reference(MHR_EncounterXDSb)
+* encounter only Reference(MHR_Encounter_Coexist)
 * encounter ^type[0].aggregation[+] = #contained
 
 * encounter MS
