@@ -35,7 +35,7 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * contained[medication] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * contained[encounter] only MHR_EncounterXDSb
-* contained[encounter] ^short = "Encounter used to populate MHR XDS.b metadata fields"
+* contained[encounter] ^short = "Encounter used to support MHR indexing and retrieval mechanisms"
 * contained[encounter] MS
 * contained[encounter] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * contained[encounter] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
@@ -43,7 +43,7 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * contained[encounter] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * contained[organization] only MHR_OrganizationXDSb
-* contained[organization] ^short = "Organization used to populate MHR XDS.b metadata fields"
+* contained[organization] ^short = "Organization used to support MHR indexing and retrieval mechanisms"
 * contained[organization] MS
 * contained[organization] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * contained[organization] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
