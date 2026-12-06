@@ -4,7 +4,7 @@
 
 ### Overview
 
-This page describes the common pattern for retrieving document-style clinical content from the MHR FHIR API Gateway, once it has been located via discovery (see [MHR FHIR API Gateway - Get document list](mofFhirGateway_discovery_document.html)). Retrieval returns the complete, immutable [MHR Document Bundle](StructureDefinition-mhr-documentbundle.html) - a FHIR `Bundle` of type `document` containing the [MHR Composition](StructureDefinition-mhr-composition.html) and the clinical content it indexes.
+This page describes the common pattern for retrieving document-style clinical content from the MHR FHIR API Gateway, once it has been located via discovery (see [MHR FHIR API Gateway - Get document list](mofFhirGateway_discovery_document.html)). Retrieval returns the complete, immutable document Bundle - a FHIR `Bundle` of type `document` containing a Composition and the clinical content it indexes.
 
 There are two related retrieval patterns:
 
@@ -97,7 +97,7 @@ Once a DocumentReference has been obtained via discovery, a client **MAY** inste
 GET /DocumentReference/{id}
 ```
 
-followed by resolving the `content.attachment.url` value to obtain the referenced [MHR Document Bundle](StructureDefinition-mhr-documentbundle.html).
+followed by resolving the `content.attachment.url` value to obtain the referenced document Bundle.
 
 ### Search response
 

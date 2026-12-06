@@ -4,7 +4,7 @@
 
 ### Overview
 
-This page describes the common pattern for uploading document-style clinical content to the MHR FHIR API Gateway as a complete FHIR Clinical Document, following the architecture defined by the [HL7 International FHIR Clinical Documents Implementation Guide](http://hl7.org/fhir/uv/fhir-clinical-document). The document itself is a FHIR `Bundle` of type `document`, conforming to the [MHR Document Bundle](StructureDefinition-mhr-documentbundle.html) profile, whose first entry is a [MHR Composition](StructureDefinition-mhr-composition.html) indexing the remaining clinical content entries.
+This page describes the common pattern for uploading document-style clinical content to the MHR FHIR API Gateway as a complete FHIR Clinical Document, following the architecture defined by the [HL7 International FHIR Clinical Documents Implementation Guide](http://hl7.org/fhir/uv/fhir-clinical-document). The document itself is a FHIR `Bundle` of type `document`, whose first entry is a Composition resource indexing the remaining clinical content entries.
 
 The uploading client shall post the FHIR `Bundle` of type `document` to the MHR FHIR API Gateway to the Bundle endpoint and that Bundle is stored in the MHR National Repository Service (NRS). However, thenMHR system will generate a corresponding `DocumentReference` resource to represent the uploaded document in the registry as well as extract (as yet unspecified) clinical resources from the submitted Bundle. The MHR system will also maintain the linkage between the `DocumentReference` and the original document Bundle with a generated Provenance resource.
 
@@ -45,7 +45,7 @@ sequenceDiagram
 
 ##### Overview of steps
 
-1. The FHIR Client sends a `POST` request to the MHR API Gateway base URL with a FHIR `document` [MHR Document Bundle](StructureDefinition-mhr-documentbundle.html) entry.
+1. The FHIR Client sends a `POST` request to the MHR API Gateway base URL with a FHIR `document`.
 2. The MHR API Gateway sends the transaction for internal processing.
 3. The internal processing layer generates a DocumentReference instance based on the submitted document Bundle.
 4. The internal processing layer extracts the individual clinical resources from the document Bundle.
@@ -74,7 +74,7 @@ Refer to the [HTTP header requirements](header-requirements.html) page for detai
 
 #### Request body
 
-The body **SHALL** contain a `Bundle` resource of type `document` conforming to the [MHR Document Bundle](StructureDefinition-mhr-documentbundle.html) profile. Its first entry **SHALL** be a `Composition` conforming to the [MHR Composition](StructureDefinition-mhr-composition.html) profile.
+The body **SHALL** contain a `Bundle` resource of type `document`. Its first entry **SHALL** be a `Composition` resource.
 
 ### Outputs
 
