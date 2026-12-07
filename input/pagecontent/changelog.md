@@ -2,6 +2,17 @@ All notable changes to this Implementation Guide are documented on this page.
 
 Interested in contributing to this IG? See the [Contributing guide](contributing.html) for how to raise issues and propose changes.
 
+### Release 26.0.0 Snapshot 2
+
+- Publication date: 2024-12-TBD (git tag `v26.0.0-snapshot-2`)
+- Publication status: second preview version for public consultation
+- Based on FHIR version: 4.0.1
+
+#### Summary of Substantive Changes
+
+- Add Practitioner profile with coexistence support for inter-format compatibility
+- 
+
 ### Release 26.0.0 Snapshot 1
 
 - Publication date: 2024-12-07 (git tag `v26.0.0-snapshot-1`)
