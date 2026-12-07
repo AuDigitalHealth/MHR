@@ -78,6 +78,8 @@ The sequence has the following steps:
 
 **Registration Parameters**
 
+<div class="mhr-styled-table" markdown="1">
+
 | Parameter | Optionality | Details |
 | --- | --- | --- |
 |`client_name` |Optional |Human-readable name of the client to be presented to the user. |
@@ -90,6 +92,8 @@ The sequence has the following steps:
 |`platform` |Mandatory |A string that identifies the Operating System or the technology platform (a Server Software name and version) in which a client is deployed, configured, secured and managed. |
 |`digital_health_system`  |Mandatory  |A string indicating which digital health system the client requires access to. Fixed to “system.mhr.b2b.v2”.|
 |`scope`  |Mandatory  |A single string containing a space-separated list scope that the client is registering for.  The scope values presented in the  request cannot exceed the scope recorded for the software product in the Register of Conformance. |
+
+</div>
 
  **Example Request**
 
@@ -232,6 +236,8 @@ The sequence has the following steps:
 
 **Token Request Parameters**
 
+<div class="mhr-styled-table" markdown="1">
+
 |Parameter  |Optionality  |Details  |
 | --- | --- | --- |
 |`client_id`  |Mandatory  |The `client_id` assigned by the MHR Authorisation Service upon successful client registration|
@@ -240,6 +246,8 @@ The sequence has the following steps:
 |`accessing_org_name` |Mandatory  |The name of the organisation associated with `accessing_org_id`.|
 |`alternate_org_name` |Optional |Alternate name of the accessing organisation.|
 |`scope`  |Mandatory  |Scope reflecting the requested access to the MHR system. The scope in the access token request cannot exceed the scope registered for the client. |
+
+</div>
 
 **Example Request**
 
@@ -274,15 +282,21 @@ scope=MedicationRequest.scrud%20MedicationDispense.scrud
 
 The successful access token response will contain the following details:
 
+<div class="mhr-styled-table" markdown="1">
+
 |Parameter  |Optionality  |Details|
 | --- | --- | --- |
 |`access_token` |Mandatory  |The MHR Authorisation Service generated JWT|
 |`token_type` |Mandatory  |Fixed: set to “Bearer”|
 |`expires_in` |Mandatory  |The lifetime in seconds of the access token. Not more than 3600 seconds (60 minutes)|
 
+</div>
+
 **Access Token JWT Structure**
 
 ***Header***
+
+<div class="mhr-styled-table" markdown="1">
 
 |Parameter  |Optionality  |Details|
 | --- | --- | --- |
@@ -290,7 +304,11 @@ The successful access token response will contain the following details:
 |`typ`  |Mandatory  |Type: Fixed value: JWT|
 |`kid`  |Mandatory  |Key identifier to pick the MHR Authorisation Service public key from JWKS for signature validation.|
 
+</div>
+
 ***Payload***
+
+<div class="mhr-styled-table" markdown="1">
 
 |Parameter  |Optionality  |Details|
 | --- | --- | --- |
@@ -311,6 +329,8 @@ The successful access token response will contain the following details:
 |`accessing_org_name` |Mandatory  |The name of the organisation associated with accessing_org_id.|
 |`alternate_org_name` |Optional |Alternate name of the accessing organisation.|
 |`scope`  |Mandatory  |Scope reflecting the authorised access granted to the client.|
+
+</div>
 
 ***Signature***
 

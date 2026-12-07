@@ -63,10 +63,14 @@ GET /Bundle?[searchParameters]
 
 #### Search Parameters
 
+<div class="mhr-styled-table" markdown="1">
+
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
 | `patient.identifier` | The IHI of the patient for whom to retrieve the document, in `system\|value` form. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
 | `identifier` | The business identifier of the document Bundle, in `system\|value` form. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
+
+</div>
 
 ##### Parameter: `patient.identifier`
 

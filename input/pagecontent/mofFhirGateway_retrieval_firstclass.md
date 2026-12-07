@@ -65,12 +65,16 @@ GET /<ResourceType>?[searchParameters]
 
 The search parameters supported that are common across resource types are as follows. 
 
+<div class="mhr-styled-table" markdown="1">
+
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
 | `patient.identifier` | The IHI of the patient for whom to retrieve resources, in `system\|value` form. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
 | `identifier` | The business identifier of the specific resource instance, in `system\|value` form. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
 | `_count` | Requested result page size for paginated results. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
 | `_offset` | Offset for paginated results. Positive integer. Default 0. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
+
+</div>
 
 ##### Parameter: `patient.identifier`
 

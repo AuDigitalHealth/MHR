@@ -31,9 +31,13 @@ MHR-Client-Username: Dr. Frank Devine
 
 In addition to the common search parameters described on the [MHR FHIR API Gateway - Get first-class resource](mofFhirGateway_retrieval_firstclass.html) page, MedicationDispense retrieval supports the following resource-specific parameter:
 
+<div class="mhr-styled-table" markdown="1">
+
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
 | `whenhandedover` | One or two date bounds for list retrieval. | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
+
+</div>
 
 ##### Parameter: `whenhandedover`
 

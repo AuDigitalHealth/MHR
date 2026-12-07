@@ -71,12 +71,16 @@ GET /DocumentReference?[searchParameters]
 
 The search parameters supported are as follows.
 
+<div class="mhr-styled-table" markdown="1">
+
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
 | `patient` | The patient for whom to list documents, referenced by IHI. | [reference](https://hl7.org/fhir/R4/search.html#reference) | REQUIRED |
 | `type` | The LOINC (or other) document type code to filter by. | [token](https://hl7.org/fhir/R4/search.html#token) | OPTIONAL |
 | `date` | Optional date bound when retrieving a list of documents. | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
 | `status` | The DocumentReference status to filter by, for example `current`. | [token](https://hl7.org/fhir/R4/search.html#token) | OPTIONAL |
+
+</div>
 
 ##### Parameter: `patient`
 
