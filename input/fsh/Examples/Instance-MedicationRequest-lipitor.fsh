@@ -76,7 +76,7 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * identifier[MHR_Information_Set_Identifier].system = $MHRInformationSetIdentifierSystem
 * identifier[MHR_Information_Set_Identifier].value = "2.25.12336700598455765556474351659180321001"
 
-* meta.profile[0] = Canonical(MHR_Medication_Coexist)
+* meta.profile[0] = Canonical(MHR_MedicationRequest_Coexist)
 * status = #active
 * intent = #plan
 
@@ -144,7 +144,7 @@ Description: "Revision of medicationrequest-lipitor-example-1 that supersedes it
 * identifier[MHR_Information_Set_Identifier].system = $MHRInformationSetIdentifierSystem
 * identifier[MHR_Information_Set_Identifier].value = "2.25.12336700598455765556474351659180321001"
 
-* meta.profile[0] = Canonical(MHR_Medication_Coexist)
+* meta.profile[0] = Canonical(MHR_MedicationRequest_Coexist)
 * status = #active
 * intent = #plan
 

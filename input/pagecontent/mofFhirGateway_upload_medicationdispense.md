@@ -6,7 +6,7 @@ This page describes the MedicationDispense-specific requirements and examples fo
 
 ### MedicationDispense upload inputs
 
-The request **SHALL** use the common first-class upload interaction and submit a single `MedicationDispense` that conforms to the [MHR_MedicationDispense](StructureDefinition-mhr-MedicationDispense.html) profile.
+The request **SHALL** use the common first-class upload interaction and submit a single `MedicationDispense` that conforms to the [MHR_MedicationDispense_Coexist](StructureDefinition-mhr-medicationdispense-coexist.html) profile.
 
 For example:
 
@@ -25,7 +25,7 @@ MHR-Client-Username: Dr. Frank Devine
 
 ### MedicationDispense-specific processing
 
-The API Gateway instigates validation of the submitted resource against `MHR_MedicationDispense`, including terminology requirements, as described in the common upload pattern. 
+The API Gateway instigates validation of the submitted resource against `MHR_MedicationDispense_Coexist`, including terminology requirements, as described in the common upload pattern. 
 
 ### MedicationDispense-specific outputs
 

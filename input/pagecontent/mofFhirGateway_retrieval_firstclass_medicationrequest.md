@@ -14,7 +14,7 @@ This page describes retrieval of a MedicationRequest first-class resource by its
 
 ### Get MedicationRequest API inputs
 
-The `identifier` parameter value is the Information Instance Identifier (system `http://ns.electronichealth.net.au/id/information-instance-identifier`) of the MedicationRequest to retrieve, as defined by the [MHR_MedicationRequest](StructureDefinition-mhr-medicationrequest.html) profile.
+The `identifier` parameter value is the Information Instance Identifier (system `http://ns.electronichealth.net.au/id/information-instance-identifier`) of the MedicationRequest to retrieve, as defined by the [MHR_MedicationRequest_Coexist](StructureDefinition-mhr-medicationrequest-coexist.html) profile.
 
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 

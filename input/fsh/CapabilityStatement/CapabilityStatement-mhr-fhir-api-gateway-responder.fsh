@@ -70,11 +70,11 @@ All errors are returned as an OperationOutcome.
 * rest.resource[=].extension[0].valueCode = #GET
 
 // supported profiles
-* rest.resource[=].supportedProfile[0] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medicationrequest"
+* rest.resource[=].supportedProfile[0] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medicationrequest-coexist"
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medication"
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medication-coexist"
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
@@ -89,7 +89,7 @@ All errors are returned as an OperationOutcome.
 * rest.resource[=].documentation = """
 Only the search parameters listed in the following table are supported.
 
-Medication resources **SHALL** be contained within the MedicationRequest resources and are not directly uploaded nor are searchable. However as contained resources they **SHALL** conform to the [MHR Medication](StructureDefinition-mhr-medication.html) profile.
+Medication resources **SHALL** be contained within the MedicationRequest resources and are not directly uploaded nor are searchable. However as contained resources they **SHALL** conform to the [MHR Medication Coexist](StructureDefinition-mhr-medication-coexist.html) profile.
 """
 
 // Conditional create/update are not currently supported
@@ -270,11 +270,11 @@ Medication resources **SHALL** be contained within the MedicationRequest resourc
 * rest.resource[=].extension[0].valueCode = #GET
 
 // supported profiles
-* rest.resource[=].supportedProfile[0] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medicationdispense"
+* rest.resource[=].supportedProfile[0] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medicationdispense-coexist"
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
-* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medication"
+* rest.resource[=].supportedProfile[+] = "http://digitalhealth.gov.au/fhir/mhr/StructureDefinition/mhr-medication-coexist"
 * rest.resource[=].supportedProfile[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension[0].valueCode = #SHALL
 
@@ -289,7 +289,7 @@ Medication resources **SHALL** be contained within the MedicationRequest resourc
 * rest.resource[=].documentation = """
 Only the search parameters listed in the following table are supported.
 
-Medication resources **SHALL** be contained within the MedicationDispense resources and are not directly uploaded nor are searchable. However as contained resources they **SHALL** conform to the [MHR Medication](StructureDefinition-mhr-medication.html) profile.
+Medication resources **SHALL** be contained within the MedicationDispense resources and are not directly uploaded nor are searchable. However as contained resources they **SHALL** conform to the [MHR Medication Coexist](StructureDefinition-mhr-medication-coexist.html) profile.
 """
 
 // Conditional create/update are not currently supported
