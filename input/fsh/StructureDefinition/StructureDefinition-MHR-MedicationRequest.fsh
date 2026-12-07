@@ -16,14 +16,15 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * ^status = #draft
 * ^experimental = false
 
-* contained 3..3
+* contained 4..4
 * contained ^slicing.discriminator[0].type = #type
 * contained ^slicing.discriminator[=].path = "$this"
 * contained ^slicing.rules = #closed
 
 * contained contains medication 1..1 and
     encounter 1..1 and
-    organization 1..1
+    organization 1..1 and
+    practitioner 1..1
 
 * contained[medication] only MHR_Medication_Coexist
 * contained[medication] MS
@@ -47,6 +48,14 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * contained[organization] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * contained[organization] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * contained[organization] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
+
+* contained[practitioner] only MHR_Practitioner_Coexist
+* contained[practitioner] ^short = "Practitioner used to support MHR indexing and retrieval mechanisms"
+* contained[practitioner] MS
+* contained[practitioner] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
+* contained[practitioner] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+* contained[practitioner] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
+* contained[practitioner] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * dispenseRequest.quantity.extension contains
     Medication_Dispense_Quantity_Description named quantityDescription 0..1
@@ -175,12 +184,10 @@ Description: "This profile defines a preliminary MHR MedicationRequest structure
 * authoredOn ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 * authoredOn obeys const-1-authoredOn-value-precision
 
-* requester.identifier 1..1
-// * requester.identifier only $HPIIprofile
-* requester.identifier MS
-* requester.identifier ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
-* requester.identifier ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
-* requester.identifier ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
-* requester.identifier ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
-
 * requester MS
+* requester only Reference(MHR_Practitioner_Coexist)
+* requester ^type[0].aggregation[+] = #contained
+* requester ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
+* requester ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+* requester ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
+* requester ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
