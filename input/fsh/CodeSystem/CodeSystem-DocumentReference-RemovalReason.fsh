@@ -11,7 +11,7 @@ Description: "The DocumentReference Removal Reason code system defines concepts 
 * ^purpose = "To classify the reason a DocumentReference has been flagged as removed in the My Health Record (MHR) system."
 * ^url = "http://digitalhealth.gov.au/fhir/cc/CodeSystem/documentreference-removal-reason-cs"
 * ^status = #draft
-* ^experimental = true
+* ^experimental = false
 * ^caseSensitive = true
 * ^content = #complete
 * ^count = 3

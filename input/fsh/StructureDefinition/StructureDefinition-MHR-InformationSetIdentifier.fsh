@@ -10,7 +10,7 @@ Description: "This identifier profile defines a unique business identifier for a
 
 * ^purpose = "The purpose of this profile is to define a unique identifier for each set of related FHIR resources within the MHR, ensuring that all resources belonging to the same logical set or revision lineage can be distinctly referenced and retrieved."
 * ^status = #draft
-* ^experimental = true
+* ^experimental = false
 * . ^short = "MHR Information Set Identifier"
 
 // Commented out as of Nov 2026 as the below made-up type coding will need to be created in consultation with the AU FHIR community.

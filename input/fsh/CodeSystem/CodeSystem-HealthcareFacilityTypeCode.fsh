@@ -9,7 +9,7 @@ Description: "The Healthcare Facility Type code system defines concepts used to 
 * ^purpose = "To classify the type of healthcare facility or organisation participating in the MHR system and is used to support MHR indexing and retrieval mechanisms via the metadata field Healthcare Facility Type Code"
 * ^url = "http://digitalhealth.gov.au/fhir/mhr/CodeSystem/mhr-healthcare-facility-type-cs"
 * ^status = #draft
-* ^experimental = true
+* ^experimental = false
 * ^caseSensitive = true
 * ^content = #complete
 * ^count = 35

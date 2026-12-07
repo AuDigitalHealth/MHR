@@ -10,7 +10,7 @@ Description: "The Clinical Specialty Code code system defines concepts used to c
 * ^purpose = "To classify the clinical specialty of healthcare providers participating in the MHR system and is used to support MHR indexing and retrieval mechanisms via the metadata field `Clinical Specialty Code`"
 * ^url = "http://digitalhealth.gov.au/fhir/mhr/CodeSystem/mhr-clinical-specialty-code-cs"
 * ^status = #draft
-* ^experimental = true
+* ^experimental = false
 * ^caseSensitive = true
 * ^content = #complete 
 * ^count = 184

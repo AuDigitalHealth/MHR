@@ -14,7 +14,7 @@ Title: "MHR MedicationRequest Coexist"
 Description: "This profile defines a preliminary MHR MedicationRequest structure and is derived from AU Core MedicationRequest. It supports coexistence of medication request data in both CDA and FHIR formats and ensures proper indexing and retrieval within the MHR system."
 * ^purpose = "The purpose of this profile is to represent medication requests in the MHR system to support indexing and retrieval mechanisms necessary for the coexistence of CDA and FHIR format artefacts."
 * ^status = #draft
-* ^experimental = true
+* ^experimental = false
 
 * contained 3..3
 * contained ^slicing.discriminator[0].type = #type

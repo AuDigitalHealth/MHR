@@ -5,7 +5,7 @@ Title: "MHR Medication Coexist"
 Description: "This profile defines a preliminary MHR Medication structure and is derived from AU Core Medication. It supports coexistence of medication data in both CDA and FHIR formats."
 * ^purpose = "The purpose of this profile is to represent medication events in the MHR system to support indexing and retrieval mechanisms necessary for the coexistence of CDA and FHIR format artefacts."
 * ^status = #draft
-* ^experimental = true
+* ^experimental = false
 
 * extension contains
     Medication_Formula_String named formula 0..1 and
