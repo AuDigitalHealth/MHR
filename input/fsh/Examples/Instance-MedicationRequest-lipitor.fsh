@@ -49,6 +49,17 @@ Usage: #inline
 * type = $mhrHealthcareFacilityTypeCodeCS#8511 "General Practice"
 * name = "Example Organization"
 
+// Contained Practitioner
+Instance: practitioner-inline-example-2
+InstanceOf: MHR_Practitioner_Coexist
+Usage: #inline
+
+* meta.profile[0] = Canonical(MHR_Practitioner_Coexist)
+* identifier[hpii].value = "8003618233389278"
+* name.family = "Devine"
+* name.given[0] = "Frank"
+* name.prefix[0] = "Dr" 
+
 // ---------------------------------------------------------------------------
 
 Instance: medicationrequest-lipitor-example-1
@@ -60,6 +71,7 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * contained[medication] = med-lipitor-request-inline-1
 * contained[encounter] = encounter-inline-example-1
 * contained[organization] = organization-inline-example-1
+* contained[practitioner] = practitioner-inline-example-2
 
 * identifier[AULocalPrescriptionIdentifier].type.coding = $v2-0203-au#LPN "Local Prescription Number"
 * identifier[AULocalPrescriptionIdentifier].system = "urn:oid:1.2.36.1.2001.1005.52"
@@ -92,9 +104,7 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 
 * authoredOn = "2026-01-12"
 
-* requester.identifier.system = "http://ns.electronichealth.net.au/id/hi/hpii/1.0"
-* requester.identifier.value = "8003618233389278"
-* requester.display = "Dr. Frank Devine"
+* requester = Reference(practitioner-inline-example-2)
 
 * reasonCode.text = "Hyperlipidaemia"
 
@@ -128,6 +138,7 @@ Description: "Revision of medicationrequest-lipitor-example-1 that supersedes it
 * contained[medication] = med-lipitor-request-inline-1
 * contained[encounter] = encounter-inline-example-1
 * contained[organization] = organization-inline-example-1
+* contained[practitioner] = practitioner-inline-example-2
 
 * identifier[AULocalPrescriptionIdentifier].type.coding = $v2-0203-au#LPN "Local Prescription Number"
 * identifier[AULocalPrescriptionIdentifier].system = "urn:oid:1.2.36.1.2001.1005.52"
@@ -160,9 +171,7 @@ Description: "Revision of medicationrequest-lipitor-example-1 that supersedes it
 
 * authoredOn = "2026-01-12"
 
-* requester.identifier.system = "http://ns.electronichealth.net.au/id/hi/hpii/1.0"
-* requester.identifier.value = "8003618233389278"
-* requester.display = "Dr. Frank Devine"
+* requester = Reference(practitioner-inline-example-2)
 
 * reasonCode.text = "Hyperlipidaemia"
 

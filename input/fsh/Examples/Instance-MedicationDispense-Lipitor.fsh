@@ -61,6 +61,16 @@ Usage: #inline
 * type = $mhrHealthcareFacilityTypeCodeCS#8402 "Mental Health Hospitals"
 * name = "Example Organization"
 
+// Contained Practitioner
+Instance: practitioner-inline-example-1
+InstanceOf: MHR_Practitioner_Coexist
+Usage: #inline
+
+* meta.profile[0] = Canonical(MHR_Practitioner_Coexist)
+* identifier[hpii].value = "8003613233384668"
+* name.family = "Ford"
+* name.given[0] = "Dean"
+* name.prefix[0] = "Mr"
 
 // ---------------------------------------------------------------------------
 // MHR MedicationDispense — Lipitor 20mg (text-based representation)
@@ -77,6 +87,7 @@ Description: "Example MHR MedicationDispense for Lipitor (atorvastatin 20 mg tab
 * contained[medication] = med-lipitor-disp-inline-1
 * contained[encounter] = encounter-inline-example-2
 * contained[organization] = organization-inline-example-2
+* contained[practitioner] = practitioner-inline-example-1
 
 // * extension[sourceCDADocumentId].valueIdentifier.type = $ADHAIdentifierTypeCS#CDII "CDA Instance Identifier"
 // * extension[sourceCDADocumentId].valueIdentifier.system = "urn:ietf:rfc:3986"
@@ -104,9 +115,7 @@ Description: "Example MHR MedicationDispense for Lipitor (atorvastatin 20 mg tab
 
 * context = Reference(encounter-inline-example-2)
 
-* performer.actor.identifier.system = "http://ns.electronichealth.net.au/id/hi/hpii/1.0"
-* performer.actor.identifier.value = "8003613233384668"
-* performer.actor.display = "Dean Ford"
+* performer.actor = Reference(practitioner-inline-example-1)
 
 // Text-based representation — human-readable quantity description string
 * quantity.extension[quantityDescription].valueString = "30 tablets"
