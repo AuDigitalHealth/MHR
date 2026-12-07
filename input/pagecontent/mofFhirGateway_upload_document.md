@@ -14,9 +14,9 @@ The uploading client shall post the FHIR `Bundle` of type `document` to the MHR 
 
 The submitting client is assumed to have the necessary authentication and authorisation to perform the upload operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
 
-### Upload process for newly submitted document Bundles
+### Upload Process for Newly Submitted Document Bundles
 
-#### Sequence diagram
+#### Sequence Diagram
 
 In the following highly simplified sequence diagram, the common upload interactions for document-style content is illustrated, showing the flow from the FHIR Client to the MHR FHIR API Gateway, internal processing, and persistence in the MHR National Repository Service (NRS).
 
@@ -43,7 +43,7 @@ sequenceDiagram
   end
 ```
 
-##### Overview of steps
+#### Overview of Steps
 
 1. The FHIR Client sends a `POST` request to the MHR API Gateway base URL with a FHIR `document`.
 2. The MHR API Gateway sends the transaction for internal processing.
@@ -54,7 +54,7 @@ sequenceDiagram
 7. The MHR NRS persists the artefacts.
 8. The MHR NRS returns the persistence result to the MHR API Gateway.
 9. The MHR API Gateway returns a `201 Created` response with an `OperationOutcome` when the submission is successful.
-4. When processing fails, the MHR API Gateway returns an error response to the submitting client with an `OperationOutcome`.
+10. When processing fails, the MHR API Gateway returns an error response to the submitting client with an `OperationOutcome`.
 
 ### Inputs
 
@@ -72,7 +72,7 @@ POST <external-base-url>/Bundle
 
 Refer to the [HTTP header requirements](header-requirements.html) page for details.
 
-#### Request body
+#### Request Body
 
 The body **SHALL** contain a `Bundle` resource of type `document`. Its first entry **SHALL** be a `Composition` resource.
 
@@ -397,7 +397,7 @@ A single Provenance resource is created linking the source document to all extra
 }
 ```
 
-#### Step 5: Response to submitting client
+#### Step 5: Response to Submitting Client
 
 **Response:**
 

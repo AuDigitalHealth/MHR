@@ -15,9 +15,9 @@ Resource-specific pages identify the supported resource type, the applicable pro
 
 The submitting client is assumed to have the necessary authentication and authorisation to perform the upload operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
 
-### Upload process for newly submitted first-class FHIR resources
+### Upload Process for Newly Submitted First-Class FHIR Resources
 
-#### Sequence diagram
+#### Sequence Diagram
 
 In the following sequence diagram, the common upload interactions for first-class FHIR resources is illustrated, showing the flow from the FHIR Client to the MHR FHIR API Gateway, internal processing, and persistence in the MHR National Repository Service (NRS).
 

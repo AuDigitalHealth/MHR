@@ -8,7 +8,7 @@ This page describes the common pattern for discovering document-style clinical c
 
 Unlike document-content retrieval, which returns the full, immutable document Bundle, discovery only returns the lightweight DocumentReference metadata needed to decide which documents to retrieve - refer to [MHR FHIR API Gateway - Get document](mofFhirGateway_retrieval_document.html) for retrieval of a specific document once discovered.
 
-#### Sequence diagram
+#### Sequence Diagram
 
 In the following sequence diagram, the discovery interactions for document-style content is illustrated, showing the flow from the FHIR Client to the MHR FHIR API Gateway, internal processing, and the persisted content in the MHR National Repository Service (NRS).
 
@@ -32,7 +32,7 @@ sequenceDiagram
   end
 ```
 
-##### Overview of steps
+##### Overview of Steps
 
 1. The client sends a GET request to the MHR API Gateway for `DocumentReference` with the patient identifier and, optionally, other parameter values.
 2. The MHR API Gateway forwards the request to the internal processing layer for further handling.
@@ -43,23 +43,23 @@ sequenceDiagram
 
 ### Assumptions
 
-#### Authorisation tokens
+#### Authorisation Tokens
 
 The submitting client is assumed to have the necessary authentication and authorisation to perform the discovery operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
 
-#### Other assumptions
+#### Other Assumptions
 
 * Documents that have been logically removed (see [MHR FHIR API Gateway - Logical Removal Interfaces](mofFhirGateway_removal.html)) are excluded from ordinary discovery results unless explicitly requested. The precise mechanism for this is to be confirmed.
 * There is no pagination in the FHIR API, consistent with the behaviour of the current MHR system. **TBD** - if pagination is required, further requirements and design work is needed.
 * If no DocumentReference entries match the search criteria, a `200 OK` response is returned with an empty `Bundle` of type `searchset` (`Bundle.total=0`).
 
-### Search request
+### Search Request
 
 #### Search Request Headers
 
 Refer to the [HTTP header requirements](header-requirements.html) page for details.
 
-#### Search Request structure
+#### Search Request Structure
 
 Search requests to the MHR FHIR API Gateway should follow the standard FHIR search conventions. For example:
 
@@ -100,7 +100,7 @@ Refer to the [R4 FHIR specification](https://hl7.org/fhir/R4/search.html#date) f
 
 TBD - how logically removed documents are represented in `DocumentReference.status` (or a related extension) is to be confirmed; see [MHR FHIR API Gateway - Logical Removal Interfaces](mofFhirGateway_removal.html).
 
-### Search response
+### Search Response
 
 #### Success
 

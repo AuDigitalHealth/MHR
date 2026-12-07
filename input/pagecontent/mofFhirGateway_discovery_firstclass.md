@@ -13,7 +13,7 @@ Supported resources include:
 1. MedicationRequest - refer to [MHR FHIR API Gateway - Get MedicationRequest list](mofFhirGateway_discovery_firstclass_medicationrequest.html)
 2. MedicationDispense - refer to [MHR FHIR API Gateway - Get MedicationDispense list](mofFhirGateway_discovery_firstclass_medicationdispense.html)
 
-#### Sequence diagram
+#### Sequence Diagram
 
 In the following sequence diagram, the common discovery interactions for first-class FHIR resources is illustrated, showing the flow from the FHIR Client to the MHR FHIR API Gateway, internal processing, and the persisted content in the MHR National Repository Service (NRS).
 
@@ -37,7 +37,7 @@ sequenceDiagram
   end
 ```
 
-##### Overview of steps
+#### Overview of Steps
 
 1. The client sends a GET request to the MHR API Gateway with the patient identifier and, optionally, other parameter values.
 2. The MHR API Gateway forwards the request to the internal processing layer for further handling.
@@ -48,17 +48,17 @@ sequenceDiagram
 
 ### Assumptions
 
-#### Authorisation tokens
+#### Authorisation Tokens
 
 The submitting client is assumed to have the necessary authentication and authorisation to perform the upload operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
 
-#### Other assumptions
+#### Other Assumptions
 
 * Patient resources are not returned in the result Bundle.
 * There is no pagination in the FHIR API, consistent with the behaviour of the current MHR system. **TBD** - if pagination is required, further requirements and design work is needed.
 * If no resources match the search criteria, a `200 OK` response is returned with an empty `Bundle` of type `searchset` (`Bundle.total=0`).
 
-### Search request
+### Search Request
 
 #### Search Request Headers
 
@@ -102,7 +102,7 @@ GET /<ResourceType>?patient.identifier=http://ns.electronichealth.net.au/id/hi/i
 
 TBD
 
-##### Parameter: ``_count
+##### Parameter: `_count`
 
 Refer to the [R4 FHIR specification](https://hl7.org/fhir/R4/search.html#count) for usage regarding the `_count` search parameter.
 
@@ -110,7 +110,7 @@ Refer to the [R4 FHIR specification](https://hl7.org/fhir/R4/search.html#count) 
 
 TBD
 
-### Search response
+### Search Response
 
 #### Success
 

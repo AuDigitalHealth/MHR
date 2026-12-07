@@ -8,7 +8,7 @@ This distinction is important: the MHR API does not presently expose a standard 
 
 The supported removal feature is intentionally narrow and is limited to a logical removal of selected content from normal discovery and viewing workflows.
 
-### Operation pattern
+### Operation Pattern
 
 The current MHR operation pattern is a custom operation named `$MHR_Remove_Document`, invoked on the Patient endpoint. The operation is not a standard FHIR resource-level `DELETE`; it is a patient-scoped action that identifies the target document or resource to be hidden from normal discovery and display.
 
@@ -26,7 +26,7 @@ Accept: application/fhir+json
 
 The request body **SHALL** be a FHIR `Parameters` resource. At a minimum, it identifies the patient for whom the document or item is being removed, the document id of the item to be removed, and the reason for the removal.
 
-### Request body structure
+### Request Body Structure
 
 The request body is expected to be a `Parameters` resource similar to the following pattern:
 
@@ -55,7 +55,7 @@ The request body is expected to be a `Parameters` resource similar to the follow
 
 This example is illustrative only. The MHR contract may require or permit additional parameters such as an identifier, a reason code, the requesting party, or a timestamp. Any operation-specific parameter names and constraints are to be confirmed by the implementation contract and should be treated as normative only when formally published in the final Interface definition.
 
-### Processing expectations
+### Processing Expectations
 
 When the operation is accepted, the API Gateway **SHALL** validate the request and ensure that the target item is recognised as a valid patient-scoped document or resource before applying the logical removal. The gateway **SHALL** return a successful response only when the removal request is valid and authorised.
 
@@ -63,7 +63,7 @@ The underlying processing may update internal visibility flags or metadata so th
 
 For document-style content, this removal state is expected to become visible on the corresponding MHR DocumentReference registry entry, via an extension anticipated to carry the `removalReason` value defined in the [DocumentReference Removal Reason CodeSystem](CodeSystem-documentreference-removal-reason-cs.html). That extension is not yet published and is to be confirmed.
 
-### Success and failure responses
+### Success and Failure Responses
 
 On success, the API Gateway **SHOULD** return an HTTP success status (for example `200 OK`) together with an `OperationOutcome` instance summarising the result; for example
 
@@ -89,7 +89,7 @@ On failure, the API Gateway **SHALL** return an appropriate HTTP error response 
 - the operation is not authorised for the caller
 - the request payload is invalid or incomplete
 
-### Relationship to upload, discovery, and retrieval
+### Relationship to Upload, Discovery, and Retrieval
 
 This feature is best documented alongside upload, discovery, and retrieval as a separate logical-removal capability rather than as a standard CRUD `delete` interface. Its purpose is complementary to the other interfaces: content can be uploaded, discovered, retrieved, and in a patient-directed scenario hidden from normal presentation without being physically deleted from the backend system.
 

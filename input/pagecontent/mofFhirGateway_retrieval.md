@@ -4,7 +4,7 @@ After an artefact has been discovered (for example via DocumentReference search 
 
 In this guide, "document-style content" refers to clinical content submitted and retrieved as a document Bundle, whereas "first-class resources" refers to individual clinical resources (for example MedicationRequest or MedicationDispense) submitted and retrieved directly, without being wrapped in a Bundle. A Document Bundle is itself a first-class FHIR resource; the two terms are used here only to distinguish these two upload and retrieval patterns, not to imply that document Bundles are a lesser resource type.
 
-### Retrieval patterns
+### Retrieval Patterns
 
 1. Retrieve a specific clinical document (Bundle of type `document`) - refer to [MHR FHIR API Gateway - Get document](mofFhirGateway_retrieval_document.html)
 

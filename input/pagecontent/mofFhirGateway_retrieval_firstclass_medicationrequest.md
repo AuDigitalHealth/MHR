@@ -12,7 +12,7 @@ This page describes retrieval of a MedicationRequest first-class resource by its
 - The client must have the document ID of the MedicationRequest to be retrieved.
 - The client must be authorised to access the MHR FHIR API Gateway.
 
-### Get MedicationRequest API inputs
+### Get MedicationRequest API Inputs
 
 The `identifier` parameter value is the Information Instance Identifier (system `http://ns.electronichealth.net.au/id/information-instance-identifier`) of the MedicationRequest to retrieve, as defined by the [MHR_MedicationRequest_Coexist](StructureDefinition-mhr-medicationrequest-coexist.html) profile.
 
@@ -29,7 +29,7 @@ MHR-Client-Id-Type: HPIO
 MHR-Client-Username: Dr. Frank Devine
 ```
 
-#### Resource specific Search Parameters
+#### Resource Specific Search Parameters
 
 In addition to the common search parameters described on the [MHR FHIR API Gateway - Get first-class resource](mofFhirGateway_retrieval_firstclass.html) page, MedicationRequest retrieval supports the following resource-specific parameter:
 
@@ -68,9 +68,9 @@ GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/h
                         &authoredon=lt2026-06-01
 ```
 
-### API response
+### API Response
 
-#### Success - MedicationRequest is found
+#### Success - MedicationRequest is Found
 
 When a MedicationRequest matching the specified patient identifier and document ID is found, the API returns a Bundle of type `searchset` containing the matching resource. The following is a potential response with most of the content removed to focus on the Bundle searchset response.
 
@@ -113,7 +113,7 @@ When a MedicationRequest matching the specified patient identifier and document 
 
 The `self` link echoes the request URL (including the query string) exactly as submitted by the client, not a canonicalized form.
 
-#### Success - MedicationRequest is not found
+#### Success - MedicationRequest is Not Found
 
 When a MedicationRequest matching the specified patient identifier and document ID is not found, the API returns a Bundle of type `searchset` containing no matching resources. A response of `200 OK` is still returned as the search interaction was successfully executed.
 

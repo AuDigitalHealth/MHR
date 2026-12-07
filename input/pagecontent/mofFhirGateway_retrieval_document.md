@@ -11,7 +11,7 @@ There are two related retrieval patterns:
 1. Retrieve the document Bundle directly, by the identifier of the document Bundle itself.
 2. Retrieve the MHR DocumentReference registry entry, then follow `DocumentReference.content.attachment.url` to retrieve the document Bundle it indexes.
 
-#### Sequence diagram
+#### Sequence Diagram
 
 In the following sequence diagram, the retrieval interactions for document-style content is illustrated, showing the flow from the FHIR Client to the MHR FHIR API Gateway, internal processing, and persistence in the MHR National Repository Service (NRS).
 
@@ -34,7 +34,7 @@ sequenceDiagram
   end
 ```
 
-##### Overview of steps
+#### Overview of Steps
 
 1. The client sends a GET request to the MHR API Gateway for `Bundle` with the patient identifier, document identifier (and any other applicable search parameters) as parameter values.
 2. The MHR API Gateway forwards the request to the internal processing layer for further handling.
@@ -47,13 +47,13 @@ sequenceDiagram
 
 The submitting client is assumed to have the necessary authentication and authorisation to perform the retrieval operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
 
-### Search request
+### Search Request
 
 #### Search Request Headers
 
 Refer to the [HTTP header requirements](header-requirements.html) page for details.
 
-#### Search Request structure
+#### Search Request Structure
 
 Search requests to the MHR FHIR API Gateway should follow the standard FHIR search conventions. For example:
 
@@ -89,7 +89,7 @@ The business identifier of the specific document Bundle instance. This parameter
 
 This **SHALL** take the form of `<system>|<value>` where `<value>` is the document Bundle's business identifier value. The applicable identifier system is to be confirmed.
 
-### Alternative retrieval via DocumentReference
+### Alternative Retrieval via DocumentReference
 
 Once a DocumentReference has been obtained via discovery, a client **MAY** instead retrieve the document Bundle by following its `content.attachment.url`, for example:
 
@@ -99,7 +99,7 @@ GET /DocumentReference/{id}
 
 followed by resolving the `content.attachment.url` value to obtain the referenced document Bundle.
 
-### Search response
+### Search Response
 
 #### Success
 

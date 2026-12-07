@@ -8,7 +8,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Publication status: first preview version for public consultation
 - Based on FHIR version: 4.0.1
 
-#### Summary of substantive changes
+#### Summary of Substantive Changes
 
 - Various documentation updates, improvements and typo fixes
 - Align use of IHI and HPI-I values to those approved for test/documentation usage
@@ -29,7 +29,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Publication status: internal version for vendor partners
 - Based on FHIR version: 4.0.1
 
-#### Summary of substantive changes
+#### Summary of Substantive Changes
 
 - Added `authoredon` resource-specific search parameter (validation regex, max-two-occurrence rule, range and single-bound examples) to the `MedicationRequest` retrieval page, and the equivalent `whenhandedover` parameter to the `MedicationDispense` retrieval page
 - Added `Bundle.link` (`relation: self`) documentation and examples to both resources' retrieval response examples, with a common explanation added to the parent first-class retrieval page
@@ -51,7 +51,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Publication status: internal version for vendor partners
 - Based on FHIR version: 4.0.1
 
-#### Summary of substantive changes
+#### Summary of Substantive Changes
 
 - Updated the IG home page to reflect the latest structure and content for the MHR FHIR API Gateway interfaces
 - Added documentation for discovery mechanisms in the MHR FHIR API Gateway, including examples for `MedicationRequest` and `MedicationDispense` retrieval
@@ -74,7 +74,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Publication status: internal version for vendor partners
 - Based on FHIR version: 4.0.1
 
-#### Summary of substantive changes
+#### Summary of Substantive Changes
 
 - Added preliminary content for the MHR FHIR API Gateway interfaces, focussing on patterns for first-class resource [upload](mofFhirGateway_upload_firstclass.html) and [retrieval](mofFhirGateway_retrieval_firstclass.html).
 - Extended this to include initial support for `MedicationRequest` [upload](mofFhirGateway_upload_medicationrequest.html) and [retrieval](mofFhirGateway_retrieval_firstclass_medicationrequest.html)
@@ -88,6 +88,6 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Publication status: internal version for vendor partners
 - Based on FHIR version: 4.0.1
 
-#### Summary of substantive changes
+#### Summary of Substantive Changes
 
 - Initial build of the Implementation Guide based on FHIR version 4.0.1 with placeholder skeleton content.

@@ -22,12 +22,12 @@ The Australian Digital Health Agency ("the Agency") makes the information and ot
 - All PRs will be reviewed by maintainers.
 - Once accepted, PRs will be merged into a holding branch until closer to the next milestone when they will be merged into main. 
 
-### Code of conduct
+### Code of Conduct
 
 Before making a contribution, please read the
 [code of conduct](https://github.com/AuDigitalHealth/MHR/blob/main/CODE_OF_CONDUCT.md).
 
-### Contact us
+### Contact Us
 
 You can also raise a query about this code, by emailing:
 [help@digitalhealth.gov.au](mailto:help@digitalhealth.gov.au)

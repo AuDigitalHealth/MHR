@@ -18,7 +18,7 @@ MHR is Australia's secure consumer-controlled national electronic health record 
 
 MHR enables consumers to securely access key health information online, anytime and anywhere, including in an emergency. It also allows healthcare providers to securely access and upload health information to support consumer's treatment and coordination of care.
 
-### How to read this guide
+### How to Read This Guide
 
 This guide is divided into several pages which are listed at the top of each page in the menu bar.
 
@@ -45,7 +45,7 @@ This guide is divided into several pages which are listed at the top of each pag
 - [Change Log](changelog.html): This page documents the version history and changes made to this implementation guide across different releases.
 - [License and Legal](legal.html): This page lists the licensing, copyright, and disclaimers under which this guide is issued.
 
-### Document purpose and scope
+### Document Purpose and Scope
 
 The primary aim of this implementation guide is to support implementers integrating with the MHR services using [FHIR, Release 4 (v{{ site.data.fhir.version }}) [HL7FHIR4]](#HL7FHIR4). It provides the technical specifications, FHIR profiles, and terminology definitions required for healthcare provider data exchange through MHR FHIR APIs.
 
@@ -60,23 +60,23 @@ Reference has been made to international and Australian Standards, and to Standa
 
 Wherever possible, material in this specification is based on existing standards. All efforts have been made to minimise divergence from the HL7 Australia standards ([AU Core [HL7AUCIG]](#HL7AUCIG) and [AU Base [HL7AUBIG]](#HL7AUBIG)) to provide for system interoperability and compatibility with other profiles. Issues of an editorial nature in the source material (such as spelling or punctuation errors) are intentionally reproduced.
 
-### Intended audience
+### Intended Audience
 
 This implementation guide is aimed at software development teams, architects, designers and other technical personnel interested in implementing or consuming the My Health Record FHIR API services.
 
 This implementation guide and related artefacts are technical in nature and the audience is expected to be familiar with the language of health data specifications and to have some familiarity with health information standards and specifications, such as FHIR.
 
-### Relationships with other work
+### Relationships with Other Work
 
 This implementation guide builds on other specifications, helping ensure a consistent approach to data sharing that should ease adoption. The specific guides used, and the portions relevant from each of them are as follows:
 
 {% include dependency-table-short.xhtml %}
 
-### Cross version analysis
+### Cross Version Analysis
 
 {% include cross-version-analysis.xhtml %}
 
-### Global profiles
+### Global Profiles
 
 {% include globals-table.xhtml %}
 

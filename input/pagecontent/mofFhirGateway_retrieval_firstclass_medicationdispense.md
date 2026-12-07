@@ -12,7 +12,7 @@ This page describes retrieval of a MedicationDispense (dispense) first-class res
 - The client must have the document ID of the MedicationDispense to be retrieved.
 - The client must be authorised to access the MHR FHIR API Gateway.
 
-### Get MedicationDispense API inputs
+### Get MedicationDispense API Inputs
 
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
@@ -27,7 +27,7 @@ MHR-Client-Id-Type: HPIO
 MHR-Client-Username: Dr. Frank Devine
 ```
 
-#### Resource specific Search Parameters
+#### Resource Specific Search Parameters
 
 In addition to the common search parameters described on the [MHR FHIR API Gateway - Get first-class resource](mofFhirGateway_retrieval_firstclass.html) page, MedicationDispense retrieval supports the following resource-specific parameter:
 
@@ -68,7 +68,7 @@ GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/
 
 ### API Response
 
-#### Success - MedicationDispense is found
+#### Success - MedicationDispense is Found
 
 When a MedicationDispense matching the specified patient identifier and document ID is found, the API returns a Bundle of type `searchset` containing the matching resource. The following is a potential response with most of the content removed to focus on the Bundle searchset response.
 
@@ -114,7 +114,7 @@ The following is a potential response with most of the content removed to focus 
 
 The `self` link echoes the request URL (including the query string) exactly as submitted by the client, not a canonicalized form.
 
-#### Success - MedicationDispense is not found
+#### Success - MedicationDispense is Not Found
 
 When a MedicationDispense matching the specified patient identifier and document ID is not found, the API returns a Bundle of type `searchset` containing no matching resources. A response of `200 OK` is still returned as the search interaction was successfully executed.
 
