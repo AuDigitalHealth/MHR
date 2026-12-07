@@ -7,9 +7,9 @@
 ## Overview
 This repository hosts a FHIR Implementation Guide (IG) for community consultation and collaboration.
 
-### link to published site on build.fhir.org
+### Link to published site on build.fhir.org
 
-~~ **to be added** ~~
+https://build.fhir.org/ig/AuDigitalHealth/MHR/branches/main/en/index.html
 
 ### How to Build
 - Download the [FHIR IG Publisher](https://confluence.hl7.org/display/FHIR/IG+Publisher+Documentation).
