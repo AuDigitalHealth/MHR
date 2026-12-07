@@ -21,6 +21,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Implement requirements to support MHR indexing and retrieval mechanisms for submitted FHIR resources, via a mandated Encounter reference, as contained, that includes 2 mandatory requirements
 - Mandate MedicationDispense.whenHandedOver and constrain to year, month and day precision
 - MedicationRequest.authoredOn constrain to year, month and day precision
+- Rename various profiles to include the `_Coexist` suffix, to emphasise support for inter-format coexistence 
 
 ### Release 26.0.0-alpha.4
 
