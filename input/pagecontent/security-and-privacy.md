@@ -10,6 +10,6 @@ When implementing API interactions with the MHR FHIR API Gateway, implementers n
 
 Implementers of the MHR FHIR API Gateway need to be aware of their obligations regarding security, privacy, and consent in Australia.
 
-### Organisation Access to MHR FHIR APIs
+### Organisation access to MHR FHIR APIs
 
 Please refer to the [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) page for full details.
