@@ -13,9 +13,9 @@ Conformance requirements are centred on client systems' ability to parse, valida
 
 Client systems claiming conformance as a **MHR FHIR API Gateway Requester** **SHALL** be able to correctly interpret and process resources conforming to the following target profiles, respecting their defined data structures:
 
-- [MHR MedicationDispense](StructureDefinition-mhr-medicationdispense.html) — medication dispense data structure conformance for upload, discovery and reads
-- [MHR MedicationRequest](StructureDefinition-mhr-medicationrequest.html) — medication request data structure conformance for discovery and reads
-- [MHR Medication](StructureDefinition-mhr-medication.html) — medication data structure conformance for discovery and reads
+- [MHR MedicationDispense Coexist](StructureDefinition-mhr-medicationdispense-coexist.html) — medication dispense data structure conformance for upload, discovery and reads
+- [MHR MedicationRequest Coexist](StructureDefinition-mhr-medicationrequest-coexist.html) — medication request data structure conformance for discovery and reads
+- [MHR Medication Coexist](StructureDefinition-mhr-medication-coexist.html) — medication data structure conformance for discovery and reads
 
 For the profiles above, MHR FHIR API Gateway Requester actors **SHOULD** support upload, discovery and retrieval operations (for example `search` and `read`) while ensuring they can correctly parse and utilise the structured data according to profile specifications. See the FHIR HTTP operations documentation ([FHIR HTTP operations](https://hl7.org/fhir/R4/http.html)) and the AU Core general requirements ([AU Core general requirements](https://hl7.org.au/fhir/core/2.0.0-ballot/general-requirements.html)) for full details. MHR FHIR API Gateway Requester actors **SHOULD** consult the target Server's `CapabilityStatement` to determine the exact set of supported interactions.
 
