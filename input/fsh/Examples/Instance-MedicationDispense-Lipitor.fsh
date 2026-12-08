@@ -58,7 +58,7 @@ InstanceOf: MHR_Organization_Coexist
 Usage: #inline
 
 * meta.profile[0] = Canonical(MHR_Organization_Coexist)
-* type = $mhrHealthcareFacilityTypeCodeCS#8402 "Mental Health Hospitals"
+* type = $ANZSIC-CS#8402 "Psychiatric Hospitals"
 * name = "Example Organization"
 
 // Contained Practitioner

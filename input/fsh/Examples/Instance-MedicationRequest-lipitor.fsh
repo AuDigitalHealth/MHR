@@ -46,7 +46,7 @@ InstanceOf: MHR_Organization_Coexist
 Usage: #inline
 
 * meta.profile[0] = Canonical(MHR_Organization_Coexist)
-* type = $mhrHealthcareFacilityTypeCodeCS#8511 "General Practice"
+* type = $ANZSIC-CS#8511 "General Practice Medical Services"
 * name = "Example Organization"
 
 // Contained Practitioner
