@@ -44,7 +44,7 @@ Usage: #inline
 * meta.profile[0] = Canonical(MHR_Encounter_Coexist)
 * status = #finished
 * class = $v3-ActCode#IMP "inpatient encounter"
-* serviceType = $mhrClinicalSpecialtyCodeCS#8512-12 "Psychiatry service"
+* serviceType = $HISOrganisationServiceTypeClassificationCS#8512-12 "Psychiatry service"
 * subject.identifier.type.coding[0].system = "http://terminology.hl7.org/CodeSystem/v2-0203"
 * subject.identifier.type.coding[0].code = #"NI"
 * subject.identifier.system = $IHIsystem

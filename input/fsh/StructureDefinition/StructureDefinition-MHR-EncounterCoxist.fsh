@@ -8,7 +8,7 @@ Description: "The Encounter profile defines the structure and constraints for en
 * ^experimental = true
 
 * serviceType 1..1
-* serviceType from MHR_Clinical_Specialty_Code_VS (required)
+* serviceType from MHR_Practice_Setting_Code_VS (required)
 
 * serviceProvider 1..1
 * serviceProvider only Reference(MHR_Organization_Coexist)

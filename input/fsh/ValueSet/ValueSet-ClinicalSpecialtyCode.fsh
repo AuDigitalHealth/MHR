@@ -1,10 +1,138 @@
-ValueSet: MHR_Clinical_Specialty_Code_VS
-Id: mhr-clinical-specialty-code-vs
-Title: "MHR Clinical Specialty Code ValueSet"
-Description: "The Clinical Specialty value set includes codes used to classify the clinical specialty of healthcare providers participating in the My Health Record (MHR) system."
-* ^url = "http://digitalhealth.gov.au/fhir/mhr/ValueSet/mhr-clinical-specialty-code-vs"
+ValueSet: MHR_Practice_Setting_Code_VS
+Id: mhr-practice-setting-code-vs
+Title: "MHR Practice Setting Code ValueSet"
+Description: "The Practice Setting value set includes codes used to classify the practice setting of healthcare providers participating in the My Health Record (MHR) system. It includes a subset of codes from the Healthcare Identifiers Service Organisation Service Type Classification code set and additional codes from the MHR Practice Setting Code code system and the MHR Practice Setting Code CodeSystem."
+* ^url = "http://digitalhealth.gov.au/fhir/mhr/ValueSet/mhr-practice-setting-code-vs"
 * ^status = #draft
-* ^experimental = true
-* ^purpose = "To classify the clinical specialty of healthcare providers participating in the MHR system and is used to support MHR indexing and retrieval mechanisms via the metadata field Clinical Specialty Code"
+* ^experimental = false
+* ^purpose = "To classify the practice setting of healthcare providers participating in the MHR system and is used to support MHR indexing and retrieval mechanisms via the metadata field Practice Setting Code"
 
-* include codes from system http://digitalhealth.gov.au/fhir/mhr/CodeSystem/mhr-clinical-specialty-code-cs
+* $HISOrganisationServiceTypeClassificationCS#8401-17
+* $HISOrganisationServiceTypeClassificationCS#8511-2
+* $HISOrganisationServiceTypeClassificationCS#8539-11
+* $HISOrganisationServiceTypeClassificationCS#8531-4
+* $HISOrganisationServiceTypeClassificationCS#8539-14
+* $HISOrganisationServiceTypeClassificationCS#8532-6
+* $HISOrganisationServiceTypeClassificationCS#8531-6
+* $HISOrganisationServiceTypeClassificationCS#8591-2
+* $HISOrganisationServiceTypeClassificationCS#8609-3
+* $HISOrganisationServiceTypeClassificationCS#8532-3
+* $HISOrganisationServiceTypeClassificationCS#8531-9
+* $HISOrganisationServiceTypeClassificationCS#6999-3
+* $HISOrganisationServiceTypeClassificationCS#8609-7
+* $HISOrganisationServiceTypeClassificationCS#8539-5
+* $HISOrganisationServiceTypeClassificationCS#8601-6
+* $HISOrganisationServiceTypeClassificationCS#8539-15
+* $HISOrganisationServiceTypeClassificationCS#8599-3
+* $HISOrganisationServiceTypeClassificationCS#8520-2
+* $HISOrganisationServiceTypeClassificationCS#8511-4
+* $HISOrganisationServiceTypeClassificationCS#8609-2
+* $HISOrganisationServiceTypeClassificationCS#8401-6
+* $HISOrganisationServiceTypeClassificationCS#8401-2
+* $HISOrganisationServiceTypeClassificationCS#8599-4
+* $HISOrganisationServiceTypeClassificationCS#8532-1
+* $HISOrganisationServiceTypeClassificationCS#8790-3
+* $HISOrganisationServiceTypeClassificationCS#8401-14
+* $HISOrganisationServiceTypeClassificationCS#8512-11
+* $HISOrganisationServiceTypeClassificationCS#7511-1
+* $HISOrganisationServiceTypeClassificationCS#8512-3
+* $HISOrganisationServiceTypeClassificationCS#8512-14
+* $HISOrganisationServiceTypeClassificationCS#8539-13
+* $HISOrganisationServiceTypeClassificationCS#8534-1
+* $HISOrganisationServiceTypeClassificationCS#8512-10
+* $HISOrganisationServiceTypeClassificationCS#8532-4
+* $HISOrganisationServiceTypeClassificationCS#7562-1
+* $HISOrganisationServiceTypeClassificationCS#8401-11
+* $HISOrganisationServiceTypeClassificationCS#8601-3
+* $HISOrganisationServiceTypeClassificationCS#8512-7
+* $HISOrganisationServiceTypeClassificationCS#8401-4
+* $HISOrganisationServiceTypeClassificationCS#8401-1
+* $HISOrganisationServiceTypeClassificationCS#8601-4
+* $HISOrganisationServiceTypeClassificationCS#8531-11
+* $HISOrganisationServiceTypeClassificationCS#8599-9
+* $HISOrganisationServiceTypeClassificationCS#8401-7
+* $HISOrganisationServiceTypeClassificationCS#8539-4
+* $HISOrganisationServiceTypeClassificationCS#8539-6
+* $HISOrganisationServiceTypeClassificationCS#8599-1
+* $HISOrganisationServiceTypeClassificationCS#8601-1
+* $HISOrganisationServiceTypeClassificationCS#8531-12
+* $HISOrganisationServiceTypeClassificationCS#8609-6
+* $HISOrganisationServiceTypeClassificationCS#8531-3
+* $HISOrganisationServiceTypeClassificationCS#8512-18
+* $HISOrganisationServiceTypeClassificationCS#8401-5
+* $HISOrganisationServiceTypeClassificationCS#8512-16
+* $HISOrganisationServiceTypeClassificationCS#8512-19
+* $HISOrganisationServiceTypeClassificationCS#8532-5
+* $HISOrganisationServiceTypeClassificationCS#8601-2
+* $HISOrganisationServiceTypeClassificationCS#8512-1
+* $HISOrganisationServiceTypeClassificationCS#7531-1
+* $HISOrganisationServiceTypeClassificationCS#8532-2
+* $HISOrganisationServiceTypeClassificationCS#8512-4
+* $HISOrganisationServiceTypeClassificationCS#8531-2
+* $HISOrganisationServiceTypeClassificationCS#8512-17
+* $HISOrganisationServiceTypeClassificationCS#8512-9
+* $HISOrganisationServiceTypeClassificationCS#8401-15
+* $HISOrganisationServiceTypeClassificationCS#8520-4
+* $HISOrganisationServiceTypeClassificationCS#8531-8
+* $HISOrganisationServiceTypeClassificationCS#8533-1
+* $HISOrganisationServiceTypeClassificationCS#8401-16
+* $HISOrganisationServiceTypeClassificationCS#8401-8
+* $HISOrganisationServiceTypeClassificationCS#8512-13
+* $HISOrganisationServiceTypeClassificationCS#8511-5
+* $HISOrganisationServiceTypeClassificationCS#8539-9
+* $HISOrganisationServiceTypeClassificationCS#8531-1
+* $HISOrganisationServiceTypeClassificationCS#8512-6
+* $HISOrganisationServiceTypeClassificationCS#8601-5
+* $HISOrganisationServiceTypeClassificationCS#4271-2
+* $HISOrganisationServiceTypeClassificationCS#8401-9
+* $HISOrganisationServiceTypeClassificationCS#8401-13
+* $HISOrganisationServiceTypeClassificationCS#8591-1
+* $HISOrganisationServiceTypeClassificationCS#8609-8
+* $HISOrganisationServiceTypeClassificationCS#8531-5
+* $HISOrganisationServiceTypeClassificationCS#8539-16
+* $HISOrganisationServiceTypeClassificationCS#8539-18
+* $HISOrganisationServiceTypeClassificationCS#8609-5
+* $HISOrganisationServiceTypeClassificationCS#8539-12
+* $HISOrganisationServiceTypeClassificationCS#8534-2
+* $HISOrganisationServiceTypeClassificationCS#7561-1
+* $HISOrganisationServiceTypeClassificationCS#8539-7
+* $HISOrganisationServiceTypeClassificationCS#8512-2
+* $HISOrganisationServiceTypeClassificationCS#8512-5
+* $HISOrganisationServiceTypeClassificationCS#8599-5
+* $HISOrganisationServiceTypeClassificationCS#8401-18
+* $HISOrganisationServiceTypeClassificationCS#7521-1
+* $HISOrganisationServiceTypeClassificationCS#8599-8
+* $HISOrganisationServiceTypeClassificationCS#8609-4
+* $HISOrganisationServiceTypeClassificationCS#6999-2
+* $HISOrganisationServiceTypeClassificationCS#8531-10
+* $HISOrganisationServiceTypeClassificationCS#8790-4
+* $HISOrganisationServiceTypeClassificationCS#8520-3
+* $HISOrganisationServiceTypeClassificationCS#8520-1
+* $HISOrganisationServiceTypeClassificationCS#8539-10
+* $HISOrganisationServiceTypeClassificationCS#8539-2
+* $HISOrganisationServiceTypeClassificationCS#8512-8
+* $HISOrganisationServiceTypeClassificationCS#8402-2
+* $HISOrganisationServiceTypeClassificationCS#8401-3
+* $HISOrganisationServiceTypeClassificationCS#8512-15
+* $HISOrganisationServiceTypeClassificationCS#8402-1
+* $HISOrganisationServiceTypeClassificationCS#8511-3
+* $HISOrganisationServiceTypeClassificationCS#8599-2
+* $HISOrganisationServiceTypeClassificationCS#8531-7
+* $HISOrganisationServiceTypeClassificationCS#6999-1
+* $HISOrganisationServiceTypeClassificationCS#8599-6
+* $HISOrganisationServiceTypeClassificationCS#8539-17
+* $HISOrganisationServiceTypeClassificationCS#8539-8
+* $HISOrganisationServiceTypeClassificationCS#4271-1
+* $HISOrganisationServiceTypeClassificationCS#8512-12
+* $HISOrganisationServiceTypeClassificationCS#8401-12
+* $HISOrganisationServiceTypeClassificationCS#8401-10
+* $HISOrganisationServiceTypeClassificationCS#8511-1
+* $HISOrganisationServiceTypeClassificationCS#8609-1
+* $HISOrganisationServiceTypeClassificationCS#8790-5
+* $HISOrganisationServiceTypeClassificationCS#8401-19
+* $HISOrganisationServiceTypeClassificationCS#8401-20
+* $HISOrganisationServiceTypeClassificationCS#8539-1
+* $HISOrganisationServiceTypeClassificationCS#8539-3
+* $HISOrganisationServiceTypeClassificationCS#8599-7
+
+* include codes from system http://digitalhealth.gov.au/fhir/mhr/CodeSystem/mhr-practice-setting-code-cs

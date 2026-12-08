@@ -32,7 +32,7 @@ Usage: #inline
 * meta.profile[0] = Canonical(MHR_Encounter_Coexist)
 * status = #finished
 * class = $v3-ActCode#AMB "ambulatory"
-* serviceType = $mhrClinicalSpecialtyCodeCS#8539-11 "Midwifery service"
+* serviceType = $HISOrganisationServiceTypeClassificationCS#8539-11 "Midwifery service"
 * subject.identifier.type.coding[0].system = "http://terminology.hl7.org/CodeSystem/v2-0203"
 * subject.identifier.type.coding[0].code = #"NI"
 * subject.identifier.system = $IHIsystem
