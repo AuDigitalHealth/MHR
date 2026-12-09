@@ -16,7 +16,7 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * ^status = #draft
 * ^experimental = false
 
-* contained 4..4
+* contained 5..5
 * contained ^slicing.discriminator[0].type = #type
 * contained ^slicing.discriminator[=].path = "$this"
 * contained ^slicing.rules = #closed
@@ -24,7 +24,8 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * contained contains medication 1..1 and
     encounter 1..1 and
     organization 1..1 and
-    practitioner 1..1
+    practitioner 1..1 and
+    practitionerRole 1..1
 
 * contained[medication] only MHR_Medication_Coexist
 * contained[medication] MS
@@ -55,7 +56,14 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * contained[practitioner] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * contained[practitioner] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * contained[practitioner] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
-* contained[practitioner] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
+
+* contained[practitionerRole] only MHR_PractitionerRole_Coexist
+* contained[practitionerRole] ^short = "PractitionerRole used to support MHR indexing and retrieval mechanisms"
+* contained[practitionerRole] MS
+* contained[practitionerRole] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
+* contained[practitionerRole] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+* contained[practitionerRole] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
+* contained[practitionerRole] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
 * extension contains
     Medication_Dispense_Unique_Prescription_Number_String named uniquePrescriptionNumber 0..1 and
@@ -124,7 +132,7 @@ Description: "This profile defines a preliminary MHR MedicationDispense structur
 * performer 1..1
 * performer MS
 
-* performer.actor only Reference(MHR_Practitioner_Coexist)
+* performer.actor only Reference(MHR_PractitionerRole_Coexist)
 * performer.actor MS
 * performer.actor ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate
 * performer.actor ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
