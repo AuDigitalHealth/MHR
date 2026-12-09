@@ -8,7 +8,7 @@
   "desc": "An Implementation Guide that describes the new FHIR capabilities added to the My Health Record system by the MHRonFHIR project. It also provides a detailed guidance for systems wanting to connect to the My Health Record system using the newly introduced FHIR APIs.",
   "first": true,
   "title": "My Health Record FHIR Implementation Guide",
-  "ci-build": "http://build.fhir.org/ig/AuDigitalHealth/au.digitalhealth.r4.mhr",
+  "ci-build": "https://build.fhir.org/ig/AuDigitalHealth/MHR",
   "category": "National Base",
-  "introduction": "Official implementation guide for au.digitalhealth.r4.mhr"
+  "introduction": "Official implementation guide for My Health Record"
 }
