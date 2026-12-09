@@ -17,7 +17,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Remove root level HL7 scripts, in line with heightened HL7 security requirements
 - Add text clarifying intent of the term 'first-class resource'
 - Add preliminary documentation for Bundle of type `document` interactions - for upload, discovery and retrieval
-- Mandate identifier for MedicationDispense performer actor and MedicationRequest requester
+- Mandate HPI-I identifier for MedicationDispense performer actor and MedicationRequest requester
 - Implement requirements to support MHR indexing and retrieval mechanisms for submitted FHIR resources, via a mandated Encounter reference, as contained, that includes 2 mandatory requirements
 - Mandate MedicationDispense.whenHandedOver and constrain to year, month and day precision
 - MedicationRequest.authoredOn constrain to year, month and day precision
@@ -27,6 +27,8 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Refactor Healthcare Facility Type CodeSystem and ValueSet to reuse published NCTS ANZSIC codes where available
 - Refactor Practice Setting Code CodeSystem and ValueSet to reuse published NCTS ANZSIC codes where available (and rename from Clinical Specialty Code)
 - Fix typo in release date
+- Move resource-specific search parameter documentation for `authoredon` and `whenhandedover` to their respective discovery pages instead of retrieval pages
+- Update IG dependencies for AU Core and AU Base (and comment out unused dependencies for now)
 
 ### Release 26.0.0-alpha.4
 
