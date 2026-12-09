@@ -17,4 +17,4 @@ Refer to the [HTTP header requirements](header-requirements.html) page for detai
 
 ### Mapping to XCN
 
-Refer to the [notes section below](StructureDefinition-mhr-practitioner-coexist.html#mapping-of-practitionername-to-xcn-datatype) for details on how the FHIR `Practitioner.name` element maps to the HL7 V2 XCN datatype.
+Refer to the [notes section below](StructureDefinition-mhr-practitioner-coexist.html#mapping-of-practitioner-to-xcn-datatype) for details on how the FHIR `Practitioner` elements map to the HL7 V2 XCN datatype.
