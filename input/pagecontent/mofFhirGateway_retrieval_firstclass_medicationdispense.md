@@ -27,49 +27,6 @@ MHR-Client-Id-Type: HPIO
 MHR-Client-Username: Dr. Frank Devine
 ```
 
-#### Resource Specific Search Parameters
-
-In addition to the common search parameters described on the [MHR FHIR API Gateway - Get first-class resource](mofFhirGateway_retrieval_firstclass.html) page, MedicationDispense retrieval supports the following resource-specific parameter:
-
-<div class="mhr-styled-table" markdown="1">
-
-| Parameter | Description | Type | Conformance |
-|:----------|:------------|:------------|:------------|
-| `whenhandedover` | One or two date bounds for list retrieval. | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
-
-</div>
-
-##### Parameter: `whenhandedover`
-
-Each value **SHALL** match the regular expression `^(gt\|lt\|ge\|le)?[0-9]{4}-[0-9]{2}-[0-9]{2}$`, i.e. an optional comparator prefix (`gt`, `lt`, `ge`, `le`) followed by a date in `YYYY-MM-DD` form.
-
-The `whenhandedover` parameter **MAY** be repeated, up to a maximum of two occurrences, to bound a date range (a lower bound using `ge`/`gt` and an upper bound using `le`/`lt`).
-
-An example usage bounding the handed-over date between 1 January 2026 and 1 June 2026 is:
-
-```HTTP
-GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
-                        &whenhandedover=ge2026-01-01
-                        &whenhandedover=lt2026-06-01
-```
-
-An example usage retrieving MedicationDispense resources handed over on or after 1 January 2026 (lower bound only) is:
-
-```HTTP
-GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
-                        &whenhandedover=ge2026-01-01
-```
-
-An example usage retrieving MedicationDispense resources handed over before 1 June 2026 (upper bound only) is:
-
-```HTTP
-GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
-                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
-                        &whenhandedover=lt2026-06-01
-```
-
 ### API Response
 
 #### Success - MedicationDispense is Found

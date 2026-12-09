@@ -19,6 +19,8 @@ The [MHR FHIR API Gateway - Get first-class resources list](mofFhirGateway_disco
 
 Additional search parameters for MedicationDispense include:
 
+##### Parameter: `whenhandedover`
+
 <div class="mhr-styled-table" markdown="1">
 
 | Parameter | Description | Type | Conformance |
@@ -26,6 +28,12 @@ Additional search parameters for MedicationDispense include:
 | `whenhandedover`| The date the medication was handed over to the patient. Can only be used with the prefixes `gt`, `lt`, `ge`, or `le` (no other prefixes permitted). | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
 
 </div>
+
+Each value **SHALL** match the regular expression `^(gt\|lt\|ge\|le)?[0-9]{4}-[0-9]{2}-[0-9]{2}$`, i.e. an optional comparator prefix (`gt`, `lt`, `ge`, `le`) followed by a date in `YYYY-MM-DD` form.
+
+The `whenhandedover` parameter **MAY** be repeated, up to a maximum of two occurrences, to bound a date range (a lower bound using `ge`/`gt` and an upper bound using `le`/`lt`).
+
+### Examples
 
 #### Example: All Available MedicationDispense Resources
 

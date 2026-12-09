@@ -19,13 +19,25 @@ The [MHR FHIR API Gateway - Get first-class resources list](mofFhirGateway_disco
 
 Additional search parameters for MedicationRequest include:
 
+#### Resource Specific Search Parameters
+
+In addition to the common search parameters described on the [MHR FHIR API Gateway - Get first-class resource](mofFhirGateway_retrieval_firstclass.html) page, MedicationRequest retrieval supports the following resource-specific parameter:
+
+##### Parameter: `authoredon`
+
 <div class="mhr-styled-table" markdown="1">
 
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
-| `authoredon`| The date the medication request was authored. Can only be used with the prefixes `gt`, `lt`, `ge`, or `le` (no other prefixes permitted). | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
+| `authoredon` | One or two date bounds for list retrieval. | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
 
 </div>
+
+Each value **SHALL** match the regular expression `^(gt\|lt\|ge\|le)?[0-9]{4}-[0-9]{2}-[0-9]{2}$`, i.e. an optional comparator prefix (`gt`, `lt`, `ge`, `le`) followed by a date in `YYYY-MM-DD` form.
+
+The `authoredon` parameter **MAY** be repeated, up to a maximum of two occurrences, to bound a date range (a lower bound using `ge`/`gt` and an upper bound using `le`/`lt`).
+
+### Examples
 
 #### Example: All Available MedicationRequest Resources
 
@@ -35,15 +47,30 @@ The following below illustrates an example of a GET request to retrieve a list o
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
 ```
 
-> **TBD** What should happen if a date range is not provided? Return all matching resources, or default to the past 'n' months.
-
 #### Example: MedicationRequest Resources Within a Date Range
 
-The following below illustrates an example of a GET request to retrieve a list of MedicationRequest resources for the same patient, that were authored between the date range of 1 January 2026 and 1 June 2026.
+An example usage bounding the authored date between 1 January 2026 and 1 June 2026 is:
 
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081
                         &authoredon=ge2026-01-01
+                        &authoredon=lt2026-06-01
+```
+
+An example usage retrieving MedicationRequest resources authored on or after 1 January 2026 (lower bound only) is:
+
+```HTTP
+GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081
+                        &authoredon=ge2026-01-01
+```
+
+An example usage retrieving MedicationRequest resources authored before 1 June 2026 (upper bound only) is:
+
+```HTTP
+GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 
+                        &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081
                         &authoredon=lt2026-06-01
 ```
 

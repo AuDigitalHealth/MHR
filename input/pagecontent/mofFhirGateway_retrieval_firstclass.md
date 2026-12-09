@@ -114,13 +114,6 @@ Refer to the [R4 FHIR specification](https://hl7.org/fhir/R4/search.html#count) 
 
 TBD
 
-#### Resource Specific Search Parameters
-
-Retrieval of specific resources will require the use of resource-specific search parameters in addition to the common ones. Refer to the relevant resource documentation for the full list of supported search parameters:
-
-* MedicationRequest supports the `authoredon` search parameter - refer to [MHR FHIR API Gateway - Get MedicationRequest](mofFhirGateway_retrieval_firstclass_medicationrequest.html#resource-specific-search-parameters).
-* MedicationDispense supports the `whenhandedover` search parameter - refer to [MHR FHIR API Gateway - Get MedicationDispense](mofFhirGateway_retrieval_firstclass_medicationdispense.html#resource-specific-search-parameters).
-
 ### Search Response
 
 #### Success
