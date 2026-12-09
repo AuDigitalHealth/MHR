@@ -2,10 +2,9 @@ All notable changes to this Implementation Guide are documented on this page.
 
 Interested in contributing to this IG? See the [Contributing guide](contributing.html) for how to raise issues and propose changes.
 
-
 ### Release 26.0.0 Snapshot 1
 
-- Publication date: 2024-12-07 (git tag `v26.0.0-snapshot-1`)
+- Publication date: 2026-12-07 (git tag `v26.0.0-snapshot-1-fix`)
 - Publication status: first preview version for public consultation
 - Based on FHIR version: 4.0.1
 
@@ -31,7 +30,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 
 ### Release 26.0.0-alpha.4
 
-- Publication date: 2024-11-23 (git tag `v26.0.0-alpha.4`)
+- Publication date: 2026-11-23 (git tag `v26.0.0-alpha.4`)
 - Publication status: internal version for vendor partners
 - Based on FHIR version: 4.0.1
 
@@ -53,7 +52,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 
 ### Release 26.0.0-alpha.3
 
-- Publication date: 2024-11-06 (git tag `v26.0.0-alpha.3`)
+- Publication date: 2026-11-06 (git tag `v26.0.0-alpha.3`)
 - Publication status: internal version for vendor partners
 - Based on FHIR version: 4.0.1
 
@@ -76,7 +75,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 
 ### Release 26.0.0-alpha.2
 
-- Publication date: 2024-10-23 (git tag `v26.0.0-alpha.2`)
+- Publication date: 2026-10-23 (git tag `v26.0.0-alpha.2`)
 - Publication status: internal version for vendor partners
 - Based on FHIR version: 4.0.1
 
@@ -90,7 +89,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 
 ### Release 26.0.0-alpha.1
 
-- Publication date: 2024-10-06 (git tag `v26.0.0-alpha.1`)
+- Publication date: 2026-10-06 (git tag `v26.0.0-alpha.1`)
 - Publication status: internal version for vendor partners
 - Based on FHIR version: 4.0.1
 
