@@ -17,11 +17,9 @@ This page describes discovery (listing) of MedicationRequest first-class resourc
 
 The [MHR FHIR API Gateway - Get first-class resources list](mofFhirGateway_discovery_firstclass.html) page describes the common search parameters that can be used when retrieving first-class resources, including `patient.identifier`.
 
-Additional search parameters for MedicationRequest include:
-
 #### Resource Specific Search Parameters
 
-In addition to the common search parameters described on the [MHR FHIR API Gateway - Get first-class resource](mofFhirGateway_retrieval_firstclass.html) page, MedicationRequest retrieval supports the following resource-specific parameter:
+In addition to the common search parameters, MedicationRequest retrieval supports the following resource-specific parameter:
 
 ##### Parameter: `authoredon`
 

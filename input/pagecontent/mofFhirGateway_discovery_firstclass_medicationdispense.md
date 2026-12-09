@@ -17,7 +17,9 @@ This page describes discovery (listing) of MedicationDispense first-class resour
 
 The [MHR FHIR API Gateway - Get first-class resources list](mofFhirGateway_discovery_firstclass.html) page describes the common search parameters that can be used when retrieving first-class resources, including `patient.identifier`.
 
-Additional search parameters for MedicationDispense include:
+#### Resource Specific Search Parameters
+
+In addition to the common search parameters, MedicationDispense retrieval supports the following resource-specific parameter:
 
 ##### Parameter: `whenhandedover`
 
