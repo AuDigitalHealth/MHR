@@ -30,3 +30,5 @@ Alias: $AUCoreEncounter = http://hl7.org.au/fhir/core/StructureDefinition/au-cor
 Alias: $AUCoreOrganization = http://hl7.org.au/fhir/core/StructureDefinition/au-core-organization
 Alias: $AUCoreComposition = http://hl7.org.au/fhir/core/StructureDefinition/au-core-composition
 Alias: $AUCorePractitioner = http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner
+Alias: $AUCorePractitionerRole = http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitionerrole
+
