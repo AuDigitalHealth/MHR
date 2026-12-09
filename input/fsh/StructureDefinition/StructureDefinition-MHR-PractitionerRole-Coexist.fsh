@@ -15,13 +15,15 @@ Description: "The PractitionerRole profile defines the structure and constraints
 * practitioner ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * practitioner ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-* code 1..1 MS
+* code 1..1 
+* code MS
 * code ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * code ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * code ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * code ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-* specialty 1..1 MS
+* specialty 1..1
+* specialty MS
 * specialty ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * specialty ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * specialty ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
