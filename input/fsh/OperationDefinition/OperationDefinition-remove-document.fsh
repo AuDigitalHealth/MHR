@@ -8,7 +8,7 @@ Usage: #definition
 * title = "MHR Remove Document"
 * status = #draft
 * kind = #operation
-* experimental = true
+* experimental = false
 * description = "The operation is used to logically remove a document from normal discovery and viewing for a patient, without performing a permanent delete. It is important to note that this only flags the document as removed within the MHR indexing and retrieval mechanisms and doesn't impact the resource held in the National Repository Service (NRS).Along with the patient's IHI and the document id, it is mandatory to supply the reason for removal."
 * purpose = "The purpose of this operation is to logically remove a document from normal discovery and viewing for a patient, without performing a permanent delete."
 * affectsState = true
