@@ -38,7 +38,7 @@ Description: "The Practitioner profile defines the structure and constraints for
 * name.given ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * name.given ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-* name.prefix 1.. MS
+* name.prefix 0..1 MS
 * name.prefix ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * name.prefix ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * name.prefix ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
