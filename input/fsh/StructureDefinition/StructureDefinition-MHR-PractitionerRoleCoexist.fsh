@@ -9,6 +9,7 @@ Description: "The PractitionerRole profile defines the structure and constraints
 
 * practitioner MS
 * practitioner only Reference(MHR_Practitioner_Coexist)
+* practitioner ^type[0].aggregation[+] = #contained
 * practitioner ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * practitioner ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
 * practitioner ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
