@@ -2,16 +2,6 @@ All notable changes to this Implementation Guide are documented on this page.
 
 Interested in contributing to this IG? See the [Contributing guide](contributing.html) for how to raise issues and propose changes.
 
-### Release 26.0.0 Snapshot 2
-
-- Publication date: 2024-12-TBD (git tag `v26.0.0-snapshot-2`)
-- Publication status: second preview version for public consultation
-- Based on FHIR version: 4.0.1
-
-#### Summary of Substantive Changes
-
-- Add Practitioner profile with coexistence support for inter-format compatibility
-- 
 
 ### Release 26.0.0 Snapshot 1
 
@@ -32,7 +22,12 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 - Implement requirements to support MHR indexing and retrieval mechanisms for submitted FHIR resources, via a mandated Encounter reference, as contained, that includes 2 mandatory requirements
 - Mandate MedicationDispense.whenHandedOver and constrain to year, month and day precision
 - MedicationRequest.authoredOn constrain to year, month and day precision
-- Rename various profiles to include the `_Coexist` suffix, to emphasise support for inter-format coexistence 
+- Rename various profiles to include the `_Coexist` suffix, to emphasise support for inter-format coexistence
+- Add Practitioner profile with coexistence support for inter-format compatibility
+- Add PractitionerRole profile with coexistence support for inter-format compatibility
+- Refactor Healthcare Facility Type CodeSystem and ValueSet to reuse published NCTS ANZSIC codes where available
+- Refactor Practice Setting Code CodeSystem and ValueSet to reuse published NCTS ANZSIC codes where available (and rename from Clinical Specialty Code)
+- Fix typo in release date
 
 ### Release 26.0.0-alpha.4
 
