@@ -100,13 +100,6 @@ Description: "Example MHR MedicationDispense for Lipitor (atorvastatin 20 mg tab
 * contained[practitioner] = practitioner-inline-example-1
 * contained[practitionerRole] = practitionerrole-inline-example-1
 
-// * extension[sourceCDADocumentId].valueIdentifier.type = $ADHAIdentifierTypeCS#CDII "CDA Instance Identifier"
-// * extension[sourceCDADocumentId].valueIdentifier.system = "urn:ietf:rfc:3986"
-// * extension[sourceCDADocumentId].valueIdentifier.value = "urn:oid:2.25.112233445566778899001122334455667788"
-// * extension[sourceCDADocumentId].valueIdentifier.assigner.identifier.system = "urn:ietf:rfc:3986"
-// * extension[sourceCDADocumentId].valueIdentifier.assigner.identifier.value = "urn:oid:1.2.36.1.2001.1007.10.8003640002000050"
-// * extension[sourceCDADocumentId].valueIdentifier.assigner.display = "PCEHR Assigned Identifier - Repository"
-
 * identifier[localDispenseId].type.coding[0].system = "http://terminology.hl7.org.au/CodeSystem/v2-0203"
 * identifier[localDispenseId].type.coding[0].code = #LDI
 * identifier[localDispenseId].type.coding[0].display = "Local Dispense Identifier"
