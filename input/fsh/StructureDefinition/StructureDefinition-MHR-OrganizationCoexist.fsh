@@ -7,5 +7,9 @@ Description: "The Organization profile defines the structure and constraints for
 * ^status = #draft
 * ^experimental = false
 
-* type 1..1
+* type 1..1 MS
 * type from MHR_Healthcare_Facility_TypeCode_VS (required)
+* type ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* type ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+* type ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
+* type ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder

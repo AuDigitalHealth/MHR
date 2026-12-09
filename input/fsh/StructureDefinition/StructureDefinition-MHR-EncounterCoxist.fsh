@@ -7,9 +7,18 @@ Description: "The Encounter profile defines the structure and constraints for en
 * ^status = #draft
 * ^experimental = false
 
-* serviceType 1..1
+* serviceType 1..1 MS
 * serviceType from MHR_Practice_Setting_Code_VS (required)
+* serviceType MS
+* serviceType ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* serviceType ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+* serviceType ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
+* serviceType ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
-* serviceProvider 1..1
+* serviceProvider 1..1 MS
 * serviceProvider only Reference(MHR_Organization_Coexist)
 * serviceProvider ^type[0].aggregation[+] = #contained
+* serviceProvider ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* serviceProvider ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+* serviceProvider ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
+* serviceProvider ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
