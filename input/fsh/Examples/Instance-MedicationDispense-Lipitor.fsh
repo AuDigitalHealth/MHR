@@ -72,6 +72,16 @@ Usage: #inline
 * name.given[0] = "Dean"
 * name.prefix[0] = "Mr"
 
+// contained PractitionerRole
+Instance: practitionerrole-inline-example-1
+InstanceOf: MHR_PractitionerRole_Coexist
+Usage: #inline
+
+* meta.profile[0] = Canonical(MHR_PractitionerRole_Coexist)
+* practitioner = Reference(practitioner-inline-example-1)
+* code = $SCT#405279007 "Attending physician"
+* specialty = $SCT#23861000087105 "Adult dermatology"
+
 // ---------------------------------------------------------------------------
 // MHR MedicationDispense — Lipitor 20mg (text-based representation)
 // Dispense quantity is represented using the Medication Dispense Quantity
@@ -88,6 +98,7 @@ Description: "Example MHR MedicationDispense for Lipitor (atorvastatin 20 mg tab
 * contained[encounter] = encounter-inline-example-2
 * contained[organization] = organization-inline-example-2
 * contained[practitioner] = practitioner-inline-example-1
+* contained[practitionerRole] = practitionerrole-inline-example-1
 
 // * extension[sourceCDADocumentId].valueIdentifier.type = $ADHAIdentifierTypeCS#CDII "CDA Instance Identifier"
 // * extension[sourceCDADocumentId].valueIdentifier.system = "urn:ietf:rfc:3986"
@@ -115,7 +126,7 @@ Description: "Example MHR MedicationDispense for Lipitor (atorvastatin 20 mg tab
 
 * context = Reference(encounter-inline-example-2)
 
-* performer.actor = Reference(practitioner-inline-example-1)
+* performer.actor = Reference(practitionerrole-inline-example-1)
 
 // Text-based representation — human-readable quantity description string
 * quantity.extension[quantityDescription].valueString = "30 tablets"

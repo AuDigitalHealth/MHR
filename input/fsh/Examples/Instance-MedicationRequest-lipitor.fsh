@@ -60,6 +60,16 @@ Usage: #inline
 * name.given[0] = "Frank"
 * name.prefix[0] = "Dr" 
 
+// contained PractitionerRole
+Instance: practitionerrole-inline-example-2
+InstanceOf: MHR_PractitionerRole_Coexist
+Usage: #inline
+
+* meta.profile[0] = Canonical(MHR_PractitionerRole_Coexist)
+* practitioner = Reference(practitioner-inline-example-2)
+* code = $SCT#768839008 "Consultant"
+* specialty = $SCT#418002000 "Paediatric oncology"
+
 // ---------------------------------------------------------------------------
 
 Instance: medicationrequest-lipitor-example-1
@@ -72,6 +82,7 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 * contained[encounter] = encounter-inline-example-1
 * contained[organization] = organization-inline-example-1
 * contained[practitioner] = practitioner-inline-example-2
+* contained[practitionerRole] = practitionerrole-inline-example-2
 
 * identifier[AULocalPrescriptionIdentifier].type.coding = $v2-0203-au#LPN "Local Prescription Number"
 * identifier[AULocalPrescriptionIdentifier].system = "urn:oid:1.2.36.1.2001.1005.52"
@@ -104,7 +115,7 @@ Description: "Example MedicationRequest for Lipitor (atorvastatin 20 mg tablet, 
 
 * authoredOn = "2026-01-12"
 
-* requester = Reference(practitioner-inline-example-2)
+* requester = Reference(practitionerrole-inline-example-2)
 
 * reasonCode.text = "Hyperlipidaemia"
 
@@ -139,6 +150,7 @@ Description: "Revision of medicationrequest-lipitor-example-1 that supersedes it
 * contained[encounter] = encounter-inline-example-1
 * contained[organization] = organization-inline-example-1
 * contained[practitioner] = practitioner-inline-example-2
+* contained[practitionerRole] = practitionerrole-inline-example-2
 
 * identifier[AULocalPrescriptionIdentifier].type.coding = $v2-0203-au#LPN "Local Prescription Number"
 * identifier[AULocalPrescriptionIdentifier].system = "urn:oid:1.2.36.1.2001.1005.52"
@@ -171,7 +183,7 @@ Description: "Revision of medicationrequest-lipitor-example-1 that supersedes it
 
 * authoredOn = "2026-01-12"
 
-* requester = Reference(practitioner-inline-example-2)
+* requester = Reference(practitionerrole-inline-example-2)
 
 * reasonCode.text = "Hyperlipidaemia"
 
