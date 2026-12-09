@@ -13,6 +13,13 @@ Description: "The Practitioner profile defines the structure and constraints for
 * identifier ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
 * identifier ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
 
+* identifier[hpii] 1..1
+* identifier[hpii] MS
+* identifier[hpii] ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
+* identifier[hpii] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
+* identifier[hpii] ^extension[$obligation][+].extension[code].valueCode = #SHALL:handle
+* identifier[hpii] ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_responder
+
 * name 1..1 MS
 * name ^extension[$obligation][0].extension[code].valueCode = #SHALL:populate-if-known
 * name ^extension[$obligation][=].extension[actor].valueCanonical = $Actor-MFAG_requester 
