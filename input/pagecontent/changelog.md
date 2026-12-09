@@ -4,7 +4,7 @@ Interested in contributing to this IG? See the [Contributing guide](contributing
 
 ### Release 26.0.0 Snapshot 1
 
-- Publication date: 2026-12-07 (git tag `v26.0.0-snapshot-1-fix`)
+- Publication date: 2026-12-10 (git tag `v26.0.0-snapshot-1-fix`)
 - Publication status: first preview version for public consultation
 - Based on FHIR version: 4.0.1
 
