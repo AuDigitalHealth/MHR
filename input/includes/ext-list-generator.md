@@ -1,5 +1,3 @@
-<!-- Use for sorted flat list  Extension allows for highlighting new stuff using include parameter -->
-
 {% assign extensions = "" %}
 {%- for sd_hash in site.data.structuredefinitions -%}
   {%- assign sd= sd_hash[1] -%}

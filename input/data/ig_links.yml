@@ -1,0 +1,7 @@
+version_history:
+  url: "https://implementer.digitalhealth.gov.au/fhir/mhr/current/history.html"
+  label: "Version History"
+
+report_issue:
+  url: "https://github.com/AuDigitalHealth/MHR/issues/new/choose"
+  label: "Report an issue or propose a change"
