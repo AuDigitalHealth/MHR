@@ -1,4 +1,4 @@
-{% include table-styles.md %}
+{% include table-styles.txt %}
 
 #### Mapping of Practitioner to XCN datatype
 

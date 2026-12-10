@@ -1,4 +1,4 @@
-{% include table-styles.md %}
+{% include table-styles.txt %}
 
 {% include status-progress.md status="wip" %}
 
