@@ -6,10 +6,6 @@
 
 {% include disclaimers-document_control.md %}
 
-### Copyright © 2026 Australian Digital Health Agency
-
-{% include disclaimers-adha.md %}
-
 ### Regenstrief Institute (LOINC)
 
 {% include disclaimers-loinc.md %}
@@ -30,10 +26,8 @@
 
 {% include disclaimers-creativecommons.md %}
 
-### Intellectual Property Considerations
+### Third-party Artefacts and Terminologies
 
-This implementation guide and the underlying FHIR specification are licensed as public domain under the [FHIR license](http://hl7.org/fhir/R4/license.html). The license page also describes rules for the use of the FHIR name and logo.
+Australian Digital Health Agency FHIR Implementation Guides contain and reference intellectual property owned by third parties ("Third Party IP"). Acceptance of these License Terms does not grant any rights with respect to Third Party IP. The licensee alone is responsible for identifying and obtaining any necessary licences or authorisations to utilise Third Party IP in connection with the specification or otherwise.
 
 {% include ip-statements.xhtml %}
-
-OFFICIAL
